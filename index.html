@@ -44,6 +44,7 @@ aside{width:300px;flex:none;background:#fff;border-radius:12px;padding:14px 16px
 .gth{padding:0;border:3px solid transparent;border-radius:8px;overflow:hidden;aspect-ratio:4/3;min-height:0;background:#eee}.gth img{width:100%;height:100%;object-fit:cover;display:block}.gth.on{border-color:var(--acc)}
 .sel{display:flex;gap:14px;align-items:center;margin:10px 0 16px}.selimg{width:200px;aspect-ratio:4/3;background-size:cover;background-position:center;border-radius:8px;flex:none;border:1px solid var(--line)}
 #credit{position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font-size:15px;padding:6px 12px;opacity:0;transition:opacity 1.5s 2s}#credit.show{opacity:1}
+.rounds{display:flex;flex-direction:column;gap:8px}.rnd{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.rnd .del{color:#b00020}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -150,14 +151,18 @@ const baseURL=()=>location.href.split('?')[0].split('#')[0];
 function newId(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
 const dot=st=>'<span class="dot '+st+'" title="'+(st==='online'?'verbunden':st==='demo'?'Demo-Modus':'nicht verbunden')+'"></span>';
 /* ---------- Startseite ---------- */
-function viewStart(){const last=localStorage.getItem('gwp-last');$('app').innerHTML=`<div class="center card"><h1>Grenzwert-Puzzle</h1>
+function savedRounds(){const L=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('gwp-state-')){const st=LS.get(k);if(st&&st.names)L.push({id:k.slice(10),st})}}return L.sort((a,b)=>(b.st.created||0)-(a.st.created||0))}
+function viewStart(){const R=savedRounds();$('app').innerHTML=`<div class="center card"><h1>Grenzwert-Puzzle</h1>
  <p>Grenzwerte im Unendlichen lösen und gemeinsam ein Bild aufdecken.</p>
- <button id="tb" class="pri">Neue Runde erstellen</button>${last&&LS.get('gwp-state-'+last)?' <button id="lb">Letzte Runde ('+esc(last)+') am Beamer öffnen</button>':''}
+ <button id="tb" class="pri">Neue Runde erstellen</button>
+ ${R.length?'<h2 style="margin-top:22px">Gespeicherte Runden</h2><div class="rounds">'+R.map(({id,st})=>{const n=Object.keys(st.solved||{}).length;return'<div class="rnd"><div><b>'+esc(st.title||'Runde '+id)+'</b><br><span class="small">'+esc(st.klasse||'')+(st.created?' · '+new Date(st.created).toLocaleDateString('de-CH'):'')+' · '+n+'/'+NT+' Kacheln · Code '+esc(id)+'</span></div><span><button class="op" data-id="'+id+'">Am Beamer öffnen</button> <button class="del" data-id="'+id+'" title="Runde löschen">✕</button></span></div>'}).join('')+'</div>':''}
  ${ONLINE?'':'<p class="warn">Demo-Modus: keine Serververbindung eingetragen. Die Runde funktioniert nur in mehreren Tabs desselben Browsers.</p>'}
  <p class="small" style="margin-top:18px">Autor: Amedeo Primo · erstellt mit Claude (Anthropic)</p></div>`;
- $('tb').onclick=viewCreate;if($('lb'))$('lb').onclick=()=>location.href=baseURL()+'?r='+last+'#beamer'}
+ $('tb').onclick=viewCreate;
+ document.querySelectorAll('.op').forEach(b=>b.onclick=()=>location.href=baseURL()+'?r='+b.dataset.id+'#beamer');
+ document.querySelectorAll('.del').forEach(b=>b.onclick=()=>{const st=LS.get('gwp-state-'+b.dataset.id);if(confirm('Runde «'+((st&&st.title)||b.dataset.id)+'» löschen?')){localStorage.removeItem('gwp-state-'+b.dataset.id);viewStart()}})}
 function viewCreate(){let pick=null;$('app').innerHTML=`<div class="center card wide"><h1>Neue Runde</h1>
- <label>Klasse <input id="kl" value="5b" style="width:6em"></label>
+ <div class="row"><label style="flex:1">Name der Runde <input id="rt" placeholder="z. B. Repetition Grenzwerte im Unendlichen" style="width:100%"></label><label>Klasse <input id="kl" value="5b" style="width:6em"></label></div>
  <p>Namen der Schülerinnen und Schüler (ein Name pro Zeile, Vornamen genügen):</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
  <p class="small">Die ${NT} Kacheln werden gleichmässig verteilt. Die Namen werden nur auf diesem Computer gespeichert und während der Runde an die Geräte der Klasse übermittelt.</p>
  <h2>Bild wählen</h2>
@@ -177,18 +182,18 @@ function viewCreate(){let pick=null;$('app').innerHTML=`<div class="center card 
  $('rnd').onclick=async()=>{if(!results.length){const c=CATS[Math.floor(Math.random()*CATS.length)];await search(c[1])}if(results.length){pick=results[Math.floor(Math.random()*results.length)];gallery(results);showSel()}};
  showSel();search(CATS[0][1]);
  $('go').onclick=()=>{const names=[...new Set($('nm').value.split('\n').map(s=>s.trim()).filter(Boolean))].slice(0,NT);if(!names.length){$('err').textContent='Bitte Namen eingeben.';return}if(!pick){$('err').textContent='Bitte ein Bild wählen.';return}
-  const id=newId();LS.set('gwp-state-'+id,{names,seed:Math.floor(Math.random()*1e6),klasse:$('kl').value.trim()||'Klasse',img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
+  const id=newId();LS.set('gwp-state-'+id,{names,seed:Math.floor(Math.random()*1e6),klasse:$('kl').value.trim()||'Klasse',title:$('rt').value.trim()||('Grenzwert-Puzzle '+($('kl').value.trim()||'')).trim(),created:Date.now(),img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
 /* ---------- Beamer ---------- */
 function viewBeamer(){const st=LS.get('gwp-state-'+ROOM);if(!st){$('app').innerHTML='<div class="center card"><h1>Runde nicht gefunden</h1><p>Diese Runde wurde auf einem anderen Computer erstellt.</p><a href="'+baseURL()+'">Zur Startseite</a></div>';return}
  const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;
  const url=baseURL()+'?r='+ROOM;const T=transport(ROOM);
  $('app').innerHTML=`<div class="beamer"><div class="board" id="board"><img src="${st.img&&st.img.image_id?aicURL(st.img,1686):imgURL(st)}" alt="" id="bimg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\/\d+,\/0\/default/,'/843,/0/default')}"><div id="grid" class="grid"></div><div id="conf"></div><div id="credit">${esc(imgCredit(st.img))}</div></div>
- <aside><h2>Grenzwert-Puzzle <span id="cs"></span></h2><div id="qr" class="qr"></div><p class="url">${esc(url)}</p><p>Code: <b class="code">${esc(ROOM)}</b></p>
+ <aside><h2>${esc(st.title||'Grenzwert-Puzzle')} <span id="cs"></span></h2><div id="qr" class="qr"></div><p class="url">${esc(url)}</p><p>Code: <b class="code">${esc(ROOM)}</b></p>
  <div class="prog"><div id="pbar"></div></div><p id="ptxt"></p><h3>Zuletzt gelöst</h3><ul id="last"></ul>
  <p class="small"><label><input type="checkbox" id="tm"> Lehrer-Modus (Kachel antippen = aufdecken)</label></p>
  <p class="small"><button id="fs">⛶ Vollbild</button> <button id="nr">Neue Runde</button></p></aside></div>`;
  try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}
- const pub=()=>T.send('state',{names:st.names,seed:st.seed,klasse:st.klasse,img:st.img||null,solved:st.solved});
+ const pub=()=>T.send('state',{names:st.names,seed:st.seed,klasse:st.klasse,title:st.title||'',img:st.img||null,solved:st.solved});
  const order=[];
  const upd=()=>{const n=Object.keys(st.solved).length;$('pbar').style.width=(100*n/NT)+'%';$('ptxt').textContent=n+' von '+NT+' Kacheln aufgedeckt';
    $('last').innerHTML=order.slice(-8).reverse().map(t=>'<li>Kachel '+(t+1)+': <b>'+esc(st.solved[t])+'</b></li>').join('');if(n===NT&&!upd.done){upd.done=true;celebrate()}};
@@ -215,7 +220,7 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
    document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{me=b.dataset.n;localStorage.setItem('gwp-me-'+ROOM,me);render()});return}
   const my=map[me],isS=t=>st.solved[t]!==undefined,done=my.filter(isS).length;
   const open=[...Array(NT).keys()].filter(t=>!isS(t)&&!my.includes(t)&&!extra.includes(t));
-  $('app').innerHTML=`<div class="stud"><header><b>${esc(me)}</b> ${dot(T.status)} <span class="small">· Runde ${esc(ROOM)} · <a href="#" id="sw">Name wechseln</a></span></header>
+  $('app').innerHTML=`<div class="stud"><header><b>${esc(me)}</b> ${dot(T.status)} <span class="small">· ${esc(st.title||'Runde '+ROOM)} · <a href="#" id="sw">Name wechseln</a></span></header>
    <p>Ihre Kacheln: <b>${done} von ${my.length}</b> gelöst. Bestimmen Sie den Grenzwert und tippen Sie das Resultat ein (z. B. <code>-3/4</code>, <code>2.5</code>, <code>+∞</code>).</p>
    <div id="tasks"></div>
    ${done===my.length?`<div class="help"><h3>Fertig! Helfen Sie mit</h3><p>Diese Kacheln sind noch offen. Übernehmen Sie eine:</p><div class="names">${open.slice(0,12).map(t=>'<button class="xb" data-t="'+t+'">Kachel '+(t+1)+'</button>').join('')||'<i>Keine offenen Kacheln mehr.</i>'}</div></div>`:''}</div>`;
@@ -233,7 +238,7 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
     if(same(v,Tk.ans)){mine.add(t);save();T.send('solve',{tile:t,student:me});fb.className='fb good';fb.textContent='Richtig! Ihre Kachel wird aufgedeckt …';setTimeout(render,700)}
     else{tries[t]=(tries[t]||0)+1;fb.className='fb bad';fb.innerHTML='Falsch. Versuchen Sie es nochmals.'+(tries[t]>=2?'<br><b>Tipp:</b> '+esc(Tk.hint):'')+(tries[t]>=4?'<br>Kontrollieren Sie Ihre Rechnung mit der Analysis-App (Rechenschritte).':'')}};
    d.querySelector('.chk').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}}};
- T.on('state',p=>{if(!p||!Array.isArray(p.names))return;const first=!st;const before=st?JSON.stringify(st.solved):'';st={names:p.names,seed:p.seed,klasse:p.klasse,img:p.img&&typeof p.img==='object'&&/^[0-9a-f-]{20,60}$/i.test(p.img.image_id||'')?p.img:null,solved:p.solved||{}};LS.set('gwp-cache-'+ROOM,st);
+ T.on('state',p=>{if(!p||!Array.isArray(p.names))return;const first=!st;const before=st?JSON.stringify(st.solved):'';st={names:p.names,seed:p.seed,klasse:p.klasse,title:typeof p.title==='string'?p.title.slice(0,80):'',img:p.img&&typeof p.img==='object'&&/^[0-9a-f-]{20,60}$/i.test(p.img.image_id||'')?p.img:null,solved:p.solved||{}};LS.set('gwp-cache-'+ROOM,st);
    resend();if(first||before!==JSON.stringify(st.solved))render()});
  T.on('_status',()=>{T.send('hello',{});render()});
  setInterval(()=>{if(!st)T.send('hello',{});else resend()},3000);

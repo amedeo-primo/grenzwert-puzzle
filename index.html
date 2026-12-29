@@ -74,18 +74,6 @@ function polyT(terms,v){v=v||'x';let s='';for(const [c,e] of terms){if(!c)contin
 const INF='+\\infty',NINF='-\\infty';
 /* ---------- Aufgaben-Generator ---------- */
 const TYPES=['poly','gleich','kleiner','groesser','exp','expquot','exppot','summe','wurzel','kubik','potexp'];
-const HINTS={
- poly:'Bei einem Polynom bestimmt die höchste Potenz das Verhalten. Achten Sie für x → −∞ auf das Vorzeichen.',
- gleich:'Klammern Sie in Zähler und Nenner die höchste Potenz von x aus und kürzen Sie.',
- kleiner:'Klammern Sie in Zähler und Nenner die höchste Potenz aus. Welche Potenz bleibt im Nenner?',
- groesser:'Klammern Sie aus und kürzen Sie. Es bleibt eine Potenz von x im Zähler: Achten Sie auf das Vorzeichen.',
- exp:'Für a > 1 gilt: aˣ → +∞ für x → +∞ und aˣ → 0 für x → −∞. Für 0 < a < 1 ist es umgekehrt.',
- expquot:'Für x → +∞: die Exponentialfunktion in Zähler und Nenner ausklammern. Für x → −∞: die Exponentialfunktion strebt gegen 0.',
- exppot:'Eine Exponentialfunktion wächst für x → +∞ schneller als jede Potenz. Für x → −∞ strebt sie gegen 0.',
- summe:'Betrachten Sie jeden Summanden einzeln: Welcher Summand strebt gegen 0?',
- wurzel:'Klammern Sie unter der Wurzel in Zähler und Nenner die höchste Potenz aus.',
- kubik:'Klammern Sie in der Klammer die höchste Potenz aus. Was ist die dritte Wurzel des Resultats?',
- potexp:'Eine Exponentialfunktion wächst schneller als jede Potenz. Für x → −∞ strebt sie gegen 0.'};
 function lowTerms(r,deg,n){/* n zufällige tiefere Terme */const out=[];const es=shuffle([...Array(deg).keys()],r).slice(0,n).sort((a,b)=>b-a);for(const e of es)out.push([nz(r,-9,9),e]);return out}
 function typeOf(seed,tile,N){N=Math.max(1,N||1);const order=shuffle([...Array(NT).keys()],rng(seed+99)),p=order.indexOf(tile),k=Math.floor(p/N),i=p%N;return TYPES[(i+k*4+seed)%TYPES.length]}
 function genTask(seed,tile,N){const r=rng(seed*7919+tile*104729+13);const type=typeOf(seed,tile,N);const s=r()<0.5?-1:1;let f,ans;
@@ -107,13 +95,62 @@ function genTask(seed,tile,N){const r=rng(seed*7919+tile*104729+13);const type=t
    case'kubik':{const m=pick(r,[2,3]),b=nz(r,-9,9),c=ri(r,1,9);f='\\left(\\dfrac{'+polyT([[m*m*m,3],[b,0]])+'}{'+polyT([[1,3],[c,1]])+'}\\right)^{\\frac13}';ans=m;break}
    case'potexp':{const b=pick(r,[2,3]),n=ri(r,1,3),a=nz(r,-4,4);f='\\dfrac{'+polyT([[a,n]])+'}{'+b+'^{x}}';ans=s>0?0:sgnInf(a*(n%2?-1:1));break}
   }
-  return{type,s,tex:'\\lim\\limits_{x\\to '+(s>0?INF:NINF)+'}\\;'+f,ans,hint:HINTS[type]}}
+  return{type,s,tex:'\\lim\\limits_{x\\to '+(s>0?INF:NINF)+'}\\;'+f,ans,get hint(){return(I18N[LANG]||I18N.de).h[type]}}}
 function ansTex(v){if(v===Infinity)return INF;if(v===-Infinity)return NINF;for(let q=1;q<=50;q++){const p=Math.round(v*q);if(Math.abs(p/q-v)<1e-9)return fracT(p,q)}return String(+v.toFixed(4))}
 function parseAns(str){let s=String(str).trim().replace(/\s/g,'').replace(/−/g,'-').replace(/,/g,'.').toLowerCase();
   if(/^(\+?(∞|inf|unendlich))$/.test(s))return Infinity;if(/^-(∞|inf|unendlich)$/.test(s))return-Infinity;
   let m=s.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);if(m){const q=+m[2];return q?+m[1]/q:NaN}
   if(/^[+-]?\d+(\.\d+)?$/.test(s))return+s;return NaN}
 const same=(a,b)=>a===b||(isFinite(a)&&isFinite(b)&&Math.abs(a-b)<1e-6);
+/* ---------- Sprachen ---------- */
+const I18N={
+de:{code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',tile:'Kachel',teach:'Lehrer-Modus (Kachel antippen = aufdecken)',full:'⛶ Vollbild',newr:'Neue Runde',reveal:'Kachel {n} aufdecken?',teacher:'Lehrperson',
+ connect:'Verbinde mit dem Beamer …',needb:'Die Lehrperson muss die Runde am Beamer geöffnet haben.',pick:'Wählen Sie Ihren Namen:',switchn:'Name wechseln',
+ mine:'Ihre Kacheln: <b>{d} von {m}</b> gelöst. Bestimmen Sie den Grenzwert und tippen Sie das Resultat ein (z. B. {ex}).',done:'Fertig! Helfen Sie mit',openl:'Diese Kacheln sind noch offen. Übernehmen Sie eine:',none:'Keine offenen Kacheln mehr.',
+ solved:'✓ aufgedeckt',by:'von',pend:'✓ richtig, wird übermittelt …',res:'Resultat',check:'Prüfen',invalid:'Bitte eine Zahl, einen Bruch oder ±∞ eingeben.',right:'Richtig! Ihre Kachel wird aufgedeckt …',wrong:'Falsch. Versuchen Sie es nochmals.',tip:'Tipp:',app:'Kontrollieren Sie Ihre Rechnung mit der Analysis-App (Rechenschritte).',
+ h:{poly:'Bei einem Polynom bestimmt die höchste Potenz das Verhalten. Achten Sie für x → −∞ auf das Vorzeichen.',
+ gleich:'Klammern Sie in Zähler und Nenner die höchste Potenz von x aus und kürzen Sie.',
+ kleiner:'Klammern Sie in Zähler und Nenner die höchste Potenz aus. Welche Potenz bleibt im Nenner?',
+ groesser:'Klammern Sie aus und kürzen Sie. Es bleibt eine Potenz von x im Zähler: Achten Sie auf das Vorzeichen.',
+ exp:'Für a > 1 gilt: aˣ → +∞ für x → +∞ und aˣ → 0 für x → −∞. Für 0 < a < 1 ist es umgekehrt.',
+ expquot:'Für x → +∞: die Exponentialfunktion in Zähler und Nenner ausklammern. Für x → −∞: die Exponentialfunktion strebt gegen 0.',
+ exppot:'Eine Exponentialfunktion wächst für x → +∞ schneller als jede Potenz. Für x → −∞ strebt sie gegen 0.',
+ summe:'Betrachten Sie jeden Summanden einzeln: Welcher Summand strebt gegen 0?',
+ wurzel:'Klammern Sie unter der Wurzel in Zähler und Nenner die höchste Potenz aus.',
+ kubik:'Klammern Sie in der Klammer die höchste Potenz aus. Was ist die dritte Wurzel des Resultats?',
+ potexp:'Eine Exponentialfunktion wächst schneller als jede Potenz. Für x → −∞ strebt sie gegen 0.'}},
+it:{code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
+ connect:'Collegamento al proiettore …',needb:'Il docente deve aver aperto la partita sul proiettore.',pick:'Scelga il Suo nome:',switchn:'Cambia nome',
+ mine:'Le Sue tessere: <b>{d} di {m}</b> risolte. Determini il limite e inserisca il risultato (p. es. {ex}).',done:'Finito! Aiuti gli altri',openl:'Queste tessere sono ancora aperte. Ne prenda una:',none:'Non ci sono più tessere aperte.',
+ solved:'✓ scoperta',by:'da',pend:'✓ giusto, invio in corso …',res:'Risultato',check:'Controlla',invalid:'Inserisca un numero, una frazione oppure ±∞.',right:'Giusto! La Sua tessera viene scoperta …',wrong:'Sbagliato. Riprovi.',tip:'Suggerimento:',app:'Controlli il Suo calcolo con la Analysis-App (Rechenschritte).',
+ h:{poly:'In un polinomio decide la potenza più alta. Per x → −∞ faccia attenzione al segno.',
+ gleich:'Raccolga la potenza più alta di x al numeratore e al denominatore e semplifichi.',
+ kleiner:'Raccolga la potenza più alta al numeratore e al denominatore. Quale potenza resta al denominatore?',
+ groesser:'Raccolga e semplifichi. Resta una potenza di x al numeratore: attenzione al segno.',
+ exp:'Per a > 1: aˣ → +∞ per x → +∞ e aˣ → 0 per x → −∞. Per 0 < a < 1 è il contrario.',
+ expquot:'Per x → +∞: raccolga l\'esponenziale al numeratore e al denominatore. Per x → −∞: l\'esponenziale tende a 0.',
+ exppot:'Per x → +∞ un\'esponenziale cresce più in fretta di qualsiasi potenza. Per x → −∞ tende a 0.',
+ summe:'Consideri ogni addendo separatamente: quale addendo tende a 0?',
+ wurzel:'Sotto la radice raccolga la potenza più alta al numeratore e al denominatore.',
+ kubik:'Dentro la parentesi raccolga la potenza più alta. Qual è la radice cubica del risultato?',
+ potexp:'Un\'esponenziale cresce più in fretta di qualsiasi potenza. Per x → −∞ tende a 0.'}},
+en:{code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently solved',tile:'Tile',teach:'Teacher mode (tap a tile = reveal it)',full:'⛶ Full screen',newr:'New round',reveal:'Reveal tile {n}?',teacher:'Teacher',
+ connect:'Connecting to the projector …',needb:'Your teacher must have opened the round on the projector.',pick:'Choose your name:',switchn:'Change name',
+ mine:'Your tiles: <b>{d} of {m}</b> solved. Find the limit and type in the result (e.g. {ex}).',done:'Done! Help the others',openl:'These tiles are still open. Take one:',none:'No open tiles left.',
+ solved:'✓ revealed',by:'by',pend:'✓ correct, sending …',res:'Result',check:'Check',invalid:'Please enter a number, a fraction or ±∞.',right:'Correct! Your tile is being revealed …',wrong:'Wrong. Try again.',tip:'Hint:',app:'Check your work with the Analysis-App (Rechenschritte).',
+ h:{poly:'For a polynomial, the highest power decides. For x → −∞, watch the sign.',
+ gleich:'Factor out the highest power of x in numerator and denominator, then cancel.',
+ kleiner:'Factor out the highest power in numerator and denominator. Which power remains in the denominator?',
+ groesser:'Factor out and cancel. A power of x remains in the numerator: watch the sign.',
+ exp:'For a > 1: aˣ → +∞ as x → +∞ and aˣ → 0 as x → −∞. For 0 < a < 1 it is the other way round.',
+ expquot:'For x → +∞: factor out the exponential in numerator and denominator. For x → −∞: the exponential tends to 0.',
+ exppot:'As x → +∞ an exponential grows faster than any power. As x → −∞ it tends to 0.',
+ summe:'Look at each term separately: which term tends to 0?',
+ wurzel:'Under the root, factor out the highest power in numerator and denominator.',
+ kubik:'Inside the brackets, factor out the highest power. What is the cube root of the result?',
+ potexp:'An exponential grows faster than any power. As x → −∞ it tends to 0.'}}};
+let LANG='de';const L=(k,v)=>{let t=(I18N[LANG]||I18N.de)[k];if(t==null)t=I18N.de[k];if(v)for(const x in v)t=t.split('{'+x+'}').join(v[x]);return t};
+const LANGS=[['de','Deutsch'],['it','Italiano'],['en','English']];
 /* ---------- Kachel-Zuteilung ---------- */
 function assign(names,seed){const order=shuffle([...Array(NT).keys()],rng(seed+99));const map={};names.forEach(n=>map[n]=[]);order.forEach((t,i)=>{if(names.length)map[names[i%names.length]].push(t)});for(const n in map)map[n].sort((a,b)=>a-b);return map}
 /* ---------- Bild ---------- */
@@ -155,13 +192,14 @@ function savedRounds(){const L=[];for(let i=0;i<localStorage.length;i++){const k
 function viewStart(){const R=savedRounds();$('app').innerHTML=`<div class="center card"><h1>Grenzwert-Puzzle</h1>
  <p>Grenzwerte im Unendlichen lösen und gemeinsam ein Bild aufdecken.</p>
  <button id="tb" class="pri">Neue Runde erstellen</button>
- ${R.length?'<h2 style="margin-top:22px">Gespeicherte Runden</h2><div class="rounds">'+R.map(({id,st})=>{const n=Object.keys(st.solved||{}).length;return'<div class="rnd"><div><b>'+esc(st.title||'Runde '+id)+'</b><br><span class="small">'+esc(st.klasse||'')+(st.created?' · '+new Date(st.created).toLocaleDateString('de-CH'):'')+' · '+n+'/'+NT+' Kacheln · Code '+esc(id)+'</span></div><span><button class="op" data-id="'+id+'">Am Beamer öffnen</button> <button class="del" data-id="'+id+'" title="Runde löschen">✕</button></span></div>'}).join('')+'</div>':''}
+ ${R.length?'<h2 style="margin-top:22px">Gespeicherte Runden</h2><div class="rounds">'+R.map(({id,st})=>{const n=Object.keys(st.solved||{}).length;return'<div class="rnd"><div><b>'+esc(st.title||'Runde '+id)+'</b><br><span class="small">'+esc(st.klasse||'')+(st.created?' · '+new Date(st.created).toLocaleDateString('de-CH'):'')+' · '+n+'/'+NT+' Kacheln · '+((st.lang||'de').toUpperCase())+' · Code '+esc(id)+'</span></div><span><button class="op" data-id="'+id+'">Am Beamer öffnen</button> <button class="del" data-id="'+id+'" title="Runde löschen">✕</button></span></div>'}).join('')+'</div>':''}
  ${ONLINE?'':'<p class="warn">Demo-Modus: keine Serververbindung eingetragen. Die Runde funktioniert nur in mehreren Tabs desselben Browsers.</p>'}
  <p class="small" style="margin-top:18px">Autor: Amedeo Primo · erstellt mit Claude (Anthropic)</p></div>`;
  $('tb').onclick=viewCreate;
  document.querySelectorAll('.op').forEach(b=>b.onclick=()=>location.href=baseURL()+'?r='+b.dataset.id+'#beamer');
  document.querySelectorAll('.del').forEach(b=>b.onclick=()=>{const st=LS.get('gwp-state-'+b.dataset.id);if(confirm('Runde «'+((st&&st.title)||b.dataset.id)+'» löschen?')){localStorage.removeItem('gwp-state-'+b.dataset.id);viewStart()}})}
 function viewCreate(){let pick=null;$('app').innerHTML=`<div class="center card wide"><h1>Neue Runde</h1>
+ <div class="row"><label>Sprache der Runde <select id="lg">${LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('')}</select></label></div>
  <div class="row"><label style="flex:1">Name der Runde <input id="rt" placeholder="z. B. Repetition Grenzwerte im Unendlichen" style="width:100%"></label><label>Klasse <input id="kl" value="5b" style="width:6em"></label></div>
  <p>Namen der Schülerinnen und Schüler (ein Name pro Zeile, Vornamen genügen):</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
  <p class="small">Die ${NT} Kacheln werden gleichmässig verteilt. Die Namen werden nur auf diesem Computer gespeichert und während der Runde an die Geräte der Klasse übermittelt.</p>
@@ -182,25 +220,25 @@ function viewCreate(){let pick=null;$('app').innerHTML=`<div class="center card 
  $('rnd').onclick=async()=>{if(!results.length){const c=CATS[Math.floor(Math.random()*CATS.length)];await search(c[1])}if(results.length){pick=results[Math.floor(Math.random()*results.length)];gallery(results);showSel()}};
  showSel();search(CATS[0][1]);
  $('go').onclick=()=>{const names=[...new Set($('nm').value.split('\n').map(s=>s.trim()).filter(Boolean))].slice(0,NT);if(!names.length){$('err').textContent='Bitte Namen eingeben.';return}if(!pick){$('err').textContent='Bitte ein Bild wählen.';return}
-  const id=newId();LS.set('gwp-state-'+id,{names,seed:Math.floor(Math.random()*1e6),klasse:$('kl').value.trim()||'Klasse',title:$('rt').value.trim()||('Grenzwert-Puzzle '+($('kl').value.trim()||'')).trim(),created:Date.now(),img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
+  const id=newId();LS.set('gwp-state-'+id,{names,seed:Math.floor(Math.random()*1e6),klasse:$('kl').value.trim()||'Klasse',title:$('rt').value.trim()||('Grenzwert-Puzzle '+($('kl').value.trim()||'')).trim(),lang:$('lg').value,created:Date.now(),img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
 /* ---------- Beamer ---------- */
 function viewBeamer(){const st=LS.get('gwp-state-'+ROOM);if(!st){$('app').innerHTML='<div class="center card"><h1>Runde nicht gefunden</h1><p>Diese Runde wurde auf einem anderen Computer erstellt.</p><a href="'+baseURL()+'">Zur Startseite</a></div>';return}
  const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;
- const url=baseURL()+'?r='+ROOM;const T=transport(ROOM);
+ LANG=st.lang||'de';document.documentElement.lang=LANG;const url=baseURL()+'?r='+ROOM;const T=transport(ROOM);
  $('app').innerHTML=`<div class="beamer"><div class="board" id="board"><img src="${st.img&&st.img.image_id?aicURL(st.img,1686):imgURL(st)}" alt="" id="bimg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\/\d+,\/0\/default/,'/843,/0/default')}"><div id="grid" class="grid"></div><div id="conf"></div><div id="credit">${esc(imgCredit(st.img))}</div></div>
- <aside><h2>${esc(st.title||'Grenzwert-Puzzle')} <span id="cs"></span></h2><div id="qr" class="qr"></div><p class="url">${esc(url)}</p><p>Code: <b class="code">${esc(ROOM)}</b></p>
- <div class="prog"><div id="pbar"></div></div><p id="ptxt"></p><h3>Zuletzt gelöst</h3><ul id="last"></ul>
- <p class="small"><label><input type="checkbox" id="tm"> Lehrer-Modus (Kachel antippen = aufdecken)</label></p>
- <p class="small"><button id="fs">⛶ Vollbild</button> <button id="nr">Neue Runde</button></p></aside></div>`;
+ <aside><h2>${esc(st.title||'Grenzwert-Puzzle')} <span id="cs"></span></h2><div id="qr" class="qr"></div><p class="url">${esc(url)}</p><p>${L('code')}: <b class="code">${esc(ROOM)}</b></p>
+ <div class="prog"><div id="pbar"></div></div><p id="ptxt"></p><h3>${L('last')}</h3><ul id="last"></ul>
+ <p class="small"><label><input type="checkbox" id="tm"> ${L('teach')}</label></p>
+ <p class="small"><button id="fs">${L('full')}</button> <button id="nr">${L('newr')}</button></p></aside></div>`;
  try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}
- const pub=()=>T.send('state',{names:st.names,seed:st.seed,klasse:st.klasse,title:st.title||'',img:st.img||null,solved:st.solved});
+ const pub=()=>T.send('state',{names:st.names,seed:st.seed,klasse:st.klasse,title:st.title||'',lang:LANG,img:st.img||null,solved:st.solved});
  const order=[];
- const upd=()=>{const n=Object.keys(st.solved).length;$('pbar').style.width=(100*n/NT)+'%';$('ptxt').textContent=n+' von '+NT+' Kacheln aufgedeckt';
-   $('last').innerHTML=order.slice(-8).reverse().map(t=>'<li>Kachel '+(t+1)+': <b>'+esc(st.solved[t])+'</b></li>').join('');if(n===NT&&!upd.done){upd.done=true;celebrate()}};
+ const upd=()=>{const n=Object.keys(st.solved).length;$('pbar').style.width=(100*n/NT)+'%';$('ptxt').textContent=L('shown',{n,N:NT});
+   $('last').innerHTML=order.slice(-8).reverse().map(t=>'<li>'+L('tile')+' '+(t+1)+': <b>'+esc(st.solved[t])+'</b></li>').join('');if(n===NT&&!upd.done){upd.done=true;celebrate()}};
  const show=(t,flash)=>{const d=$('t'+t);if(!d)return;d.classList.add('open');d.querySelector('.who').textContent=st.solved[t];if(flash){d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),2500)}};
  const solve=(t,who)=>{t=+t;if(!(t>=0&&t<NT)||st.solved[t]!==undefined)return;st.solved[t]=String(who).slice(0,40);LS.set('gwp-state-'+ROOM,st);order.push(t);show(t,true);upd();pub()};
  const grid=$('grid');for(let t=0;t<NT;t++){const d=document.createElement('div');d.className='tile';d.id='t'+t;d.style.gridColumn=(t%COLS+1);d.style.gridRow=(Math.floor(t/COLS)+1);
-  d.innerHTML='<span class="num">'+(t+1)+'</span><span class="who">'+esc(owner[t]||'')+'</span>';d.onclick=()=>{if($('tm').checked&&st.solved[t]===undefined&&confirm('Kachel '+(t+1)+' aufdecken?'))solve(t,'Lehrperson')};grid.appendChild(d)}
+  d.innerHTML='<span class="num">'+(t+1)+'</span><span class="who">'+esc(owner[t]||'')+'</span>';d.onclick=()=>{if($('tm').checked&&st.solved[t]===undefined&&confirm(L('reveal',{n:t+1})))solve(t,L('teacher'))};grid.appendChild(d)}
  for(const t in st.solved){order.push(+t);show(+t,false)}upd();
  T.on('solve',p=>{if(p&&st.names.includes(p.student))solve(p.tile,p.student)});T.on('hello',pub);
  T.on('_status',v=>{$('cs').innerHTML=dot(v);if(v==='online'||v==='demo')pub()});setInterval(pub,8000);
@@ -213,33 +251,33 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
  const tries={},vals={};let extra=LS.get('gwp-extra-'+ROOM)||[];let me=localStorage.getItem('gwp-me-'+ROOM);
  const save=()=>{LS.set('gwp-mine-'+ROOM,[...mine]);LS.set('gwp-extra-'+ROOM,extra)};
  const resend=()=>{if(!st||!me)return;for(const t of mine)if(st.solved[t]===undefined)T.send('solve',{tile:t,student:me})};
- const render=()=>{document.querySelectorAll('.task[data-t] .ai').forEach(i=>vals[i.closest('.task').dataset.t]=i.value);
-  if(!st){$('app').innerHTML='<div class="center card"><h1>Grenzwert-Puzzle '+dot(T.status)+'</h1><p>Verbinde mit dem Beamer … (Runde '+esc(ROOM)+')</p><p class="small">Die Lehrperson muss die Runde am Beamer geöffnet haben.</p><p><a href="'+baseURL()+'">Anderen Code eingeben</a></p></div>';return}
+ const render=()=>{if(st&&st.lang)LANG=st.lang;document.documentElement.lang=LANG;document.querySelectorAll('.task[data-t] .ai').forEach(i=>vals[i.closest('.task').dataset.t]=i.value);
+  if(!st){$('app').innerHTML='<div class="center card"><h1>Grenzwert-Puzzle '+dot(T.status)+'</h1><p>'+L('connect')+' ('+esc(ROOM)+')</p><p class="small">'+L('needb')+'</p></div>';return}
   const map=assign(st.names,st.seed);
-  if(!me||!map[me]){$('app').innerHTML=`<div class="center card"><h1>Grenzwert-Puzzle</h1><p>Wählen Sie Ihren Namen:</p><div class="names">${st.names.map(n=>'<button class="nb" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')}</div></div>`;
+  if(!me||!map[me]){$('app').innerHTML=`<div class="center card"><h1>Grenzwert-Puzzle</h1><p>${L('pick')}</p><div class="names">${st.names.map(n=>'<button class="nb" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')}</div></div>`;
    document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{me=b.dataset.n;localStorage.setItem('gwp-me-'+ROOM,me);render()});return}
   const my=map[me],isS=t=>st.solved[t]!==undefined,done=my.filter(isS).length;
   const open=[...Array(NT).keys()].filter(t=>!isS(t)&&!my.includes(t)&&!extra.includes(t));
-  $('app').innerHTML=`<div class="stud"><header><b>${esc(me)}</b> ${dot(T.status)} <span class="small">· ${esc(st.title||'Runde '+ROOM)} · <a href="#" id="sw">Name wechseln</a></span></header>
-   <p>Ihre Kacheln: <b>${done} von ${my.length}</b> gelöst. Bestimmen Sie den Grenzwert und tippen Sie das Resultat ein (z. B. <code>-3/4</code>, <code>2.5</code>, <code>+∞</code>).</p>
+  $('app').innerHTML=`<div class="stud"><header><b>${esc(me)}</b> ${dot(T.status)} <span class="small">· ${esc(st.title||'Runde '+ROOM)} · <a href="#" id="sw">${L('switchn')}</a></span></header>
+   <p>${L('mine',{d:done,m:my.length,ex:'<code>-3/4</code>, <code>2.5</code>, <code>+∞</code>'})}</p>
    <div id="tasks"></div>
-   ${done===my.length?`<div class="help"><h3>Fertig! Helfen Sie mit</h3><p>Diese Kacheln sind noch offen. Übernehmen Sie eine:</p><div class="names">${open.slice(0,12).map(t=>'<button class="xb" data-t="'+t+'">Kachel '+(t+1)+'</button>').join('')||'<i>Keine offenen Kacheln mehr.</i>'}</div></div>`:''}</div>`;
+   ${done===my.length?`<div class="help"><h3>${L('done')}</h3><p>${L('openl')}</p><div class="names">${open.slice(0,12).map(t=>'<button class="xb" data-t="'+t+'">'+L('tile')+' '+(t+1)+'</button>').join('')||'<i>'+L('none')+'</i>'}</div></div>`:''}</div>`;
   $('sw').onclick=e=>{e.preventDefault();me=null;localStorage.removeItem('gwp-me-'+ROOM);render()};
   document.querySelectorAll('.xb').forEach(b=>b.onclick=()=>{extra.push(+b.dataset.t);save();render()});
   const box=$('tasks');for(const t of [...my,...extra]){const Tk=genTask(st.seed,t,st.names.length),ok=isS(t),pend=!ok&&mine.has(t);const d=document.createElement('div');d.className='task'+(ok?' ok':'');d.dataset.t=t;
    const bp=pieceStyle(st,t,200);
-   d.innerHTML=`<div class="th"><span class="tn">Kachel ${t+1}</span>${ok?'<span class="okb">✓ aufgedeckt'+(st.solved[t]!==me?' von '+esc(st.solved[t]):'')+'</span>':pend?'<span class="okb">✓ richtig, wird übermittelt …</span>':''}</div>
+   d.innerHTML=`<div class="th"><span class="tn">${L('tile')} ${t+1}</span>${ok?'<span class="okb">'+L('solved')+(st.solved[t]!==me?' '+L('by')+' '+esc(st.solved[t]):'')+'</span>':pend?'<span class="okb">'+L('pend')+'</span>':''}</div>
     <div class="tex">${K(Tk.tex+(ok||pend?'='+ansTex(Tk.ans):''),true)}</div>
-    ${ok?`<div class="piece" style="${bp}"></div>`:pend?'':`<div class="inp"><input class="ai" inputmode="none" autocomplete="off" placeholder="Resultat"><div class="pad">${['7','8','9','/','4','5','6','−','1','2','3','.','0','+∞','−∞','⌫'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')}</div><button class="pri chk">Prüfen</button><div class="fb"></div></div>`}`;
+    ${ok?`<div class="piece" style="${bp}"></div>`:pend?'':`<div class="inp"><input class="ai" inputmode="none" autocomplete="off" placeholder="${L('res')}"><div class="pad">${['7','8','9','/','4','5','6','−','1','2','3','.','0','+∞','−∞','⌫'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')}</div><button class="pri chk">${L('check')}</button><div class="fb"></div></div>`}`;
    box.appendChild(d);if(ok||pend)continue;
    const inp=d.querySelector('.ai'),fb=d.querySelector('.fb');if(vals[t])inp.value=vals[t];
    d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')inp.value=inp.value.slice(0,-1);else if(k.includes('∞'))inp.value=k;else{if(inp.value.includes('∞'))inp.value='';inp.value+=k}});
-   const check=()=>{const v=parseAns(inp.value);if(isNaN(v)){fb.className='fb bad';fb.textContent='Bitte eine Zahl, einen Bruch oder ±∞ eingeben.';return}
-    if(same(v,Tk.ans)){mine.add(t);save();T.send('solve',{tile:t,student:me});fb.className='fb good';fb.textContent='Richtig! Ihre Kachel wird aufgedeckt …';setTimeout(render,700)}
-    else{tries[t]=(tries[t]||0)+1;fb.className='fb bad';fb.innerHTML='Falsch. Versuchen Sie es nochmals.'+(tries[t]>=2?'<br><b>Tipp:</b> '+esc(Tk.hint):'')+(tries[t]>=4?'<br>Kontrollieren Sie Ihre Rechnung mit der Analysis-App (Rechenschritte).':'')}};
+   const check=()=>{const v=parseAns(inp.value);if(isNaN(v)){fb.className='fb bad';fb.textContent=L('invalid');return}
+    if(same(v,Tk.ans)){mine.add(t);save();T.send('solve',{tile:t,student:me});fb.className='fb good';fb.textContent=L('right');setTimeout(render,700)}
+    else{tries[t]=(tries[t]||0)+1;fb.className='fb bad';fb.innerHTML=L('wrong')+(tries[t]>=2?'<br><b>'+L('tip')+'</b> '+esc(Tk.hint):'')+(tries[t]>=4?'<br>'+L('app'):'')}};
    d.querySelector('.chk').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}}};
- T.on('state',p=>{if(!p||!Array.isArray(p.names))return;const first=!st;const before=st?JSON.stringify(st.solved):'';st={names:p.names,seed:p.seed,klasse:p.klasse,title:typeof p.title==='string'?p.title.slice(0,80):'',img:p.img&&typeof p.img==='object'&&/^[0-9a-f-]{20,60}$/i.test(p.img.image_id||'')?p.img:null,solved:p.solved||{}};LS.set('gwp-cache-'+ROOM,st);
-   resend();if(first||before!==JSON.stringify(st.solved))render()});
+ T.on('state',p=>{if(!p||!Array.isArray(p.names))return;const first=!st;const before=st?JSON.stringify(st.solved)+st.lang:'';st={names:p.names,seed:p.seed,klasse:p.klasse,lang:['de','it','en'].includes(p.lang)?p.lang:'de',title:typeof p.title==='string'?p.title.slice(0,80):'',img:p.img&&typeof p.img==='object'&&/^[0-9a-f-]{20,60}$/i.test(p.img.image_id||'')?p.img:null,solved:p.solved||{}};LS.set('gwp-cache-'+ROOM,st);
+   resend();if(first||before!==JSON.stringify(st.solved)+st.lang)render()});
  T.on('_status',()=>{T.send('hello',{});render()});
  setInterval(()=>{if(!st)T.send('hello',{});else resend()},3000);
  render()}

@@ -12,19 +12,25 @@ input,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border
 h1{margin:0 0 10px}.row{display:flex;gap:8px;margin:12px 0}.row input{flex:1}.small{font-size:15px;color:#555}.warn{background:#fff4d6;border:1px solid #e9c46a;padding:8px 12px;border-radius:8px;font-size:15px}
 .err{color:#b00020}hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 /* Beamer */
-.beamer{display:flex;gap:18px;padding:14px;height:100vh}.board{position:relative;flex:1;aspect-ratio:4/3;max-height:calc(100vh - 28px);align-self:center;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+body.bm{background:#d9c7a7}
+.beamer{display:flex;gap:18px;padding:14px;height:100vh}.board{position:relative;flex:1;aspect-ratio:4/3;max-height:calc(100vh - 28px);align-self:center;border-radius:4px;box-shadow:0 0 0 6px #a88b5c,0 10px 30px rgba(60,40,10,.35);background:#c9b48e}
 .board img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr)}
-.tile{position:relative;background:linear-gradient(135deg,#2c3e70,#1f2a4d);border:1.5px solid #fff3;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity 1.2s ease, transform 1.2s ease;cursor:default}
-.tile:nth-child(odd){background:linear-gradient(135deg,#34497f,#243259)}
-.tile .num{font-size:clamp(14px,2.2vw,32px);font-weight:bold;line-height:1.1}.tile .who{font-size:clamp(12px,1.45vw,22px);font-weight:600;opacity:.95;max-width:96%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
-.tile.open{background:transparent!important;border-color:transparent}.tile.open .num{display:none}.tile.open .who{opacity:0;transition:opacity 1s 6s}
-.tile.open.flash{animation:pop 1.2s ease}.tile.open.flash .who{opacity:1;background:#fffd;color:#111;padding:2px 8px;border-radius:6px;font-size:clamp(13px,1.5vw,22px);transition:none}
-@keyframes pop{0%{background:#ffd34d;transform:scale(.6)}60%{background:#ffd34d55;transform:scale(1.08)}100%{background:transparent;transform:scale(1)}}
-aside{width:300px;flex:none;background:#fff;border-radius:12px;padding:14px 16px;overflow:auto;border:1px solid var(--line)}aside h2{margin:0 0 8px;font-size:24px}aside h3{margin:14px 0 4px;font-size:18px}
-.qr svg{width:100%;height:auto}.url{font-size:12px;word-break:break-all;color:#555;margin:4px 0}.code{font-size:28px;letter-spacing:3px}
-.prog{height:14px;background:#eee;border-radius:7px;overflow:hidden}#pbar{height:100%;width:0;background:linear-gradient(90deg,#2ecc71,#27ae60);transition:width .8s}
-#last{padding-left:18px;margin:4px 0;font-size:15px}
+.grid{position:absolute;inset:0}.grid svg{width:100%;height:100%;display:block;overflow:visible}
+.pz path{fill:#efe3cb;stroke:#8a6d42;stroke-width:1.4;transition:opacity 1.2s ease}.pz.alt path{fill:#e7d6b6}
+.pz{transform-box:fill-box;transform-origin:center;cursor:default}
+.pz .num{font:700 30px "STIX Two Text",Georgia,serif;fill:#6b5230;text-anchor:middle;transition:opacity 1s}
+.pz .who{font-family:system-ui,"Segoe UI",Arial,sans-serif;font-weight:700;fill:#5a4020;text-anchor:middle;paint-order:stroke;stroke:#efe3cb;stroke-width:4px;stroke-linejoin:round}
+.pz.alt .who{stroke:#e7d6b6}
+.pz.open path,.pz.open .num{opacity:0}.pz.open .who{opacity:0;fill:#111;stroke:#fff;stroke-width:5px;transition:opacity 1s 6s}
+.pz.open.flash{animation:pop 1.2s ease}.pz.open.flash .who{opacity:1;transition:none}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+aside{width:320px;flex:none;background:#f3e9d6;border-radius:8px;padding:14px 16px;overflow:auto;border:2px solid #a88b5c;color:#4a3820}aside h2{margin:0 0 8px;font-size:24px}aside h3{margin:12px 0 6px;font-size:18px}
+.qr{width:150px;background:#fff;padding:4px;border-radius:4px}.qr svg{width:100%;height:auto;display:block}.url{font-size:12px;word-break:break-all;color:#6b5230;margin:4px 0}.code{font-size:26px;letter-spacing:3px}
+.prog{height:14px;background:#efe3cb;border:1px solid #a88b5c;border-radius:7px;overflow:hidden}#pbar{height:100%;width:0;background:#7a5a2e;transition:width .8s}
+.pers{font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:15px}.pers.two{columns:2;column-gap:12px;font-size:13px}
+.pr{display:flex;align-items:center;gap:6px;padding:2px 4px;border-radius:5px;break-inside:avoid;transition:background .6s}.pn{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pb{display:flex;gap:2px;flex:none}.pb i{width:11px;height:11px;border:1.5px solid #8a6d42;border-radius:2px}.pb i.f{background:#7a5a2e}
+.pr.fin .pn{color:#2e7d32}.pr.fin .pb i.f{background:#2e7d32;border-color:#2e7d32}.pr.now{background:#ffd34d}
 #conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}#conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(max-width:900px){.beamer{flex-direction:column;height:auto}aside{width:auto}}
@@ -104,7 +110,7 @@ function parseAns(str){let s=String(str).trim().replace(/\s/g,'').replace(/−/g
 const same=(a,b)=>a===b||(isFinite(a)&&isFinite(b)&&Math.abs(a-b)<1e-6);
 /* ---------- Sprachen ---------- */
 const I18N={
-de:{code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',tile:'Kachel',teach:'Lehrer-Modus (Kachel antippen = aufdecken)',full:'⛶ Vollbild',newr:'Neue Runde',reveal:'Kachel {n} aufdecken?',teacher:'Lehrperson',
+de:{prog:'Fortschritt',code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',tile:'Kachel',teach:'Lehrer-Modus (Kachel antippen = aufdecken)',full:'⛶ Vollbild',newr:'Neue Runde',reveal:'Kachel {n} aufdecken?',teacher:'Lehrperson',
  connect:'Verbinde mit dem Beamer …',needb:'Die Lehrperson muss die Runde am Beamer geöffnet haben.',pick:'Wählen Sie Ihren Namen:',switchn:'Name wechseln',
  mine:'Ihre Kacheln: <b>{d} von {m}</b> gelöst. Bestimmen Sie den Grenzwert und tippen Sie das Resultat ein (z. B. {ex}).',done:'Fertig! Helfen Sie mit',openl:'Diese Kacheln sind noch offen. Übernehmen Sie eine:',none:'Keine offenen Kacheln mehr.',
  solved:'✓ aufgedeckt',by:'von',pend:'✓ richtig, wird übermittelt …',res:'Resultat',check:'Prüfen',invalid:'Bitte eine Zahl, einen Bruch oder ±∞ eingeben.',right:'Richtig! Ihre Kachel wird aufgedeckt …',wrong:'Falsch. Versuchen Sie es nochmals.',tip:'Tipp:',app:'Kontrollieren Sie Ihre Rechnung mit der Analysis-App (Rechenschritte).',
@@ -119,7 +125,7 @@ de:{code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',ti
  wurzel:'Klammern Sie unter der Wurzel in Zähler und Nenner die höchste Potenz aus.',
  kubik:'Klammern Sie in der Klammer die höchste Potenz aus. Was ist die dritte Wurzel des Resultats?',
  potexp:'Eine Exponentialfunktion wächst schneller als jede Potenz. Für x → −∞ strebt sie gegen 0.'}},
-it:{code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
+it:{prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
  connect:'Collegamento al proiettore …',needb:'Il docente deve aver aperto la partita sul proiettore.',pick:'Scelga il Suo nome:',switchn:'Cambia nome',
  mine:'Le Sue tessere: <b>{d} di {m}</b> risolte. Determini il limite e inserisca il risultato (p. es. {ex}).',done:'Finito! Aiuti gli altri',openl:'Queste tessere sono ancora aperte. Ne prenda una:',none:'Non ci sono più tessere aperte.',
  solved:'✓ scoperta',by:'da',pend:'✓ giusto, invio in corso …',res:'Risultato',check:'Controlla',invalid:'Inserisca un numero, una frazione oppure ±∞.',right:'Giusto! La Sua tessera viene scoperta …',wrong:'Sbagliato. Riprovi.',tip:'Suggerimento:',app:'Controlli il Suo calcolo con la Analysis-App (Rechenschritte).',
@@ -134,7 +140,7 @@ it:{code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',
  wurzel:'Sotto la radice raccolga la potenza più alta al numeratore e al denominatore.',
  kubik:'Dentro la parentesi raccolga la potenza più alta. Qual è la radice cubica del risultato?',
  potexp:'Un\'esponenziale cresce più in fretta di qualsiasi potenza. Per x → −∞ tende a 0.'}},
-en:{code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently solved',tile:'Tile',teach:'Teacher mode (tap a tile = reveal it)',full:'⛶ Full screen',newr:'New round',reveal:'Reveal tile {n}?',teacher:'Teacher',
+en:{prog:'Progress',code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently solved',tile:'Tile',teach:'Teacher mode (tap a tile = reveal it)',full:'⛶ Full screen',newr:'New round',reveal:'Reveal tile {n}?',teacher:'Teacher',
  connect:'Connecting to the projector …',needb:'Your teacher must have opened the round on the projector.',pick:'Choose your name:',switchn:'Change name',
  mine:'Your tiles: <b>{d} of {m}</b> solved. Find the limit and type in the result (e.g. {ex}).',done:'Done! Help the others',openl:'These tiles are still open. Take one:',none:'No open tiles left.',
  solved:'✓ revealed',by:'by',pend:'✓ correct, sending …',res:'Result',check:'Check',invalid:'Please enter a number, a fraction or ±∞.',right:'Correct! Your tile is being revealed …',wrong:'Wrong. Try again.',tip:'Hint:',app:'Check your work with the Analysis-App (Rechenschritte).',
@@ -221,31 +227,49 @@ function viewCreate(){let pick=null;$('app').innerHTML=`<div class="center card 
  showSel();search(CATS[0][1]);
  $('go').onclick=()=>{const names=[...new Set($('nm').value.split('\n').map(s=>s.trim()).filter(Boolean))].slice(0,NT);if(!names.length){$('err').textContent='Bitte Namen eingeben.';return}if(!pick){$('err').textContent='Bitte ein Bild wählen.';return}
   const id=newId();LS.set('gwp-state-'+id,{names,seed:Math.floor(Math.random()*1e6),klasse:$('kl').value.trim()||'Klasse',title:$('rt').value.trim()||('Grenzwert-Puzzle '+($('kl').value.trim()||'')).trim(),lang:$('lg').value,created:Date.now(),img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
+/* ---------- Puzzleteile (SVG) ---------- */
+const CS=100;
+function fitName(el,nm){const n=String(nm||'').length||1;el.setAttribute('font-size',Math.min(19,Math.round(88/(n*0.56))))}
+function jigsawSVG(seed,owner){const R=rng(seed*7+13);const H=[],V=[];
+ for(let r=0;r<=ROWS;r++){H[r]=[];for(let c=0;c<COLS;c++)H[r][c]=(r===0||r===ROWS)?0:(R()<.5?1:-1)}
+ for(let r=0;r<ROWS;r++){V[r]=[];for(let c=0;c<=COLS;c++)V[r][c]=(c===0||c===COLS)?0:(R()<.5?1:-1)}
+ const K=[[35,0],[38,0],[40,4],[37,10],[33,20],[67,20],[63,10],[60,4],[62,0],[65,0]];
+ const edge=(P,Q,sg)=>{const dx=(Q[0]-P[0])/100,dy=(Q[1]-P[1])/100;const nx=dy,ny=-dx;/* links der Laufrichtung = aussen bei Uhrzeigersinn */
+  if(!sg)return' L'+Q[0]+' '+Q[1];const f=([u,v])=>(P[0]+u*dx+v*sg*nx).toFixed(1)+' '+(P[1]+u*dy+v*sg*ny).toFixed(1);
+  return' L'+f(K[0])+' C'+f(K[1])+' '+f(K[2])+' '+f(K[3])+' C'+f(K[4])+' '+f(K[5])+' '+f(K[6])+' C'+f(K[7])+' '+f(K[8])+' '+f(K[9])+' L'+Q[0]+' '+Q[1]};
+ let out='';for(let t=0;t<NT;t++){const c=t%COLS,r=Math.floor(t/COLS),x=c*CS,y=r*CS;
+  /* Vorzeichen: +1 = Nase nach aussen */
+  const top=-H[r][c],bot=H[r+1][c],lef=-V[r][c],rig=V[r][c+1];
+  const d='M'+x+' '+y+edge([x,y],[x+CS,y],top)+edge([x+CS,y],[x+CS,y+CS],rig)+edge([x+CS,y+CS],[x,y+CS],bot)+edge([x,y+CS],[x,y],lef)+'Z';
+  out+='<g class="pz'+((r+c)%2?' alt':'')+'" id="t'+t+'"><path d="'+d+'"/><text class="num" x="'+(x+50)+'" y="'+(y+47)+'">'+(t+1)+'</text><text class="who" x="'+(x+50)+'" y="'+(y+72)+'">'+esc(owner[t]||'')+'</text></g>'}
+ return'<svg viewBox="-2 -2 '+(COLS*CS+4)+' '+(ROWS*CS+4)+'" preserveAspectRatio="none">'+out+'</svg>'}
 /* ---------- Beamer ---------- */
 function viewBeamer(){const st=LS.get('gwp-state-'+ROOM);if(!st){$('app').innerHTML='<div class="center card"><h1>Runde nicht gefunden</h1><p>Diese Runde wurde auf einem anderen Computer erstellt.</p><a href="'+baseURL()+'">Zur Startseite</a></div>';return}
  const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;
- LANG=st.lang||'de';document.documentElement.lang=LANG;const url=baseURL()+'?r='+ROOM;const T=transport(ROOM);
+ LANG=st.lang||'de';document.documentElement.lang=LANG;document.body.classList.add('bm');const url=baseURL()+'?r='+ROOM;const T=transport(ROOM);
  $('app').innerHTML=`<div class="beamer"><div class="board" id="board"><img src="${st.img&&st.img.image_id?aicURL(st.img,1686):imgURL(st)}" alt="" id="bimg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\/\d+,\/0\/default/,'/843,/0/default')}"><div id="grid" class="grid"></div><div id="conf"></div><div id="credit">${esc(imgCredit(st.img))}</div></div>
  <aside><h2>${esc(st.title||'Grenzwert-Puzzle')} <span id="cs"></span></h2><div id="qr" class="qr"></div><p class="url">${esc(url)}</p><p>${L('code')}: <b class="code">${esc(ROOM)}</b></p>
- <div class="prog"><div id="pbar"></div></div><p id="ptxt"></p><h3>${L('last')}</h3><ul id="last"></ul>
+ <div class="prog"><div id="pbar"></div></div><p id="ptxt"></p><h3>${L('prog')}</h3><div id="pers" class="pers"></div>
  <p class="small"><label><input type="checkbox" id="tm"> ${L('teach')}</label></p>
  <p class="small"><button id="fs">${L('full')}</button> <button id="nr">${L('newr')}</button></p></aside></div>`;
  try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}
  const pub=()=>T.send('state',{names:st.names,seed:st.seed,klasse:st.klasse,title:st.title||'',lang:LANG,img:st.img||null,solved:st.solved});
  const order=[];
  const upd=()=>{const n=Object.keys(st.solved).length;$('pbar').style.width=(100*n/NT)+'%';$('ptxt').textContent=L('shown',{n,N:NT});
-   $('last').innerHTML=order.slice(-8).reverse().map(t=>'<li>'+L('tile')+' '+(t+1)+': <b>'+esc(st.solved[t])+'</b></li>').join('');if(n===NT&&!upd.done){upd.done=true;celebrate()}};
- const show=(t,flash)=>{const d=$('t'+t);if(!d)return;d.classList.add('open');d.querySelector('.who').textContent=st.solved[t];if(flash){d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),2500)}};
+   const lastW=order.length?st.solved[order[order.length-1]]:null;
+   $('pers').innerHTML=st.names.map(nm=>{const ts=map[nm]||[];const k=ts.filter(t=>st.solved[t]!==undefined).length;return'<div class="pr'+(k===ts.length&&ts.length?' fin':'')+(nm===lastW?' now':'')+'"><span class="pn">'+esc(nm)+'</span><span class="pb">'+ts.map(t=>'<i'+(st.solved[t]!==undefined?' class="f"':'')+'></i>').join('')+'</span></div>'}).join('');
+   $('pers').classList.toggle('two',st.names.length>14);if(n===NT&&!upd.done){upd.done=true;celebrate()}};
+ const show=(t,flash)=>{const d=$('t'+t);if(!d)return;const w=d.querySelector('.who');w.textContent=st.solved[t];fitName(w,st.solved[t]);d.classList.add('open');if(flash){d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),7000)}};
  const solve=(t,who)=>{t=+t;if(!(t>=0&&t<NT)||st.solved[t]!==undefined)return;st.solved[t]=String(who).slice(0,40);LS.set('gwp-state-'+ROOM,st);order.push(t);show(t,true);upd();pub()};
- const grid=$('grid');for(let t=0;t<NT;t++){const d=document.createElement('div');d.className='tile';d.id='t'+t;d.style.gridColumn=(t%COLS+1);d.style.gridRow=(Math.floor(t/COLS)+1);
-  d.innerHTML='<span class="num">'+(t+1)+'</span><span class="who">'+esc(owner[t]||'')+'</span>';d.onclick=()=>{if($('tm').checked&&st.solved[t]===undefined&&confirm(L('reveal',{n:t+1})))solve(t,L('teacher'))};grid.appendChild(d)}
+ const grid=$('grid');grid.innerHTML=jigsawSVG(st.seed,owner);
+ for(let t=0;t<NT;t++){const d=$('t'+t);fitName(d.querySelector('.who'),owner[t]||'');d.onclick=()=>{if($('tm').checked&&st.solved[t]===undefined&&confirm(L('reveal',{n:t+1})))solve(t,L('teacher'))}}
  for(const t in st.solved){order.push(+t);show(+t,false)}upd();
  T.on('solve',p=>{if(p&&st.names.includes(p.student))solve(p.tile,p.student)});T.on('hello',pub);
  T.on('_status',v=>{$('cs').innerHTML=dot(v);if(v==='online'||v==='demo')pub()});setInterval(pub,8000);
  $('fs').onclick=()=>{const e=document.documentElement;document.fullscreenElement?document.exitFullscreen():e.requestFullscreen&&e.requestFullscreen()};
  $('nr').onclick=()=>{location.href=baseURL()}}
 function celebrate(){const cr=$('credit');if(cr)cr.classList.add('show');const c=$('conf');const cols=['#e74c3c','#f1c40f','#2ecc71','#3498db','#9b59b6','#e67e22'];for(let i=0;i<120;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=Math.random()*1.5+'s';p.style.animationDuration=(2.5+Math.random()*2)+'s';c.appendChild(p)}
-  document.querySelectorAll('.tile .who').forEach(w=>w.style.opacity=0)}
+  document.querySelectorAll('.pz .who').forEach(w=>w.style.opacity=0)}
 /* ---------- Schüler ---------- */
 function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);const mine=new Set(LS.get('gwp-mine-'+ROOM)||[]);
  const tries={},vals={};let extra=LS.get('gwp-extra-'+ROOM)||[];let me=localStorage.getItem('gwp-me-'+ROOM);

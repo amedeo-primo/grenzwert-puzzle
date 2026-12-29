@@ -55,6 +55,10 @@ body.thm .selimg{border-color:#d9c9ad}body.thm .warn{font-weight:600}
 .logo{width:220px;margin:0 auto 6px}.logo.sm{width:140px;float:right;margin:0 0 0 12px}.logo svg{width:100%;height:auto;overflow:visible}
 body.thm .center>h1{margin-top:0}
 .lsw{float:right;display:flex;gap:4px}body.thm .lsb{min-height:34px;padding:4px 10px;font-size:14px}body.thm .lsb.on{background:#4a78c2;color:#fff;border-color:#2f5a9e}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:6px 0}
+.ty{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d9c9ad;border-radius:12px;padding:8px 10px;cursor:pointer}
+.ty input{width:20px;height:20px;accent-color:#4a78c2;flex:none}.tyl{flex:1;font-size:15px;line-height:1.2}.tyx{font-size:15px;font-weight:400;flex:none}
+.ty:has(input:not(:checked)){opacity:.55}body.thm .tq{min-height:32px;padding:2px 10px;font-size:14px;margin-left:4px}
 /* Schueler */
 .stud{max-width:760px;margin:0 auto;padding:14px}.stud header{padding:8px 0 4px;font-size:20px}
 .names{display:flex;flex-wrap:wrap;gap:8px}.nb{font-size:18px}
@@ -83,7 +87,12 @@ const CONFIG={"url":"https://hpbidfxyzmbmfujwkefv.supabase.co","anon":"sb_publis
 <script src="vendor/qrcode.js"></script>
 <script>
 /* ============ Grenzwert-Puzzle ============ */
-const COLS=8,ROWS=6,NT=COLS*ROWS;
+let COLS=8,ROWS=6,NT=COLS*ROWS,NA=NT,TSEL=null;/* NA = zugeteilte Kacheln, Rest = Bonus */
+const MAXT=120;
+function gridFor(T){let best=null;for(let r=1;r<=14;r++){const c=Math.ceil(T/r);if(c>16)continue;const w=c*r-T,sc=Math.abs(Math.log((c/r)/(4/3)))*3+w/T;if(!best||sc<best.sc)best={c,r,sc}}return best}
+function setGeom(st){if(st&&st.k&&Array.isArray(st.types)&&st.types.length){const T=Math.min(MAXT,st.names.length*st.k);const g=gridFor(T);COLS=g.c;ROWS=g.r;NT=COLS*ROWS;NA=T;TSEL=st.types.filter(x=>TYPES.includes(x));if(!TSEL.length)TSEL=TYPES.slice()}
+ else{COLS=8;ROWS=6;NT=48;NA=48;TSEL=null}}
+const tilesOf=st=>{const a=[COLS,ROWS,NT,NA,TSEL];setGeom(st);const n=NT;[COLS,ROWS,NT,NA,TSEL]=a;return n};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const K=(t,d)=>{try{return katex.renderToString(t,{throwOnError:false,displayMode:!!d})}catch(e){return esc(t)}};
@@ -102,7 +111,9 @@ const INF='+\\infty',NINF='-\\infty';
 /* ---------- Aufgaben-Generator ---------- */
 const TYPES=['poly','gleich','kleiner','groesser','exp','expquot','exppot','summe','wurzel','kubik','potexp'];
 function lowTerms(r,deg,n){/* n zufällige tiefere Terme */const out=[];const es=shuffle([...Array(deg).keys()],r).slice(0,n).sort((a,b)=>b-a);for(const e of es)out.push([nz(r,-9,9),e]);return out}
-function typeOf(seed,tile,N){N=Math.max(1,N||1);const order=shuffle([...Array(NT).keys()],rng(seed+99)),p=order.indexOf(tile),k=Math.floor(p/N),i=p%N;return TYPES[(i+k*4+seed)%TYPES.length]}
+function typeOf(seed,tile,N){N=Math.max(1,N||1);const order=shuffle([...Array(NT).keys()],rng(seed+99)),p=order.indexOf(tile),k=Math.floor(p/N),i=p%N;
+ if(TSEL){const perm=shuffle(TSEL,rng(seed+5));const j=p<NA?k:Math.floor(NA/N)+(p-NA);return perm[j%perm.length]}/* alle haben dieselbe Typenfolge */
+ return TYPES[(i+k*4+seed)%TYPES.length]}
 function genTask(seed,tile,N){const r=rng(seed*7919+tile*104729+13);const type=typeOf(seed,tile,N);const s=r()<0.5?-1:1;let f,ans;
   const sgnInf=v=>v>0?Infinity:-Infinity;
   switch(type){
@@ -131,7 +142,7 @@ function parseAns(str){let s=String(str).trim().replace(/\s/g,'').replace(/−/g
 const same=(a,b)=>a===b||(isFinite(a)&&isFinite(b)&&Math.abs(a-b)<1e-6);
 /* ---------- Sprachen ---------- */
 const I18N={
-de:{prog:'Fortschritt',code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',tile:'Kachel',teach:'Lehrer-Modus (Kachel antippen = aufdecken)',full:'⛶ Vollbild',newr:'Neue Runde',reveal:'Kachel {n} aufdecken?',teacher:'Lehrperson',
+de:{bonus:'Bonus',prog:'Fortschritt',code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',tile:'Kachel',teach:'Lehrer-Modus (Kachel antippen = aufdecken)',full:'⛶ Vollbild',newr:'Neue Runde',reveal:'Kachel {n} aufdecken?',teacher:'Lehrperson',
  connect:'Verbinde mit dem Beamer …',needb:'Die Lehrperson muss die Runde am Beamer geöffnet haben.',pick:'Wählen Sie Ihren Namen:',switchn:'Name wechseln',
  mine:'Ihre Kacheln: <b>{d} von {m}</b> gelöst. Bestimmen Sie den Grenzwert und tippen Sie das Resultat ein (z. B. {ex}).',done:'Fertig! Helfen Sie mit',openl:'Diese Kacheln sind noch offen. Übernehmen Sie eine:',none:'Keine offenen Kacheln mehr.',
  solved:'✓ aufgedeckt',by:'von',pend:'✓ richtig, wird übermittelt …',res:'Resultat',check:'Prüfen',invalid:'Bitte eine Zahl, einen Bruch oder ±∞ eingeben.',right:'Richtig! Ihre Kachel wird aufgedeckt …',wrong:'Falsch. Versuchen Sie es nochmals.',tip:'Tipp:',app:'Kontrollieren Sie Ihre Rechnung mit der Analysis-App (Rechenschritte).',
@@ -146,7 +157,7 @@ de:{prog:'Fortschritt',code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'
  wurzel:'Klammern Sie unter der Wurzel in Zähler und Nenner die höchste Potenz aus.',
  kubik:'Klammern Sie in der Klammer die höchste Potenz aus. Was ist die dritte Wurzel des Resultats?',
  potexp:'Eine Exponentialfunktion wächst schneller als jede Potenz. Für x → −∞ strebt sie gegen 0.'}},
-it:{prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
+it:{bonus:'Bonus',prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
  connect:'Collegamento al proiettore …',needb:'Il docente deve aver aperto la partita sul proiettore.',pick:'Scelga il Suo nome:',switchn:'Cambia nome',
  mine:'Le Sue tessere: <b>{d} di {m}</b> risolte. Determini il limite e inserisca il risultato (p. es. {ex}).',done:'Finito! Aiuti gli altri',openl:'Queste tessere sono ancora aperte. Ne prenda una:',none:'Non ci sono più tessere aperte.',
  solved:'✓ scoperta',by:'da',pend:'✓ giusto, invio in corso …',res:'Risultato',check:'Controlla',invalid:'Inserisca un numero, una frazione oppure ±∞.',right:'Giusto! La Sua tessera viene scoperta …',wrong:'Sbagliato. Riprovi.',tip:'Suggerimento:',app:'Controlli il Suo calcolo con la Analysis-App (Rechenschritte).',
@@ -161,7 +172,7 @@ it:{prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere scoperte',last:'R
  wurzel:'Sotto la radice raccolga la potenza più alta al numeratore e al denominatore.',
  kubik:'Dentro la parentesi raccolga la potenza più alta. Qual è la radice cubica del risultato?',
  potexp:'Un\'esponenziale cresce più in fretta di qualsiasi potenza. Per x → −∞ tende a 0.'}},
-en:{prog:'Progress',code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently solved',tile:'Tile',teach:'Teacher mode (tap a tile = reveal it)',full:'⛶ Full screen',newr:'New round',reveal:'Reveal tile {n}?',teacher:'Teacher',
+en:{bonus:'Bonus',prog:'Progress',code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently solved',tile:'Tile',teach:'Teacher mode (tap a tile = reveal it)',full:'⛶ Full screen',newr:'New round',reveal:'Reveal tile {n}?',teacher:'Teacher',
  connect:'Connecting to the projector …',needb:'Your teacher must have opened the round on the projector.',pick:'Choose your name:',switchn:'Change name',
  mine:'Your tiles: <b>{d} of {m}</b> solved. Find the limit and type in the result (e.g. {ex}).',done:'Done! Help the others',openl:'These tiles are still open. Take one:',none:'No open tiles left.',
  solved:'✓ revealed',by:'by',pend:'✓ correct, sending …',res:'Result',check:'Check',invalid:'Please enter a number, a fraction or ±∞.',right:'Correct! Your tile is being revealed …',wrong:'Wrong. Try again.',tip:'Hint:',app:'Check your work with the Analysis-App (Rechenschritte).',
@@ -179,7 +190,8 @@ en:{prog:'Progress',code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently
 let LANG='de';const L=(k,v)=>{let t=(I18N[LANG]||I18N.de)[k];if(t==null)t=I18N.de[k];if(v)for(const x in v)t=t.split('{'+x+'}').join(v[x]);return t};
 const LANGS=[['de','Deutsch'],['it','Italiano'],['en','English']];
 /* ---------- Kachel-Zuteilung ---------- */
-function assign(names,seed){const order=shuffle([...Array(NT).keys()],rng(seed+99));const map={};names.forEach(n=>map[n]=[]);order.forEach((t,i)=>{if(names.length)map[names[i%names.length]].push(t)});for(const n in map)map[n].sort((a,b)=>a-b);return map}
+function bonusOf(seed){return new Set(shuffle([...Array(NT).keys()],rng(seed+99)).slice(NA))}
+function assign(names,seed){const order=shuffle([...Array(NT).keys()],rng(seed+99));const map={};names.forEach(n=>map[n]=[]);order.forEach((t,i)=>{if(names.length&&i<NA)map[names[i%names.length]].push(t)});for(const n in map)map[n].sort((a,b)=>a-b);return map}
 /* ---------- Bild ---------- */
 const svgURL=()=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#cfd8e6"/></svg>');
 /* Bilder des Art Institute of Chicago (CC0, IIIF) */
@@ -216,27 +228,40 @@ function newId(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0
 const dot=st=>'<span class="dot '+st+'" title="'+(st==='online'?'verbunden':st==='demo'?'Demo-Modus':'nicht verbunden')+'"></span>';
 /* ---------- Startseite ---------- */
 function savedRounds(){const L=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('gwp-state-')){const st=LS.get(k);if(st&&st.names)L.push({id:k.slice(10),st})}}return L.sort((a,b)=>(b.st.created||0)-(a.st.created||0))}
+const TLAB={
+ poly:['Polynom','Polinomio','Polynomial','2x^{3}-5x+1'],
+ gleich:['Bruch: Zählergrad = Nennergrad','Frazione: grado num. = grado den.','Fraction: equal degrees','\\dfrac{3x^{2}+1}{2x^{2}-x}'],
+ kleiner:['Bruch: Zählergrad < Nennergrad','Frazione: grado num. < grado den.','Fraction: lower degree on top','\\dfrac{4x+1}{x^{2}+3}'],
+ groesser:['Bruch: Zählergrad > Nennergrad','Frazione: grado num. > grado den.','Fraction: higher degree on top','\\dfrac{x^{3}-2}{x+1}'],
+ exp:['Exponentialfunktion','Funzione esponenziale','Exponential function','3\\cdot 2^{x}-5'],
+ expquot:['Quotient von Exponentialtermen','Quoziente di termini esponenziali','Quotient of exponential terms','\\dfrac{2\\cdot 3^{x}+1}{3^{x}-4}'],
+ exppot:['Potenz und Exponentialfunktion','Potenza ed esponenziale','Power and exponential','x^{3}-2^{x}'],
+ potexp:['Potenz durch Exponentialfunktion','Potenza diviso esponenziale','Power over exponential','\\dfrac{x^{2}}{2^{x}}'],
+ summe:['Summe mit Bruchterm','Somma con frazione','Sum with a fraction','\\dfrac{5}{x-2}+3'],
+ wurzel:['Wurzel','Radice','Square root','\\sqrt{\\dfrac{9x^{2}+1}{x^{2}+4}}'],
+ kubik:['Potenz mit Exponent 1/3','Potenza con esponente 1/3','Power with exponent 1/3','\\left(\\dfrac{8x^{3}+1}{x^{3}+2x}\\right)^{\\frac13}']};
+const TORD=['poly','gleich','kleiner','groesser','summe','wurzel','kubik','exp','expquot','exppot','potexp'];
 const UI={
-de:{sub:'Grenzwerte im Unendlichen lösen und gemeinsam ein Bild aufdecken.',create:'Neue Runde erstellen',saved:'Gespeicherte Runden',round:'Runde',tiles:'Kacheln',code:'Code',open:'Am Beamer öffnen',delt:'Runde löschen',delq:'Runde «{n}» löschen?',
+de:{few:' Achtung: {m} Typen gewählt, aber nur {k} Aufgaben pro Person. Alle erhalten dieselben {k} Typen (zufällig ausgewählt).',set:'Aufgaben',per:'Aufgaben pro Person',types:'Aufgabentypen',all:'alle',none:'keine',calc:'{N} Personen × {k} Aufgaben = {T} Puzzleteile ({c} × {r}).',calcb:' Dazu {b} Bonusteil(e) für alle, die fertig sind.',fair:'Alle erhalten dieselbe Folge von Aufgabentypen, aber mit anderen Zahlen.',errt:'Bitte mindestens einen Aufgabentyp wählen.',errmax:'Höchstens {M} Puzzleteile: bitte weniger Aufgaben pro Person.',ppl:'Personen',sub:'Grenzwerte im Unendlichen lösen und gemeinsam ein Bild aufdecken.',create:'Neue Runde erstellen',saved:'Gespeicherte Runden',round:'Runde',tiles:'Kacheln',code:'Code',open:'Am Beamer öffnen',delt:'Runde löschen',delq:'Runde «{n}» löschen?',
  demo:'Demo-Modus: keine Serververbindung eingetragen. Die Runde funktioniert nur in mehreren Tabs desselben Browsers.',author:'Autor',made:'erstellt mit Claude (Anthropic)',
  newr:'Neue Runde',rlang:'Sprache der Runde',rname:'Name der Runde',rph:'z. B. Repetition Grenzwerte im Unendlichen',klasse:'Klasse',names:'Namen der Schülerinnen und Schüler (ein Name pro Zeile, Vornamen genügen):',
- info:'Die {N} Kacheln werden gleichmässig verteilt. Die Namen werden nur auf diesem Computer gespeichert und während der Runde an die Geräte der Klasse übermittelt.',
+ info:'Die Namen werden nur auf diesem Computer gespeichert und während der Runde an die Geräte der Klasse übermittelt.',
  img:'Bild wählen',sph:'Eigene Suche (englisch), z. B. Venice, Hokusai, autumn',search:'Suchen',rand:'Zufall',loading:'Bilder werden geladen …',noimg:'Keine passenden Bilder gefunden.',
  noarch:'Das Bildarchiv ist nicht erreichbar ({e}). Bitte später nochmals versuchen.',chosen:'Gewählt:',crop:'Ausschnitt im Format 4:3, wie er am Beamer erscheint.',nopick:'Noch kein Bild gewählt: Tippen Sie auf ein Bild.',
  cc:'Gemälde und Drucke: Art Institute of Chicago, gemeinfrei (CC0).',start:'Runde starten',errn:'Bitte Namen eingeben.',erri:'Bitte ein Bild wählen.',back:'Zurück',
  cats:['Landschaft','Meer','Berge','Blumen','Stadt','Japan','Muster','Tiere','Winter','Garten']},
-it:{sub:'Risolvere limiti all’infinito e scoprire insieme un’immagine.',create:'Crea una nuova partita',saved:'Partite salvate',round:'Partita',tiles:'tessere',code:'Codice',open:'Apri al Beamer',delt:'Elimina la partita',delq:'Eliminare la partita «{n}»?',
+it:{few:' Attenzione: {m} tipi scelti, ma solo {k} esercizi per allievo. Tutti ricevono gli stessi {k} tipi (scelti a caso).',set:'Esercizi',per:'Esercizi per allievo',types:'Tipi di esercizi',all:'tutti',none:'nessuno',calc:'{N} allievi × {k} esercizi = {T} tessere ({c} × {r}).',calcb:' In più {b} tessere bonus per chi ha finito.',fair:'Tutti ricevono la stessa sequenza di tipi di esercizi, ma con numeri diversi.',errt:'Scelga almeno un tipo di esercizio.',errmax:'Al massimo {M} tessere: riduca gli esercizi per allievo.',ppl:'allievi',sub:'Risolvere limiti all’infinito e scoprire insieme un’immagine.',create:'Crea una nuova partita',saved:'Partite salvate',round:'Partita',tiles:'tessere',code:'Codice',open:'Apri al Beamer',delt:'Elimina la partita',delq:'Eliminare la partita «{n}»?',
  demo:'Modalità demo: nessun server configurato. La partita funziona solo in più schede dello stesso browser.',author:'Autore',made:'creato con Claude (Anthropic)',
  newr:'Nuova partita',rlang:'Lingua della partita',rname:'Nome della partita',rph:'p. es. Ripasso limiti all’infinito',klasse:'Classe',names:'Nomi delle allieve e degli allievi (un nome per riga, bastano i nomi):',
- info:'Le {N} tessere vengono distribuite in modo uniforme. I nomi vengono salvati solo su questo computer e durante la partita trasmessi ai dispositivi della classe.',
+ info:'I nomi vengono salvati solo su questo computer e durante la partita trasmessi ai dispositivi della classe.',
  img:'Scegliere l’immagine',sph:'Ricerca libera (in inglese), p. es. Venice, Hokusai, autumn',search:'Cerca',rand:'Caso',loading:'Caricamento immagini …',noimg:'Nessuna immagine trovata.',
  noarch:'L’archivio delle immagini non è raggiungibile ({e}). Riprovi più tardi.',chosen:'Scelta:',crop:'Ritaglio in formato 4:3, come apparirà al Beamer.',nopick:'Nessuna immagine scelta: tocchi un’immagine.',
  cc:'Dipinti e stampe: Art Institute of Chicago, pubblico dominio (CC0).',start:'Avvia la partita',errn:'Inserisca i nomi.',erri:'Scelga un’immagine.',back:'Indietro',
  cats:['Paesaggio','Mare','Montagne','Fiori','Città','Giappone','Motivi','Animali','Inverno','Giardino']},
-en:{sub:'Solve limits at infinity and reveal a picture together.',create:'Create a new round',saved:'Saved rounds',round:'Round',tiles:'tiles',code:'Code',open:'Open on projector',delt:'Delete round',delq:'Delete round «{n}»?',
+en:{few:' Note: {m} types chosen but only {k} tasks per student. Everyone gets the same {k} types (chosen at random).',set:'Tasks',per:'Tasks per student',types:'Task types',all:'all',none:'none',calc:'{N} students × {k} tasks = {T} tiles ({c} × {r}).',calcb:' Plus {b} bonus tiles for those who finish.',fair:'Everyone gets the same sequence of task types, with different numbers.',errt:'Please choose at least one task type.',errmax:'At most {M} tiles: please reduce the tasks per student.',ppl:'students',sub:'Solve limits at infinity and reveal a picture together.',create:'Create a new round',saved:'Saved rounds',round:'Round',tiles:'tiles',code:'Code',open:'Open on projector',delt:'Delete round',delq:'Delete round «{n}»?',
  demo:'Demo mode: no server configured. The round only works in several tabs of the same browser.',author:'Author',made:'made with Claude (Anthropic)',
  newr:'New round',rlang:'Language of the round',rname:'Name of the round',rph:'e.g. Review: limits at infinity',klasse:'Class',names:'Names of the students (one per line, first names are enough):',
- info:'The {N} tiles are distributed evenly. The names are stored only on this computer and sent to the class devices during the round.',
+ info:'The names are stored only on this computer and sent to the class devices during the round.',
  img:'Choose a picture',sph:'Own search, e.g. Venice, Hokusai, autumn',search:'Search',rand:'Random',loading:'Loading pictures …',noimg:'No matching pictures found.',
  noarch:'The picture archive cannot be reached ({e}). Please try again later.',chosen:'Selected:',crop:'4:3 crop, as it will appear on the projector.',nopick:'No picture selected yet: tap a picture.',
  cc:'Paintings and prints: Art Institute of Chicago, public domain (CC0).',start:'Start round',errn:'Please enter names.',erri:'Please choose a picture.',back:'Back',
@@ -248,7 +273,7 @@ const bindSwitch=re=>document.querySelectorAll('.lsb').forEach(b=>b.onclick=()=>
 function viewStart(){document.body.classList.add('thm');document.documentElement.lang=ULANG;const R=savedRounds();$('app').innerHTML=`<div class="center card">${langSwitch()}<div class="logo">${logoSVG()}</div><h1>Grenzwert-Puzzle</h1>
  <p>${U('sub')}</p>
  <button id="tb" class="pri">${U('create')}</button>
- ${R.length?'<h2 style="margin-top:22px">'+U('saved')+'</h2><div class="rounds">'+R.map(({id,st})=>{const n=Object.keys(st.solved||{}).length;return'<div class="rnd"><div><b>'+esc(st.title||U('round')+' '+id)+'</b><br><span class="small">'+esc(st.klasse||'')+(st.created?' · '+new Date(st.created).toLocaleDateString('de-CH'):'')+' · '+n+'/'+NT+' '+U('tiles')+' · '+((st.lang||'de').toUpperCase())+' · '+U('code')+' '+esc(id)+'</span></div><span><button class="op" data-id="'+id+'">'+U('open')+'</button> <button class="del" data-id="'+id+'" title="'+U('delt')+'">✕</button></span></div>'}).join('')+'</div>':''}
+ ${R.length?'<h2 style="margin-top:22px">'+U('saved')+'</h2><div class="rounds">'+R.map(({id,st})=>{const n=Object.keys(st.solved||{}).length;return'<div class="rnd"><div><b>'+esc(st.title||U('round')+' '+id)+'</b><br><span class="small">'+esc(st.klasse||'')+(st.created?' · '+new Date(st.created).toLocaleDateString('de-CH'):'')+' · '+n+'/'+tilesOf(st)+' '+U('tiles')+' · '+((st.lang||'de').toUpperCase())+' · '+U('code')+' '+esc(id)+'</span></div><span><button class="op" data-id="'+id+'">'+U('open')+'</button> <button class="del" data-id="'+id+'" title="'+U('delt')+'">✕</button></span></div>'}).join('')+'</div>':''}
  ${ONLINE?'':'<p class="warn">'+U('demo')+'</p>'}
  <p class="small" style="margin-top:18px">${U('author')}: Amedeo Primo · ${U('made')}</p></div>`;
  bindSwitch(viewStart);$('tb').onclick=viewCreate;
@@ -258,7 +283,13 @@ function viewCreate(){document.body.classList.add('thm');document.documentElemen
  <div class="row"><label>${U('rlang')} <select id="lg">${LANGS.map(l=>'<option value="'+l[0]+'"'+(l[0]===ULANG?' selected':'')+'>'+l[1]+'</option>').join('')}</select></label></div>
  <div class="row"><label style="flex:1">${U('rname')} <input id="rt" placeholder="${U('rph')}" style="width:100%"></label><label>${U('klasse')} <input id="kl" value="5b" style="width:6em"></label></div>
  <p>${U('names')}</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
- <p class="small">${U('info',{N:NT})}</p>
+ <p class="small">${U('info')}</p>
+ <h2>${U('set')}</h2>
+ <div class="row" style="align-items:center"><label>${U('per')} <input id="kk" type="number" min="1" max="12" step="1" value="${localStorage.getItem('gwp-k')||3}" style="width:5em"></label></div>
+ <p class="small" id="calc" aria-live="polite"></p>
+ <p style="margin-bottom:4px"><b>${U('types')}</b> <button class="tq" data-v="1">${U('all')}</button> <button class="tq" data-v="0">${U('none')}</button></p>
+ <div class="types">${TORD.map(t=>{const sel=(LS.get('gwp-types')||TYPES).includes(t);return'<label class="ty"><input type="checkbox" value="'+t+'"'+(sel?' checked':'')+'><span class="tyl">'+esc(TLAB[t][{de:0,it:1,en:2}[ULANG]])+'</span><span class="tyx">'+K(TLAB[t][3])+'</span></label>'}).join('')}</div>
+ <p class="small">${U('fair')}</p>
  <h2>${U('img')}</h2>
  <div class="cats">${CATS.map((c,i)=>'<button class="cat'+(i?'':' on')+'" data-q="'+esc(c[1])+'">'+esc(UI[ULANG].cats[i]||c[0])+'</button>').join('')}</div>
  <div class="row"><input id="sq" placeholder="${U('sph')}"><button id="sb">${U('search')}</button><button id="rnd">${U('rand')}</button></div>
@@ -275,9 +306,14 @@ function viewCreate(){document.body.classList.add('thm');document.documentElemen
  $('sb').onclick=()=>{const q=$('sq').value.trim();if(q){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));search(q)}};$('sq').onkeydown=e=>{if(e.key==='Enter')$('sb').click()};
  $('rnd').onclick=async()=>{if(!results.length){const c=CATS[Math.floor(Math.random()*CATS.length)];await search(c[1])}if(results.length){pick=results[Math.floor(Math.random()*results.length)];gallery(results);showSel()}};
  $('bk').onclick=viewStart;
+ const names=()=>[...new Set($('nm').value.split('\n').map(s=>s.trim()).filter(Boolean))].slice(0,60);
+ const kv=()=>Math.max(1,Math.min(12,parseInt($('kk').value,10)||1));const tsel=()=>[...document.querySelectorAll('.ty input:checked')].map(i=>i.value);
+ const calc=()=>{const N=names().length,k=kv();if(!N){$('calc').textContent='';return}const T=N*k;if(T>MAXT){$('calc').innerHTML='<span class="err">'+U('errmax',{M:MAXT})+'</span>';return}const g=gridFor(T),b=g.c*g.r-T;const m=tsel().length;$('calc').textContent=U('calc',{N,k,T,c:g.c,r:g.r})+(b?U('calcb',{b}):'')+(m>k?U('few',{m,k}):'')};
+ $('nm').oninput=calc;$('kk').oninput=calc;calc();
+ document.querySelectorAll('.tq').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ty input').forEach(i=>i.checked=b.dataset.v==='1');calc()});document.querySelectorAll('.ty input').forEach(i=>i.onchange=calc);
  showSel();search(CATS[0][1]);
- $('go').onclick=()=>{const names=[...new Set($('nm').value.split('\n').map(s=>s.trim()).filter(Boolean))].slice(0,NT);if(!names.length){$('err').textContent=U('errn');return}if(!pick){$('err').textContent=U('erri');return}
-  const kl=$('kl').value.trim();const id=newId();LS.set('gwp-state-'+id,{names,seed:Math.floor(Math.random()*1e6),klasse:kl||U('klasse'),title:$('rt').value.trim()||('Grenzwert-Puzzle '+kl).trim(),lang:$('lg').value,created:Date.now(),img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
+ $('go').onclick=()=>{const nm=names(),k=kv(),types=tsel();if(!nm.length){$('err').textContent=U('errn');return}if(!types.length){$('err').textContent=U('errt');return}if(nm.length*k>MAXT){$('err').textContent=U('errmax',{M:MAXT});return}if(!pick){$('err').textContent=U('erri');return}
+  const kl=$('kl').value.trim();const id=newId();localStorage.setItem('gwp-k',k);LS.set('gwp-types',types);LS.set('gwp-state-'+id,{k,types,names:nm,seed:Math.floor(Math.random()*1e6),klasse:kl||U('klasse'),title:$('rt').value.trim()||('Grenzwert-Puzzle '+kl).trim(),lang:$('lg').value,created:Date.now(),img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
 /* ---------- Puzzleteile (SVG) ---------- */
 const CS=100;
 function fitName(el,nm){const n=String(nm||'').length||1;el.setAttribute('font-size',Math.min(19,Math.round(88/(n*0.56))))}
@@ -307,15 +343,15 @@ function jigsawSVG(seed,owner){const R=rng(seed*7+13);const H=[],V=[];
  return'<svg viewBox="-2 -2 '+(COLS*CS+4)+' '+(ROWS*CS+4)+'" preserveAspectRatio="none">'+fl+out+'</svg>'}
 /* ---------- Beamer ---------- */
 function viewBeamer(){const st=LS.get('gwp-state-'+ROOM);if(!st){$('app').innerHTML='<div class="center card"><h1>Runde nicht gefunden</h1><p>Diese Runde wurde auf einem anderen Computer erstellt.</p><a href="'+baseURL()+'">Zur Startseite</a></div>';return}
- const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;
- LANG=st.lang||'de';document.documentElement.lang=LANG;document.body.classList.add('bm');const url=baseURL()+'?r='+ROOM;const T=transport(ROOM);
- $('app').innerHTML=`<div class="beamer"><div class="board" id="board"><img src="${st.img&&st.img.image_id?aicURL(st.img,1686):imgURL(st)}" alt="" id="bimg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\/\d+,\/0\/default/,'/843,/0/default')}"><div id="grid" class="grid"></div><div id="conf"></div><div id="credit">${esc(imgCredit(st.img))}</div></div>
+ setGeom(st);const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;
+ LANG=st.lang||'de';for(const t of bonusOf(st.seed))owner[t]=L('bonus');document.documentElement.lang=LANG;document.body.classList.add('bm');const url=baseURL()+'?r='+ROOM;const T=transport(ROOM);
+ $('app').innerHTML=`<div class="beamer"><div class="board" id="board" style="aspect-ratio:${COLS}/${ROWS};flex:none;height:min(calc(100vh - 28px),calc((100vw - 380px) * ${ROWS} / ${COLS}))"><img src="${st.img&&st.img.image_id?aicURL(st.img,1686):imgURL(st)}" alt="" id="bimg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\/\d+,\/0\/default/,'/843,/0/default')}"><div id="grid" class="grid"></div><div id="conf"></div><div id="credit">${esc(imgCredit(st.img))}</div></div>
  <aside><h2>${esc(st.title||'Grenzwert-Puzzle')} <span id="cs"></span></h2><div id="qr" class="qr"></div><p class="url">${esc(url)}</p><p>${L('code')}: <b class="code">${esc(ROOM)}</b></p>
  <div class="prog"><div id="pbar"></div></div><p id="ptxt"></p><h3>${L('prog')}</h3><div id="pers" class="pers"></div>
  <p class="small"><label><input type="checkbox" id="tm"> ${L('teach')}</label></p>
  <p class="small"><button id="fs">${L('full')}</button> <button id="nr">${L('newr')}</button></p></aside></div>`;
  try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}
- const pub=()=>T.send('state',{names:st.names,seed:st.seed,klasse:st.klasse,title:st.title||'',lang:LANG,img:st.img||null,solved:st.solved});
+ const pub=()=>T.send('state',{k:st.k||null,types:st.types||null,names:st.names,seed:st.seed,klasse:st.klasse,title:st.title||'',lang:LANG,img:st.img||null,solved:st.solved});
  const order=[];
  const upd=()=>{const n=Object.keys(st.solved).length;$('pbar').style.width=(100*n/NT)+'%';$('ptxt').textContent=L('shown',{n,N:NT});
    const lastW=order.length?st.solved[order[order.length-1]]:null;
@@ -339,15 +375,15 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
  const resend=()=>{if(!st||!me)return;for(const t of mine)if(st.solved[t]===undefined)T.send('solve',{tile:t,student:me})};
  const render=()=>{if(st&&st.lang)LANG=st.lang;document.documentElement.lang=LANG;document.querySelectorAll('.task[data-t] .ai').forEach(i=>vals[i.closest('.task').dataset.t]=i.value);
   if(!st){$('app').innerHTML='<div class="center card"><h1>Grenzwert-Puzzle '+dot(T.status)+'</h1><p>'+L('connect')+' ('+esc(ROOM)+')</p><p class="small">'+L('needb')+'</p></div>';return}
-  const map=assign(st.names,st.seed);
+  setGeom(st);const map=assign(st.names,st.seed);
   if(!me||!map[me]){$('app').innerHTML=`<div class="center card"><h1>Grenzwert-Puzzle</h1><p>${L('pick')}</p><div class="names">${st.names.map(n=>'<button class="nb" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')}</div></div>`;
    document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{me=b.dataset.n;localStorage.setItem('gwp-me-'+ROOM,me);render()});return}
   const my=map[me],isS=t=>st.solved[t]!==undefined,done=my.filter(isS).length;
-  const open=[...Array(NT).keys()].filter(t=>!isS(t)&&!my.includes(t)&&!extra.includes(t));
+  const open=[...Array(NT).keys()].filter(t=>!isS(t)&&!my.includes(t)&&!extra.includes(t));const BO=bonusOf(st.seed);open.sort((a,b)=>BO.has(b)-BO.has(a)||a-b);
   $('app').innerHTML=`<div class="stud"><header><b>${esc(me)}</b> ${dot(T.status)} <span class="small">· ${esc(st.title||'Runde '+ROOM)} · <a href="#" id="sw">${L('switchn')}</a></span></header>
    <p>${L('mine',{d:done,m:my.length,ex:'<code>-3/4</code>, <code>2.5</code>, <code>+∞</code>'})}</p>
    <div id="tasks"></div>
-   ${done===my.length?`<div class="help"><h3>${L('done')}</h3><p>${L('openl')}</p><div class="names">${open.slice(0,12).map(t=>'<button class="xb" data-t="'+t+'">'+L('tile')+' '+(t+1)+'</button>').join('')||'<i>'+L('none')+'</i>'}</div></div>`:''}</div>`;
+   ${done===my.length?`<div class="help"><h3>${L('done')}</h3><p>${L('openl')}</p><div class="names">${open.slice(0,12).map(t=>'<button class="xb" data-t="'+t+'">'+(BO.has(t)?'★ ':'')+L('tile')+' '+(t+1)+'</button>').join('')||'<i>'+L('none')+'</i>'}</div></div>`:''}</div>`;
   $('sw').onclick=e=>{e.preventDefault();me=null;localStorage.removeItem('gwp-me-'+ROOM);render()};
   document.querySelectorAll('.xb').forEach(b=>b.onclick=()=>{extra.push(+b.dataset.t);save();render()});
   const box=$('tasks');for(const t of [...my,...extra]){const Tk=genTask(st.seed,t,st.names.length),ok=isS(t),pend=!ok&&mine.has(t);const d=document.createElement('div');d.className='task'+(ok?' ok':'');d.dataset.t=t;
@@ -362,8 +398,8 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
     if(same(v,Tk.ans)){mine.add(t);save();T.send('solve',{tile:t,student:me});fb.className='fb good';fb.textContent=L('right');setTimeout(render,700)}
     else{tries[t]=(tries[t]||0)+1;fb.className='fb bad';fb.innerHTML=L('wrong')+(tries[t]>=2?'<br><b>'+L('tip')+'</b> '+esc(Tk.hint):'')+(tries[t]>=4?'<br>'+L('app'):'')}};
    d.querySelector('.chk').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}}};
- T.on('state',p=>{if(!p||!Array.isArray(p.names))return;const first=!st;const before=st?JSON.stringify(st.solved)+st.lang:'';st={names:p.names,seed:p.seed,klasse:p.klasse,lang:['de','it','en'].includes(p.lang)?p.lang:'de',title:typeof p.title==='string'?p.title.slice(0,80):'',img:p.img&&typeof p.img==='object'&&/^[0-9a-f-]{20,60}$/i.test(p.img.image_id||'')?p.img:null,solved:p.solved||{}};LS.set('gwp-cache-'+ROOM,st);
-   resend();if(first||before!==JSON.stringify(st.solved)+st.lang)render()});
+ T.on('state',p=>{if(!p||!Array.isArray(p.names))return;const first=!st;const before=st?JSON.stringify(st.solved)+st.lang+st.k+st.types:'';st={k:Number.isInteger(p.k)&&p.k>0&&p.k<=20?p.k:null,types:Array.isArray(p.types)?p.types.filter(x=>TYPES.includes(x)):null,names:p.names,seed:p.seed,klasse:p.klasse,lang:['de','it','en'].includes(p.lang)?p.lang:'de',title:typeof p.title==='string'?p.title.slice(0,80):'',img:p.img&&typeof p.img==='object'&&/^[0-9a-f-]{20,60}$/i.test(p.img.image_id||'')?p.img:null,solved:p.solved||{}};LS.set('gwp-cache-'+ROOM,st);
+   resend();if(first||before!==JSON.stringify(st.solved)+st.lang+st.k+st.types)render()});
  T.on('_status',()=>{T.send('hello',{});render()});
  setInterval(()=>{if(!st)T.send('hello',{});else resend()},3000);
  render()}

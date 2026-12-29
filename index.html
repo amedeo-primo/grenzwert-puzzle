@@ -17,9 +17,9 @@ h1{margin:0 0 10px}.row{display:flex;gap:8px;margin:12px 0}.row input{flex:1}.sm
 .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr)}
 .tile{position:relative;background:linear-gradient(135deg,#2c3e70,#1f2a4d);border:1.5px solid #fff3;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity 1.2s ease, transform 1.2s ease;cursor:default}
 .tile:nth-child(odd){background:linear-gradient(135deg,#34497f,#243259)}
-.tile .num{font-size:clamp(14px,2.4vw,34px);font-weight:bold}.tile .who{font-size:clamp(9px,.9vw,14px);opacity:.75;max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .num{font-size:clamp(14px,2.2vw,32px);font-weight:bold;line-height:1.1}.tile .who{font-size:clamp(12px,1.45vw,22px);font-weight:600;opacity:.95;max-width:96%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 .tile.open{background:transparent!important;border-color:transparent}.tile.open .num{display:none}.tile.open .who{opacity:0;transition:opacity 1s 6s}
-.tile.open.flash{animation:pop 1.2s ease}.tile.open.flash .who{opacity:1;background:#fffd;color:#111;padding:2px 8px;border-radius:6px;font-size:clamp(11px,1.2vw,18px);transition:none}
+.tile.open.flash{animation:pop 1.2s ease}.tile.open.flash .who{opacity:1;background:#fffd;color:#111;padding:2px 8px;border-radius:6px;font-size:clamp(13px,1.5vw,22px);transition:none}
 @keyframes pop{0%{background:#ffd34d;transform:scale(.6)}60%{background:#ffd34d55;transform:scale(1.08)}100%{background:transparent;transform:scale(1)}}
 aside{width:300px;flex:none;background:#fff;border-radius:12px;padding:14px 16px;overflow:auto;border:1px solid var(--line)}aside h2{margin:0 0 8px;font-size:24px}aside h3{margin:14px 0 4px;font-size:18px}
 .qr svg{width:100%;height:auto}.url{font-size:12px;word-break:break-all;color:#555;margin:4px 0}.code{font-size:28px;letter-spacing:3px}

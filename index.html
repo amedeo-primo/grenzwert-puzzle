@@ -33,6 +33,7 @@ aside button,aside input{font-family:inherit}aside{width:320px;flex:none;backgro
 .pers{font-family:Nunito,system-ui,sans-serif;font-size:15px}.pers.two{columns:2;column-gap:12px;font-size:13px}
 .pr{display:flex;align-items:center;gap:6px;padding:2px 4px;border-radius:5px;break-inside:avoid;transition:background .6s}.pn{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .pb{display:flex;gap:2px;flex:none}.pb i{width:11px;height:11px;border:1.5px solid #4a78c2;border-radius:2px}.pb i.f{background:#4a78c2}
+.pers.many .pb i{width:9px;height:9px;border-width:1.2px}.pers.dense{font-size:13px}.pers.dense .pr{padding:0 4px}
 .pr.fin .pn{color:#2e7d32}.pr.fin .pb i.f{background:#2e7d32;border-color:#2e7d32}.pr.now{background:#ffd34d}
 #conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}#conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -90,8 +91,8 @@ const CONFIG={"url":"https://hpbidfxyzmbmfujwkefv.supabase.co","anon":"sb_publis
 <script>
 /* ============ Grenzwert-Puzzle ============ */
 let COLS=8,ROWS=6,NT=COLS*ROWS,NA=NT,TSEL=null;/* NA = zugeteilte Kacheln, Rest = Bonus */
-const MAXT=120;
-function gridFor(T){let best=null;for(let r=1;r<=14;r++){const c=Math.ceil(T/r);if(c>16)continue;const w=c*r-T,sc=Math.abs(Math.log((c/r)/(4/3)))*3+w/T;if(!best||sc<best.sc)best={c,r,sc}}return best}
+const MAXT=200;
+function gridFor(T){let best=null;for(let r=1;r<=16;r++){const c=Math.ceil(T/r);if(c>20)continue;const w=c*r-T,sc=Math.abs(Math.log((c/r)/(4/3)))*3+w/T;if(!best||sc<best.sc)best={c,r,sc}}return best}
 function setGeom(st){if(st&&st.k&&Array.isArray(st.types)&&st.types.length){const T=Math.min(MAXT,st.names.length*st.k);const g=gridFor(T);COLS=g.c;ROWS=g.r;NT=COLS*ROWS;NA=T;TSEL=st.types.filter(x=>ALLT.includes(x));if(!TSEL.length)TSEL=TYPES.slice()}
  else{COLS=8;ROWS=6;NT=48;NA=48;TSEL=null}}
 const tilesOf=st=>{const a=[COLS,ROWS,NT,NA,TSEL];setGeom(st);const n=NT;[COLS,ROWS,NT,NA,TSEL]=a;return n};
@@ -364,7 +365,7 @@ function viewBeamer(){const st=LS.get('gwp-state-'+ROOM);if(!st){$('app').innerH
  const upd=()=>{const n=Object.keys(st.solved).length;$('pbar').style.width=(100*n/NT)+'%';$('ptxt').textContent=L('shown',{n,N:NT});
    const lastW=order.length?st.solved[order[order.length-1]]:null;
    $('pers').innerHTML=st.names.map(nm=>{const ts=map[nm]||[];const k=ts.filter(t=>st.solved[t]!==undefined).length;return'<div class="pr'+(k===ts.length&&ts.length?' fin':'')+(nm===lastW?' now':'')+'"><span class="pn">'+esc(nm)+'</span><span class="pb">'+ts.map(t=>'<i'+(st.solved[t]!==undefined?' class="f"':'')+'></i>').join('')+'</span></div>'}).join('');
-   $('pers').classList.toggle('two',st.names.length>14);if(n===NT&&!upd.done){upd.done=true;celebrate()}};
+   const mx=Math.max(1,...st.names.map(n=>(map[n]||[]).length));$('pers').classList.toggle('two',st.names.length>14&&mx<=4);$('pers').classList.toggle('many',mx>6);$('pers').classList.toggle('dense',st.names.length>22&&mx>4);if(n===NT&&!upd.done){upd.done=true;celebrate()}};
  const show=(t,flash)=>{const d=$('t'+t);if(!d)return;const w=d.querySelector('.who');w.textContent=st.solved[t];fitName(w,st.solved[t]);d.classList.add('open');if(flash){d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),7000)}};
  const solve=(t,who)=>{t=+t;if(!(t>=0&&t<NT)||st.solved[t]!==undefined)return;st.solved[t]=String(who).slice(0,40);LS.set('gwp-state-'+ROOM,st);order.push(t);show(t,true);upd();pub()};
  const grid=$('grid');grid.innerHTML=jigsawSVG(st.seed,owner);

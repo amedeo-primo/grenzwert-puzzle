@@ -60,6 +60,8 @@ body.thm .center>h1{margin-top:0}
 .ty input{width:20px;height:20px;accent-color:#4a78c2;flex:none}.tyl{flex:1;font-size:15px;line-height:1.2}.tyx{font-size:15px;font-weight:400;flex:none}
 .ty:has(input:not(:checked)){opacity:.55}body.thm .tq{min-height:32px;padding:2px 10px;font-size:14px;margin-left:4px}
 /* Schueler */
+.steps{display:flex;gap:6px;margin:6px 0 2px}.steps i{flex:1;max-width:60px;height:10px;border-radius:5px;border:1.5px solid #4a78c2}.steps i.f{background:#4a78c2}.steps i.p{background:#b9cdec}
+
 .stud{max-width:760px;margin:0 auto;padding:14px}.stud header{padding:8px 0 4px;font-size:20px}
 .names{display:flex;flex-wrap:wrap;gap:8px}.nb{font-size:18px}
 .task{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0}.task.ok{border-color:#2ecc71;background:#f3fcf6}
@@ -142,7 +144,7 @@ function parseAns(str){let s=String(str).trim().replace(/\s/g,'').replace(/−/g
 const same=(a,b)=>a===b||(isFinite(a)&&isFinite(b)&&Math.abs(a-b)<1e-6);
 /* ---------- Sprachen ---------- */
 const I18N={
-de:{bonus:'Bonus',prog:'Fortschritt',code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',tile:'Kachel',teach:'Lehrer-Modus (Kachel antippen = aufdecken)',full:'⛶ Vollbild',newr:'Neue Runde',reveal:'Kachel {n} aufdecken?',teacher:'Lehrperson',
+de:{step:'Aufgabe {i} von {n}',bonus:'Bonus',prog:'Fortschritt',code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',tile:'Kachel',teach:'Lehrer-Modus (Kachel antippen = aufdecken)',full:'⛶ Vollbild',newr:'Neue Runde',reveal:'Kachel {n} aufdecken?',teacher:'Lehrperson',
  connect:'Verbinde mit dem Beamer …',needb:'Die Lehrperson muss die Runde am Beamer geöffnet haben.',pick:'Wählen Sie Ihren Namen:',switchn:'Name wechseln',
  mine:'Ihre Kacheln: <b>{d} von {m}</b> gelöst. Bestimmen Sie den Grenzwert und tippen Sie das Resultat ein (z. B. {ex}).',done:'Fertig! Helfen Sie mit',openl:'Diese Kacheln sind noch offen. Übernehmen Sie eine:',none:'Keine offenen Kacheln mehr.',
  solved:'✓ aufgedeckt',by:'von',pend:'✓ richtig, wird übermittelt …',res:'Resultat',check:'Prüfen',invalid:'Bitte eine Zahl, einen Bruch oder ±∞ eingeben.',right:'Richtig! Ihre Kachel wird aufgedeckt …',wrong:'Falsch. Versuchen Sie es nochmals.',tip:'Tipp:',app:'Kontrollieren Sie Ihre Rechnung mit der Analysis-App (Rechenschritte).',
@@ -157,7 +159,7 @@ de:{bonus:'Bonus',prog:'Fortschritt',code:'Code',shown:'{n} von {N} Kacheln aufg
  wurzel:'Klammern Sie unter der Wurzel in Zähler und Nenner die höchste Potenz aus.',
  kubik:'Klammern Sie in der Klammer die höchste Potenz aus. Was ist die dritte Wurzel des Resultats?',
  potexp:'Eine Exponentialfunktion wächst schneller als jede Potenz. Für x → −∞ strebt sie gegen 0.'}},
-it:{bonus:'Bonus',prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
+it:{step:'Esercizio {i} di {n}',bonus:'Bonus',prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
  connect:'Collegamento al proiettore …',needb:'Il docente deve aver aperto la partita sul proiettore.',pick:'Scelga il Suo nome:',switchn:'Cambia nome',
  mine:'Le Sue tessere: <b>{d} di {m}</b> risolte. Determini il limite e inserisca il risultato (p. es. {ex}).',done:'Finito! Aiuti gli altri',openl:'Queste tessere sono ancora aperte. Ne prenda una:',none:'Non ci sono più tessere aperte.',
  solved:'✓ scoperta',by:'da',pend:'✓ giusto, invio in corso …',res:'Risultato',check:'Controlla',invalid:'Inserisca un numero, una frazione oppure ±∞.',right:'Giusto! La Sua tessera viene scoperta …',wrong:'Sbagliato. Riprovi.',tip:'Suggerimento:',app:'Controlli il Suo calcolo con la Analysis-App (Rechenschritte).',
@@ -172,7 +174,7 @@ it:{bonus:'Bonus',prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere sco
  wurzel:'Sotto la radice raccolga la potenza più alta al numeratore e al denominatore.',
  kubik:'Dentro la parentesi raccolga la potenza più alta. Qual è la radice cubica del risultato?',
  potexp:'Un\'esponenziale cresce più in fretta di qualsiasi potenza. Per x → −∞ tende a 0.'}},
-en:{bonus:'Bonus',prog:'Progress',code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently solved',tile:'Tile',teach:'Teacher mode (tap a tile = reveal it)',full:'⛶ Full screen',newr:'New round',reveal:'Reveal tile {n}?',teacher:'Teacher',
+en:{step:'Task {i} of {n}',bonus:'Bonus',prog:'Progress',code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently solved',tile:'Tile',teach:'Teacher mode (tap a tile = reveal it)',full:'⛶ Full screen',newr:'New round',reveal:'Reveal tile {n}?',teacher:'Teacher',
  connect:'Connecting to the projector …',needb:'Your teacher must have opened the round on the projector.',pick:'Choose your name:',switchn:'Change name',
  mine:'Your tiles: <b>{d} of {m}</b> solved. Find the limit and type in the result (e.g. {ex}).',done:'Done! Help the others',openl:'These tiles are still open. Take one:',none:'No open tiles left.',
  solved:'✓ revealed',by:'by',pend:'✓ correct, sending …',res:'Result',check:'Check',invalid:'Please enter a number, a fraction or ±∞.',right:'Correct! Your tile is being revealed …',wrong:'Wrong. Try again.',tip:'Hint:',app:'Check your work with the Analysis-App (Rechenschritte).',
@@ -382,13 +384,15 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
   const open=[...Array(NT).keys()].filter(t=>!isS(t)&&!my.includes(t)&&!extra.includes(t));const BO=bonusOf(st.seed);open.sort((a,b)=>BO.has(b)-BO.has(a)||a-b);
   $('app').innerHTML=`<div class="stud"><header><b>${esc(me)}</b> ${dot(T.status)} <span class="small">· ${esc(st.title||'Runde '+ROOM)} · <a href="#" id="sw">${L('switchn')}</a></span></header>
    <p>${L('mine',{d:done,m:my.length,ex:'<code>-3/4</code>, <code>2.5</code>, <code>+∞</code>'})}</p>
+   <div class="steps">${[...my,...extra].map(t=>'<i class="'+(isS(t)?'f':mine.has(t)?'p':'')+'"></i>').join('')}</div>
    <div id="tasks"></div>
    ${done===my.length?`<div class="help"><h3>${L('done')}</h3><p>${L('openl')}</p><div class="names">${open.slice(0,12).map(t=>'<button class="xb" data-t="'+t+'">'+(BO.has(t)?'★ ':'')+L('tile')+' '+(t+1)+'</button>').join('')||'<i>'+L('none')+'</i>'}</div></div>`:''}</div>`;
   $('sw').onclick=e=>{e.preventDefault();me=null;localStorage.removeItem('gwp-me-'+ROOM);render()};
   document.querySelectorAll('.xb').forEach(b=>b.onclick=()=>{extra.push(+b.dataset.t);save();render()});
-  const box=$('tasks');for(const t of [...my,...extra]){const Tk=genTask(st.seed,t,st.names.length),ok=isS(t),pend=!ok&&mine.has(t);const d=document.createElement('div');d.className='task'+(ok?' ok':'');d.dataset.t=t;
+  const box=$('tasks');const ALL=[...my,...extra];const cur=ALL.find(t=>!isS(t)&&!mine.has(t));
+  for(const t of ALL){if(t!==cur)continue;const Tk=genTask(st.seed,t,st.names.length),ok=isS(t),pend=!ok&&mine.has(t);const d=document.createElement('div');d.className='task'+(ok?' ok':'');d.dataset.t=t;
    const bp=pieceStyle(st,t,200);
-   d.innerHTML=`<div class="th"><span class="tn">${L('tile')} ${t+1}</span>${ok?'<span class="okb">'+L('solved')+(st.solved[t]!==me?' '+L('by')+' '+esc(st.solved[t]):'')+'</span>':pend?'<span class="okb">'+L('pend')+'</span>':''}</div>
+   d.innerHTML=`<div class="th"><span class="tn">${L('step',{i:ALL.indexOf(t)+1,n:ALL.length})} · ${L('tile')} ${t+1}</span>${ok?'<span class="okb">'+L('solved')+(st.solved[t]!==me?' '+L('by')+' '+esc(st.solved[t]):'')+'</span>':pend?'<span class="okb">'+L('pend')+'</span>':''}</div>
     <div class="tex">${K(Tk.tex+(ok||pend?'='+ansTex(Tk.ans):''),true)}</div>
     ${ok?`<div class="piece" style="${bp}"></div>`:pend?'':`<div class="inp"><input class="ai" inputmode="none" autocomplete="off" placeholder="${L('res')}"><div class="pad">${['7','8','9','/','4','5','6','−','1','2','3','.','0','+∞','−∞','⌫'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')}</div><button class="pri chk">${L('check')}</button><div class="fb"></div></div>`}`;
    box.appendChild(d);if(ok||pend)continue;

@@ -232,12 +232,9 @@ const dot=st=>'<span class="dot '+st+'" title="'+(st==='online'?'verbunden':st==
 /* ---------- Startseite ---------- */
 function viewStart(){const last=localStorage.getItem('gwp-last');$('app').innerHTML=`<div class="center card"><h1>Grenzwert-Puzzle</h1>
  <p>Grenzwerte im Unendlichen lösen und gemeinsam ein Bild aufdecken.</p>
- <div class="row"><input id="jc" placeholder="Code der Runde, z. B. K4M7Q" maxlength="5" style="text-transform:uppercase"><button id="jb" class="pri">Beitreten</button></div>
- <hr><p class="small">Für die Lehrperson:</p><button id="tb">Neue Runde erstellen</button>${last&&LS.get('gwp-state-'+last)?' <button id="lb">Letzte Runde ('+esc(last)+') am Beamer öffnen</button>':''}
+ <button id="tb" class="pri">Neue Runde erstellen</button>${last&&LS.get('gwp-state-'+last)?' <button id="lb">Letzte Runde ('+esc(last)+') am Beamer öffnen</button>':''}
  ${ONLINE?'':'<p class="warn">Demo-Modus: keine Serververbindung eingetragen. Die Runde funktioniert nur in mehreren Tabs desselben Browsers.</p>'}
  <p class="small" style="margin-top:18px">Autor: Amedeo Primo · erstellt mit Claude (Anthropic)</p></div>`;
- $('jb').onclick=()=>{const c=$('jc').value.trim().toUpperCase();if(c)location.href=baseURL()+'?r='+c};
- $('jc').onkeydown=e=>{if(e.key==='Enter')$('jb').click()};
  $('tb').onclick=viewCreate;if($('lb'))$('lb').onclick=()=>location.href=baseURL()+'?r='+last+'#beamer'}
 function viewCreate(){let pick=null;$('app').innerHTML=`<div class="center card wide"><h1>Neue Runde</h1>
  <label>Klasse <input id="kl" value="5b" style="width:6em"></label>

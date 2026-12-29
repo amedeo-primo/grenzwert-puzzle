@@ -13,7 +13,7 @@ h1{margin:0 0 10px}.row{display:flex;gap:8px;margin:12px 0}.row input{flex:1}.sm
 .err{color:#b00020}hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 /* Beamer */
 .beamer{display:flex;gap:18px;padding:14px;height:100vh}.board{position:relative;flex:1;aspect-ratio:4/3;max-height:calc(100vh - 28px);align-self:center;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18)}
-.board img{position:absolute;inset:0;width:100%;height:100%}
+.board img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr)}
 .tile{position:relative;background:linear-gradient(135deg,#2c3e70,#1f2a4d);border:1.5px solid #fff3;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity 1.2s ease, transform 1.2s ease;cursor:default}
 .tile:nth-child(odd){background:linear-gradient(135deg,#34497f,#243259)}
@@ -37,7 +37,7 @@ aside{width:300px;flex:none;background:#fff;border-radius:12px;padding:14px 16px
 .inp{display:grid;grid-template-columns:1fr;gap:8px}.ai{font-size:22px;text-align:center}
 .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pad button{font-size:20px;padding:6px 0}
 .fb{min-height:1.2em;font-size:16px}.fb.good{color:#1e8449;font-weight:bold}.fb.bad{color:#b00020}
-.piece{width:200px;aspect-ratio:1/1;border-radius:8px;border:2px solid #2ecc71;margin:8px auto 2px}
+.piece{width:200px;height:200px;border-radius:8px;border:2px solid #2ecc71;margin:8px auto 2px}
 .help{background:#fffbe9;border:1px solid #e9c46a;border-radius:12px;padding:10px 16px}
 .center.wide{max-width:900px}.cats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.cat.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0;max-height:420px;overflow:auto}
@@ -49,90 +49,7 @@ aside{width:300px;flex:none;background:#fff;border-radius:12px;padding:14px 16px
 <script>
 const CONFIG={"url":"https://hpbidfxyzmbmfujwkefv.supabase.co","anon":"sb_publishable_atA46H_tgkEPMDZrxc6hbw_cWAFxfm5"}; /* öffentlicher Schlüssel (publishable), nur Realtime-Broadcast */
 </script>
-<script type="text/plain" id="bildsvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9e6"/><stop offset="0.6" stop-color="#bfe3f7"/><stop offset="1" stop-color="#fdf1d6"/></linearGradient>
-<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fc4"/><stop offset="1" stop-color="#1f5f8f"/></linearGradient>
-<linearGradient id="mead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd16a"/><stop offset="1" stop-color="#4f9a3a"/></linearGradient>
-<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8fa6"/><stop offset="1" stop-color="#55657d"/></linearGradient>
-<radialGradient id="sun"><stop offset="0" stop-color="#fff6b0"/><stop offset="0.6" stop-color="#ffd34d"/><stop offset="1" stop-color="#ffb020"/></radialGradient>
-<linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2a65a"/><stop offset="1" stop-color="#b8612a"/></linearGradient>
-</defs>
-<rect width="800" height="600" fill="url(#sky)"/>
-<!-- Sonne -->
-<g transform="translate(680,95)">
-<g stroke="#ffcf40" stroke-width="5" stroke-linecap="round">
-<line x1="0" y1="-62" x2="0" y2="-82"/><line x1="0" y1="62" x2="0" y2="82"/><line x1="-62" y1="0" x2="-82" y2="0"/><line x1="62" y1="0" x2="82" y2="0"/>
-<line x1="44" y1="44" x2="58" y2="58"/><line x1="-44" y1="44" x2="-58" y2="58"/><line x1="44" y1="-44" x2="58" y2="-58"/><line x1="-44" y1="-44" x2="-58" y2="-58"/></g>
-<circle r="48" fill="url(#sun)"/>
-<circle cx="-15" cy="-8" r="5" fill="#7a4a10"/><circle cx="15" cy="-8" r="5" fill="#7a4a10"/>
-<path d="M-18 12 Q0 28 18 12" stroke="#7a4a10" stroke-width="4" fill="none" stroke-linecap="round"/>
-</g>
-<!-- Wolken -->
-<g fill="#ffffff" opacity="0.95">
-<ellipse cx="150" cy="80" rx="60" ry="22"/><ellipse cx="190" cy="66" rx="42" ry="26"/><ellipse cx="115" cy="70" rx="34" ry="20"/>
-<ellipse cx="450" cy="120" rx="50" ry="17"/><ellipse cx="480" cy="108" rx="34" ry="20"/>
-</g>
-<!-- Berge hinten -->
-<path d="M0 330 L70 250 L130 290 L210 200 L280 270 L330 235 L420 300 L520 215 L600 280 L680 230 L800 300 L800 360 L0 360Z" fill="#9db1c9"/>
-<!-- Hauptberg -->
-<path d="M240 360 L360 175 L385 150 L400 120 L415 160 L460 215 L560 360Z" fill="url(#mt)"/>
-<path d="M360 175 L385 150 L400 120 L415 160 L432 182 L415 192 L402 176 L388 196 L372 184 Z" fill="#ffffff"/>
-<path d="M520 360 L610 250 L650 275 L700 225 L800 330 L800 360Z" fill="#6f819a"/>
-<path d="M690 236 L700 225 L716 242 L706 248 L698 240Z" fill="#fff"/>
-<path d="M0 360 L60 300 L120 335 L170 300 L250 360Z" fill="#6f819a"/>
-<!-- See -->
-<rect x="0" y="352" width="800" height="70" fill="url(#lake)"/>
-<g stroke="#bfe4ff" stroke-width="3" stroke-linecap="round" opacity="0.7">
-<line x1="60" y1="372" x2="120" y2="372"/><line x1="300" y1="385" x2="380" y2="385"/><line x1="520" y1="370" x2="600" y2="370"/><line x1="660" y1="398" x2="730" y2="398"/><line x1="170" y1="402" x2="230" y2="402"/>
-</g>
-<!-- Segelboot -->
-<g transform="translate(560,372)"><path d="M-28 6 L28 6 L20 16 L-20 16Z" fill="#c0392b"/><path d="M0 4 L0 -46 L26 2Z" fill="#fff" stroke="#999" stroke-width="1"/><path d="M-2 2 L-2 -38 L-22 2Z" fill="#f7dc6f"/></g>
-<!-- Wiese -->
-<path d="M0 410 Q200 392 400 412 T800 405 L800 600 L0 600Z" fill="url(#mead)"/>
-<!-- Tannen -->
-<g fill="#2e6b2f">
-<path d="M40 470 L70 400 L100 470Z"/><path d="M48 430 L70 380 L92 430Z"/><rect x="66" y="470" width="8" height="14" fill="#6b4226"/>
-<path d="M110 480 L135 420 L160 480Z"/><path d="M116 445 L135 400 L154 445Z"/><rect x="131" y="480" width="8" height="12" fill="#6b4226"/>
-<path d="M720 470 L748 405 L776 470Z"/><path d="M726 432 L748 385 L770 432Z"/><rect x="744" y="470" width="8" height="14" fill="#6b4226"/>
-</g>
-<!-- Asymptote -->
-<line x1="0" y1="458" x2="800" y2="458" stroke="#c0392b" stroke-width="4" stroke-dasharray="16 10"/>
-<g transform="translate(30,428)"><rect x="0" y="0" width="92" height="26" rx="6" fill="#fff" stroke="#c0392b" stroke-width="2"/><text x="46" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#c0392b" font-style="italic">y = 3</text></g>
-<!-- Kurve, die sich der Asymptote naehert -->
-<path d="M150 600 C185 470 230 395 300 398 C380 402 470 444 560 452 C640 456 720 457.5 800 457.8" fill="none" stroke="#1f3a93" stroke-width="7" stroke-linecap="round"/>
-<!-- Blumen -->
-<g>
-<g transform="translate(230,540)"><circle r="7" fill="#ff7eb3"/><circle cx="9" r="7" fill="#ff7eb3"/><circle cx="4.5" cy="-8" r="7" fill="#ff7eb3"/><circle cx="4.5" cy="-3" r="4" fill="#ffd34d"/></g>
-<g transform="translate(420,560)"><circle r="7" fill="#fff"/><circle cx="9" r="7" fill="#fff"/><circle cx="4.5" cy="-8" r="7" fill="#fff"/><circle cx="4.5" cy="-3" r="4" fill="#ffd34d"/></g>
-<g transform="translate(620,540)"><circle r="7" fill="#b388ff"/><circle cx="9" r="7" fill="#b388ff"/><circle cx="4.5" cy="-8" r="7" fill="#b388ff"/><circle cx="4.5" cy="-3" r="4" fill="#ffd34d"/></g>
-<g transform="translate(330,505)"><circle r="6" fill="#ffd34d"/><circle cx="8" r="6" fill="#ffd34d"/><circle cx="4" cy="-7" r="6" fill="#ffd34d"/><circle cx="4" cy="-2" r="3.5" fill="#e67e22"/></g>
-<g transform="translate(720,580)"><circle r="6" fill="#ff7eb3"/><circle cx="8" r="6" fill="#ff7eb3"/><circle cx="4" cy="-7" r="6" fill="#ff7eb3"/><circle cx="4" cy="-2" r="3.5" fill="#ffd34d"/></g>
-</g>
-<!-- Schnecke auf der Kurve -->
-<g transform="translate(640,452) rotate(1.5)">
-<path d="M-48 2 Q-44 -6 -30 -6 L30 -6 Q46 -6 50 -24 Q52 -36 46 -40" fill="none" stroke="#e8c07a" stroke-width="0"/>
-<path d="M-50 4 L34 4 Q52 4 56 -14 Q58 -26 50 -30 L44 -6 L-40 -6 Q-50 -4 -50 4Z" fill="#f3d39a" stroke="#b88a3a" stroke-width="2"/>
-<line x1="44" y1="-28" x2="40" y2="-52" stroke="#b88a3a" stroke-width="3"/><line x1="52" y1="-26" x2="58" y2="-50" stroke="#b88a3a" stroke-width="3"/>
-<circle cx="40" cy="-54" r="5" fill="#333"/><circle cx="58" cy="-52" r="5" fill="#333"/>
-<circle cx="-6" cy="-28" r="27" fill="url(#shell)" stroke="#8a4a1a" stroke-width="2.5"/>
-<path d="M-6 -28 m0 -18 a18 18 0 1 1 -1 0 m1 6 a12 12 0 1 0 1 0 m-1 5 a7 7 0 1 1 -1 0" fill="none" stroke="#8a4a1a" stroke-width="2.5"/>
-<path d="M50 -12 Q54 -8 50 -6" stroke="#7a4a10" stroke-width="2" fill="none"/>
-</g>
-<!-- Sprechblase -->
-<g transform="translate(470,250)">
-<path d="M0 0 H260 Q275 0 275 15 V75 Q275 90 260 90 H180 L205 130 L150 90 H15 Q0 90 0 75 V15 Q0 0 15 0Z" fill="#fff" stroke="#333" stroke-width="2.5"/>
-<text x="137" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#222">Ich komme immer näher</text>
-<text x="137" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#222">und erreiche dich nie!</text>
-</g>
-<!-- Banner -->
-<g transform="translate(40,150)">
-<path d="M0 0 H300 L285 28 L300 56 H0 L15 28Z" fill="#c0392b"/>
-<text x="150" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="bold" fill="#fff">Bravo, {{KLASSE}}!</text>
-</g>
-<text x="400" y="585" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#123" font-style="italic">lim f(x) = 3 für x → +∞</text>
-</svg>
-</script>
+
 <script src="vendor/katex/katex.min.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="vendor/qrcode.js"></script>
@@ -199,14 +116,17 @@ const same=(a,b)=>a===b||(isFinite(a)&&isFinite(b)&&Math.abs(a-b)<1e-6);
 /* ---------- Kachel-Zuteilung ---------- */
 function assign(names,seed){const order=shuffle([...Array(NT).keys()],rng(seed+99));const map={};names.forEach(n=>map[n]=[]);order.forEach((t,i)=>{if(names.length)map[names[i%names.length]].push(t)});for(const n in map)map[n].sort((a,b)=>a-b);return map}
 /* ---------- Bild ---------- */
-let SVGTPL='';
-const svgURL=k=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SVGTPL.replace('{{KLASSE}}',esc(k||'Klasse')));
+const svgURL=()=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#cfd8e6"/></svg>');
 /* Bilder des Art Institute of Chicago (CC0, IIIF) */
 const AIC_IIIF='https://www.artic.edu/iiif/2';
+function pieceStyle(st,t,p){const tx=t%COLS,ty=Math.floor(t/COLS);let bw=COLS*p,bh=ROWS*p,ox=0,oy=0;const im=st.img;
+  if(im&&im.image_id&&im.w&&im.h){const a=im.w/im.h,r=COLS/ROWS;if(a>r){bh=ROWS*p;bw=a*bh;ox=(bw-COLS*p)/2}else{bw=COLS*p;bh=bw/a;oy=(bh-ROWS*p)/2}}
+  return`background-image:url('${imgURL(st)}');background-size:${bw}px ${bh}px;background-position:${-(tx*p+ox)}px ${-(ty*p+oy)}px`}
 function cropRegion(w,h){const r=COLS/ROWS;if(!w||!h)return'full';if(w/h>r){const cw=Math.round(h*r);return Math.round((w-cw)/2)+',0,'+cw+','+h}const ch=Math.round(w/r);return'0,'+Math.round((h-ch)/2)+','+w+','+ch}
-const aicURL=(im,size)=>{const rg=cropRegion(im.w,im.h),rw=rg==='full'?(im.w||843):+rg.split(',')[2];return AIC_IIIF+'/'+im.image_id+'/'+rg+'/'+Math.min(size||1686,rw)+',/0/default.jpg'};
+/* nur die vom Museum empfohlenen Grössen (200/400/600/843/1686) und Region «full»; der 4:3-Ausschnitt entsteht im Browser */
+const aicURL=(im,size)=>AIC_IIIF+'/'+im.image_id+'/full/'+(size||843)+',/0/default.jpg';
 const imgURL=st=>st&&st.img&&st.img.image_id?aicURL(st.img):svgURL(st&&st.klasse);
-const imgCredit=im=>im&&im.image_id?[im.artist,im.title,im.date].filter(Boolean).join('. ')+'. The Art Institute of Chicago (CC0)':'Illustration: erstellt mit Claude';
+const imgCredit=im=>im&&im.image_id?[im.artist,im.title,im.date].filter(Boolean).join('. ')+'. The Art Institute of Chicago (CC0)':'';
 const CATS=[['Landschaft','landscape'],['Meer','sea'],['Berge','mountains'],['Blumen','flowers'],['Stadt','city view'],['Japan','japanese woodblock landscape'],['Muster','pattern'],['Tiere','animals'],['Winter','winter'],['Garten','garden']];
 async function aicSearch(q){const f='id,title,artist_title,date_display,image_id,thumbnail';
   const url='https://api.artic.edu/api/v1/artworks/search?q='+encodeURIComponent(q)+'&'+encodeURIComponent('query[term][is_public_domain]')+'=true&fields='+f+'&limit=60';
@@ -241,28 +161,28 @@ function viewCreate(){let pick=null;$('app').innerHTML=`<div class="center card 
  <p>Namen der Schülerinnen und Schüler (ein Name pro Zeile, Vornamen genügen):</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
  <p class="small">Die ${NT} Kacheln werden gleichmässig verteilt. Die Namen werden nur auf diesem Computer gespeichert und während der Runde an die Geräte der Klasse übermittelt.</p>
  <h2>Bild wählen</h2>
- <div class="cats"><button class="cat on" data-q="">Schnecke (eigene Illustration)</button>${CATS.map(c=>'<button class="cat" data-q="'+esc(c[1])+'">'+esc(c[0])+'</button>').join('')}</div>
+ <div class="cats">${CATS.map((c,i)=>'<button class="cat'+(i?'':' on')+'" data-q="'+esc(c[1])+'">'+esc(c[0])+'</button>').join('')}</div>
  <div class="row"><input id="sq" placeholder="Eigene Suche (englisch), z. B. Venice, Hokusai, autumn"><button id="sb">Suchen</button><button id="rnd">Zufall</button></div>
  <div id="gal" class="gal"></div>
  <div id="sel" class="sel"></div>
  <p class="small">Gemälde und Drucke: Art Institute of Chicago, gemeinfrei (CC0).</p>
  <button id="go" class="pri">Runde starten</button> <span id="err" class="err"></span></div>`;
  let results=[];
- const showSel=()=>{$('sel').innerHTML='<div class="selimg" style="background-image:url(\''+(pick?aicURL(pick,843):svgURL($('kl').value))+'\')"></div><div><b>Gewählt:</b> '+esc(pick?imgCredit(pick):'Schnecke (eigene Illustration)')+'<br><span class="small">Ausschnitt im Format 4:3, wie er am Beamer erscheint.</span></div>'};
- const gallery=list=>{results=list;$('gal').innerHTML=list.length?list.map((im,i)=>'<button class="gth'+(pick&&pick.image_id===im.image_id?' on':'')+'" data-i="'+i+'" title="'+esc(imgCredit(im))+'"><img loading="lazy" src="'+AIC_IIIF+'/'+im.image_id+'/'+cropRegion(im.w,im.h)+'/300,/0/default.jpg" alt=""></button>').join(''):'<p class="small">Keine passenden Bilder gefunden.</p>';
+ const showSel=()=>{$('sel').innerHTML=pick?'<div class="selimg" style="background-image:url(\''+aicURL(pick,843)+'\')"></div><div><b>Gewählt:</b> '+esc(imgCredit(pick))+'<br><span class="small">Ausschnitt im Format 4:3, wie er am Beamer erscheint.</span></div>':'<p class="small">Noch kein Bild gewählt: Tippen Sie auf ein Bild.</p>'};
+ const gallery=list=>{results=list;$('gal').innerHTML=list.length?list.map((im,i)=>'<button class="gth'+(pick&&pick.image_id===im.image_id?' on':'')+'" data-i="'+i+'" title="'+esc(imgCredit(im))+'"><img loading="lazy" src="'+AIC_IIIF+'/'+im.image_id+'/full/400,/0/default.jpg" alt=""></button>').join(''):'<p class="small">Keine passenden Bilder gefunden.</p>';
   $('gal').querySelectorAll('.gth').forEach(b=>b.onclick=()=>{pick=results[+b.dataset.i];$('gal').querySelectorAll('.gth').forEach(x=>x.classList.toggle('on',x===b));showSel()})};
- const search=async q=>{$('gal').innerHTML='<p class="small">Bilder werden geladen …</p>';try{gallery(await aicSearch(q))}catch(e){$('gal').innerHTML='<p class="err">Das Bildarchiv ist nicht erreichbar ('+esc(e.message)+'). Die eigene Illustration funktioniert trotzdem.</p>'}};
- document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));const q=b.dataset.q;if(!q){pick=null;$('gal').innerHTML='';showSel()}else search(q)});
+ const search=async q=>{$('gal').innerHTML='<p class="small">Bilder werden geladen …</p>';try{gallery(await aicSearch(q))}catch(e){$('gal').innerHTML='<p class="err">Das Bildarchiv ist nicht erreichbar ('+esc(e.message)+'). Bitte später nochmals versuchen.</p>'}};
+ document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));search(b.dataset.q)});
  $('sb').onclick=()=>{const q=$('sq').value.trim();if(q){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));search(q)}};$('sq').onkeydown=e=>{if(e.key==='Enter')$('sb').click()};
  $('rnd').onclick=async()=>{if(!results.length){const c=CATS[Math.floor(Math.random()*CATS.length)];await search(c[1])}if(results.length){pick=results[Math.floor(Math.random()*results.length)];gallery(results);showSel()}};
- $('kl').oninput=()=>{if(!pick)showSel()};showSel();
- $('go').onclick=()=>{const names=[...new Set($('nm').value.split('\n').map(s=>s.trim()).filter(Boolean))].slice(0,NT);if(!names.length){$('err').textContent='Bitte Namen eingeben.';return}
+ showSel();search(CATS[0][1]);
+ $('go').onclick=()=>{const names=[...new Set($('nm').value.split('\n').map(s=>s.trim()).filter(Boolean))].slice(0,NT);if(!names.length){$('err').textContent='Bitte Namen eingeben.';return}if(!pick){$('err').textContent='Bitte ein Bild wählen.';return}
   const id=newId();LS.set('gwp-state-'+id,{names,seed:Math.floor(Math.random()*1e6),klasse:$('kl').value.trim()||'Klasse',img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
 /* ---------- Beamer ---------- */
 function viewBeamer(){const st=LS.get('gwp-state-'+ROOM);if(!st){$('app').innerHTML='<div class="center card"><h1>Runde nicht gefunden</h1><p>Diese Runde wurde auf einem anderen Computer erstellt.</p><a href="'+baseURL()+'">Zur Startseite</a></div>';return}
  const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;
  const url=baseURL()+'?r='+ROOM;const T=transport(ROOM);
- $('app').innerHTML=`<div class="beamer"><div class="board" id="board"><img src="${imgURL(st)}" alt="" id="bimg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\/\d+,\/0\/default/,'/843,/0/default')}"><div id="grid" class="grid"></div><div id="conf"></div><div id="credit">${esc(imgCredit(st.img))}</div></div>
+ $('app').innerHTML=`<div class="beamer"><div class="board" id="board"><img src="${st.img&&st.img.image_id?aicURL(st.img,1686):imgURL(st)}" alt="" id="bimg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\/\d+,\/0\/default/,'/843,/0/default')}"><div id="grid" class="grid"></div><div id="conf"></div><div id="credit">${esc(imgCredit(st.img))}</div></div>
  <aside><h2>Grenzwert-Puzzle <span id="cs"></span></h2><div id="qr" class="qr"></div><p class="url">${esc(url)}</p><p>Code: <b class="code">${esc(ROOM)}</b></p>
  <div class="prog"><div id="pbar"></div></div><p id="ptxt"></p><h3>Zuletzt gelöst</h3><ul id="last"></ul>
  <p class="small"><label><input type="checkbox" id="tm"> Lehrer-Modus (Kachel antippen = aufdecken)</label></p>
@@ -302,7 +222,7 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
   $('sw').onclick=e=>{e.preventDefault();me=null;localStorage.removeItem('gwp-me-'+ROOM);render()};
   document.querySelectorAll('.xb').forEach(b=>b.onclick=()=>{extra.push(+b.dataset.t);save();render()});
   const box=$('tasks');for(const t of [...my,...extra]){const Tk=genTask(st.seed,t,st.names.length),ok=isS(t),pend=!ok&&mine.has(t);const d=document.createElement('div');d.className='task'+(ok?' ok':'');d.dataset.t=t;
-   const bp=`background-image:url('${imgURL(st)}');background-size:${COLS*100}% ${ROWS*100}%;background-position:${(t%COLS)/(COLS-1)*100}% ${Math.floor(t/COLS)/(ROWS-1)*100}%`;
+   const bp=pieceStyle(st,t,200);
    d.innerHTML=`<div class="th"><span class="tn">Kachel ${t+1}</span>${ok?'<span class="okb">✓ aufgedeckt'+(st.solved[t]!==me?' von '+esc(st.solved[t]):'')+'</span>':pend?'<span class="okb">✓ richtig, wird übermittelt …</span>':''}</div>
     <div class="tex">${K(Tk.tex+(ok||pend?'='+ansTex(Tk.ans):''),true)}</div>
     ${ok?`<div class="piece" style="${bp}"></div>`:pend?'':`<div class="inp"><input class="ai" inputmode="none" autocomplete="off" placeholder="Resultat"><div class="pad">${['7','8','9','/','4','5','6','−','1','2','3','.','0','+∞','−∞','⌫'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')}</div><button class="pri chk">Prüfen</button><div class="fb"></div></div>`}`;
@@ -319,7 +239,7 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
  setInterval(()=>{if(!st)T.send('hello',{});else resend()},3000);
  render()}
 /* ---------- Start ---------- */
-function main(){SVGTPL=document.getElementById('bildsvg').textContent;
+function main(){
  if(!ROOM){viewStart();return}
  if(location.hash==='#beamer')viewBeamer();else viewStudent()}
 main();

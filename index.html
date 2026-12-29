@@ -37,6 +37,24 @@ aside button,aside input{font-family:inherit}aside{width:320px;flex:none;backgro
 #conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}#conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(max-width:900px){.beamer{flex-direction:column;height:auto}aside{width:auto}}
+/* Lehrer-Seiten im Puzzle-Stil */
+body.thm{background:#e8dcc8;font-family:Nunito,system-ui,sans-serif;font-weight:700;color:#3d3324}
+body.thm .card{background:#fffaf2;border:1px solid #d9c9ad;border-radius:16px;box-shadow:0 10px 28px rgba(70,50,20,.18)}
+body.thm h1{font-weight:900;color:#2f5a9e;font-size:34px}body.thm h2{font-weight:900;color:#2f5a9e}
+body.thm .small{color:#6b5c45;font-weight:600}body.thm label{font-weight:700}
+body.thm input,body.thm textarea,body.thm select{font-family:inherit;font-weight:600;border:1px solid #d9c9ad;border-radius:10px;background:#fff;color:#3d3324}
+body.thm input:focus,body.thm textarea:focus,body.thm select:focus{outline:2px solid #4a78c2;border-color:#4a78c2}
+body.thm select{padding:8px 10px;margin-left:6px;font-size:17px}
+body.thm button{font-family:inherit;font-weight:700;border-color:#d9c9ad;border-radius:10px;color:#3d3324}
+body.thm button:hover{border-color:#4a78c2}
+body.thm button.pri,body.thm .cat.on{background:#4a78c2;border-color:#2f5a9e;color:#fff;box-shadow:0 3px 0 #2f5a9e}
+body.thm button.pri:hover{background:#5686d0}
+body.thm .gth{background:#efe6d6}body.thm .gth.on{border-color:#4a78c2;box-shadow:0 0 0 2px #4a78c2}
+body.thm .rnd{background:#fff;border-color:#d9c9ad;border-radius:12px}body.thm .rnd b{color:#2f5a9e}
+body.thm .selimg{border-color:#d9c9ad}body.thm .warn{font-weight:600}
+.logo{width:220px;margin:0 auto 6px}.logo.sm{width:140px;float:right;margin:0 0 0 12px}.logo svg{width:100%;height:auto;overflow:visible}
+body.thm .center>h1{margin-top:0}
+.lsw{float:right;display:flex;gap:4px}body.thm .lsb{min-height:34px;padding:4px 10px;font-size:14px}body.thm .lsb.on{background:#4a78c2;color:#fff;border-color:#2f5a9e}
 /* Schueler */
 .stud{max-width:760px;margin:0 auto;padding:14px}.stud header{padding:8px 0 4px;font-size:20px}
 .names{display:flex;flex-wrap:wrap;gap:8px}.nb{font-size:18px}
@@ -198,61 +216,94 @@ function newId(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0
 const dot=st=>'<span class="dot '+st+'" title="'+(st==='online'?'verbunden':st==='demo'?'Demo-Modus':'nicht verbunden')+'"></span>';
 /* ---------- Startseite ---------- */
 function savedRounds(){const L=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('gwp-state-')){const st=LS.get(k);if(st&&st.names)L.push({id:k.slice(10),st})}}return L.sort((a,b)=>(b.st.created||0)-(a.st.created||0))}
-function viewStart(){const R=savedRounds();$('app').innerHTML=`<div class="center card"><h1>Grenzwert-Puzzle</h1>
- <p>Grenzwerte im Unendlichen lösen und gemeinsam ein Bild aufdecken.</p>
- <button id="tb" class="pri">Neue Runde erstellen</button>
- ${R.length?'<h2 style="margin-top:22px">Gespeicherte Runden</h2><div class="rounds">'+R.map(({id,st})=>{const n=Object.keys(st.solved||{}).length;return'<div class="rnd"><div><b>'+esc(st.title||'Runde '+id)+'</b><br><span class="small">'+esc(st.klasse||'')+(st.created?' · '+new Date(st.created).toLocaleDateString('de-CH'):'')+' · '+n+'/'+NT+' Kacheln · '+((st.lang||'de').toUpperCase())+' · Code '+esc(id)+'</span></div><span><button class="op" data-id="'+id+'">Am Beamer öffnen</button> <button class="del" data-id="'+id+'" title="Runde löschen">✕</button></span></div>'}).join('')+'</div>':''}
- ${ONLINE?'':'<p class="warn">Demo-Modus: keine Serververbindung eingetragen. Die Runde funktioniert nur in mehreren Tabs desselben Browsers.</p>'}
- <p class="small" style="margin-top:18px">Autor: Amedeo Primo · erstellt mit Claude (Anthropic)</p></div>`;
- $('tb').onclick=viewCreate;
+const UI={
+de:{sub:'Grenzwerte im Unendlichen lösen und gemeinsam ein Bild aufdecken.',create:'Neue Runde erstellen',saved:'Gespeicherte Runden',round:'Runde',tiles:'Kacheln',code:'Code',open:'Am Beamer öffnen',delt:'Runde löschen',delq:'Runde «{n}» löschen?',
+ demo:'Demo-Modus: keine Serververbindung eingetragen. Die Runde funktioniert nur in mehreren Tabs desselben Browsers.',author:'Autor',made:'erstellt mit Claude (Anthropic)',
+ newr:'Neue Runde',rlang:'Sprache der Runde',rname:'Name der Runde',rph:'z. B. Repetition Grenzwerte im Unendlichen',klasse:'Klasse',names:'Namen der Schülerinnen und Schüler (ein Name pro Zeile, Vornamen genügen):',
+ info:'Die {N} Kacheln werden gleichmässig verteilt. Die Namen werden nur auf diesem Computer gespeichert und während der Runde an die Geräte der Klasse übermittelt.',
+ img:'Bild wählen',sph:'Eigene Suche (englisch), z. B. Venice, Hokusai, autumn',search:'Suchen',rand:'Zufall',loading:'Bilder werden geladen …',noimg:'Keine passenden Bilder gefunden.',
+ noarch:'Das Bildarchiv ist nicht erreichbar ({e}). Bitte später nochmals versuchen.',chosen:'Gewählt:',crop:'Ausschnitt im Format 4:3, wie er am Beamer erscheint.',nopick:'Noch kein Bild gewählt: Tippen Sie auf ein Bild.',
+ cc:'Gemälde und Drucke: Art Institute of Chicago, gemeinfrei (CC0).',start:'Runde starten',errn:'Bitte Namen eingeben.',erri:'Bitte ein Bild wählen.',back:'Zurück',
+ cats:['Landschaft','Meer','Berge','Blumen','Stadt','Japan','Muster','Tiere','Winter','Garten']},
+it:{sub:'Risolvere limiti all’infinito e scoprire insieme un’immagine.',create:'Crea una nuova partita',saved:'Partite salvate',round:'Partita',tiles:'tessere',code:'Codice',open:'Apri al Beamer',delt:'Elimina la partita',delq:'Eliminare la partita «{n}»?',
+ demo:'Modalità demo: nessun server configurato. La partita funziona solo in più schede dello stesso browser.',author:'Autore',made:'creato con Claude (Anthropic)',
+ newr:'Nuova partita',rlang:'Lingua della partita',rname:'Nome della partita',rph:'p. es. Ripasso limiti all’infinito',klasse:'Classe',names:'Nomi delle allieve e degli allievi (un nome per riga, bastano i nomi):',
+ info:'Le {N} tessere vengono distribuite in modo uniforme. I nomi vengono salvati solo su questo computer e durante la partita trasmessi ai dispositivi della classe.',
+ img:'Scegliere l’immagine',sph:'Ricerca libera (in inglese), p. es. Venice, Hokusai, autumn',search:'Cerca',rand:'Caso',loading:'Caricamento immagini …',noimg:'Nessuna immagine trovata.',
+ noarch:'L’archivio delle immagini non è raggiungibile ({e}). Riprovi più tardi.',chosen:'Scelta:',crop:'Ritaglio in formato 4:3, come apparirà al Beamer.',nopick:'Nessuna immagine scelta: tocchi un’immagine.',
+ cc:'Dipinti e stampe: Art Institute of Chicago, pubblico dominio (CC0).',start:'Avvia la partita',errn:'Inserisca i nomi.',erri:'Scelga un’immagine.',back:'Indietro',
+ cats:['Paesaggio','Mare','Montagne','Fiori','Città','Giappone','Motivi','Animali','Inverno','Giardino']},
+en:{sub:'Solve limits at infinity and reveal a picture together.',create:'Create a new round',saved:'Saved rounds',round:'Round',tiles:'tiles',code:'Code',open:'Open on projector',delt:'Delete round',delq:'Delete round «{n}»?',
+ demo:'Demo mode: no server configured. The round only works in several tabs of the same browser.',author:'Author',made:'made with Claude (Anthropic)',
+ newr:'New round',rlang:'Language of the round',rname:'Name of the round',rph:'e.g. Review: limits at infinity',klasse:'Class',names:'Names of the students (one per line, first names are enough):',
+ info:'The {N} tiles are distributed evenly. The names are stored only on this computer and sent to the class devices during the round.',
+ img:'Choose a picture',sph:'Own search, e.g. Venice, Hokusai, autumn',search:'Search',rand:'Random',loading:'Loading pictures …',noimg:'No matching pictures found.',
+ noarch:'The picture archive cannot be reached ({e}). Please try again later.',chosen:'Selected:',crop:'4:3 crop, as it will appear on the projector.',nopick:'No picture selected yet: tap a picture.',
+ cc:'Paintings and prints: Art Institute of Chicago, public domain (CC0).',start:'Start round',errn:'Please enter names.',erri:'Please choose a picture.',back:'Back',
+ cats:['Landscape','Sea','Mountains','Flowers','City','Japan','Patterns','Animals','Winter','Garden']}};
+let ULANG=(()=>{const v=localStorage.getItem('gwp-ui');return v&&UI[v]?v:'de'})();
+const U=(k,v)=>{let t=UI[ULANG][k];if(v)for(const x in v)t=t.split('{'+x+'}').join(v[x]);return t};
+const langSwitch=()=>'<div class="lsw">'+LANGS.map(l=>'<button class="lsb'+(l[0]===ULANG?' on':'')+'" data-l="'+l[0]+'" aria-pressed="'+(l[0]===ULANG)+'" title="'+l[1]+'">'+l[0].toUpperCase()+'</button>').join('')+'</div>';
+const bindSwitch=re=>document.querySelectorAll('.lsb').forEach(b=>b.onclick=()=>{ULANG=b.dataset.l;localStorage.setItem('gwp-ui',ULANG);re()});
+function viewStart(){document.body.classList.add('thm');document.documentElement.lang=ULANG;const R=savedRounds();$('app').innerHTML=`<div class="center card">${langSwitch()}<div class="logo">${logoSVG()}</div><h1>Grenzwert-Puzzle</h1>
+ <p>${U('sub')}</p>
+ <button id="tb" class="pri">${U('create')}</button>
+ ${R.length?'<h2 style="margin-top:22px">'+U('saved')+'</h2><div class="rounds">'+R.map(({id,st})=>{const n=Object.keys(st.solved||{}).length;return'<div class="rnd"><div><b>'+esc(st.title||U('round')+' '+id)+'</b><br><span class="small">'+esc(st.klasse||'')+(st.created?' · '+new Date(st.created).toLocaleDateString('de-CH'):'')+' · '+n+'/'+NT+' '+U('tiles')+' · '+((st.lang||'de').toUpperCase())+' · '+U('code')+' '+esc(id)+'</span></div><span><button class="op" data-id="'+id+'">'+U('open')+'</button> <button class="del" data-id="'+id+'" title="'+U('delt')+'">✕</button></span></div>'}).join('')+'</div>':''}
+ ${ONLINE?'':'<p class="warn">'+U('demo')+'</p>'}
+ <p class="small" style="margin-top:18px">${U('author')}: Amedeo Primo · ${U('made')}</p></div>`;
+ bindSwitch(viewStart);$('tb').onclick=viewCreate;
  document.querySelectorAll('.op').forEach(b=>b.onclick=()=>location.href=baseURL()+'?r='+b.dataset.id+'#beamer');
- document.querySelectorAll('.del').forEach(b=>b.onclick=()=>{const st=LS.get('gwp-state-'+b.dataset.id);if(confirm('Runde «'+((st&&st.title)||b.dataset.id)+'» löschen?')){localStorage.removeItem('gwp-state-'+b.dataset.id);viewStart()}})}
-function viewCreate(){let pick=null;$('app').innerHTML=`<div class="center card wide"><h1>Neue Runde</h1>
- <div class="row"><label>Sprache der Runde <select id="lg">${LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('')}</select></label></div>
- <div class="row"><label style="flex:1">Name der Runde <input id="rt" placeholder="z. B. Repetition Grenzwerte im Unendlichen" style="width:100%"></label><label>Klasse <input id="kl" value="5b" style="width:6em"></label></div>
- <p>Namen der Schülerinnen und Schüler (ein Name pro Zeile, Vornamen genügen):</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
- <p class="small">Die ${NT} Kacheln werden gleichmässig verteilt. Die Namen werden nur auf diesem Computer gespeichert und während der Runde an die Geräte der Klasse übermittelt.</p>
- <h2>Bild wählen</h2>
- <div class="cats">${CATS.map((c,i)=>'<button class="cat'+(i?'':' on')+'" data-q="'+esc(c[1])+'">'+esc(c[0])+'</button>').join('')}</div>
- <div class="row"><input id="sq" placeholder="Eigene Suche (englisch), z. B. Venice, Hokusai, autumn"><button id="sb">Suchen</button><button id="rnd">Zufall</button></div>
+ document.querySelectorAll('.del').forEach(b=>b.onclick=()=>{const st=LS.get('gwp-state-'+b.dataset.id);if(confirm(U('delq',{n:(st&&st.title)||b.dataset.id}))){localStorage.removeItem('gwp-state-'+b.dataset.id);viewStart()}})}
+function viewCreate(){document.body.classList.add('thm');document.documentElement.lang=ULANG;let pick=null;$('app').innerHTML=`<div class="center card wide"><div class="logo sm">${logoSVG()}</div><h1>${U('newr')}</h1>
+ <div class="row"><label>${U('rlang')} <select id="lg">${LANGS.map(l=>'<option value="'+l[0]+'"'+(l[0]===ULANG?' selected':'')+'>'+l[1]+'</option>').join('')}</select></label></div>
+ <div class="row"><label style="flex:1">${U('rname')} <input id="rt" placeholder="${U('rph')}" style="width:100%"></label><label>${U('klasse')} <input id="kl" value="5b" style="width:6em"></label></div>
+ <p>${U('names')}</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
+ <p class="small">${U('info',{N:NT})}</p>
+ <h2>${U('img')}</h2>
+ <div class="cats">${CATS.map((c,i)=>'<button class="cat'+(i?'':' on')+'" data-q="'+esc(c[1])+'">'+esc(UI[ULANG].cats[i]||c[0])+'</button>').join('')}</div>
+ <div class="row"><input id="sq" placeholder="${U('sph')}"><button id="sb">${U('search')}</button><button id="rnd">${U('rand')}</button></div>
  <div id="gal" class="gal"></div>
  <div id="sel" class="sel"></div>
- <p class="small">Gemälde und Drucke: Art Institute of Chicago, gemeinfrei (CC0).</p>
- <button id="go" class="pri">Runde starten</button> <span id="err" class="err"></span></div>`;
+ <p class="small">${U('cc')}</p>
+ <button id="go" class="pri">${U('start')}</button> <button id="bk">${U('back')}</button> <span id="err" class="err"></span></div>`;
  let results=[];
- const showSel=()=>{$('sel').innerHTML=pick?'<div class="selimg" style="background-image:url(\''+aicURL(pick,843)+'\')"></div><div><b>Gewählt:</b> '+esc(imgCredit(pick))+'<br><span class="small">Ausschnitt im Format 4:3, wie er am Beamer erscheint.</span></div>':'<p class="small">Noch kein Bild gewählt: Tippen Sie auf ein Bild.</p>'};
- const gallery=list=>{results=list;$('gal').innerHTML=list.length?list.map((im,i)=>'<button class="gth'+(pick&&pick.image_id===im.image_id?' on':'')+'" data-i="'+i+'" title="'+esc(imgCredit(im))+'"><img loading="lazy" src="'+AIC_IIIF+'/'+im.image_id+'/full/400,/0/default.jpg" alt=""></button>').join(''):'<p class="small">Keine passenden Bilder gefunden.</p>';
+ const showSel=()=>{$('sel').innerHTML=pick?'<div class="selimg" style="background-image:url(\''+aicURL(pick,843)+'\')"></div><div><b>'+U('chosen')+'</b> '+esc(imgCredit(pick))+'<br><span class="small">'+U('crop')+'</span></div>':'<p class="small">'+U('nopick')+'</p>'};
+ const gallery=list=>{results=list;$('gal').innerHTML=list.length?list.map((im,i)=>'<button class="gth'+(pick&&pick.image_id===im.image_id?' on':'')+'" data-i="'+i+'" title="'+esc(imgCredit(im))+'"><img loading="lazy" src="'+AIC_IIIF+'/'+im.image_id+'/full/400,/0/default.jpg" alt=""></button>').join(''):'<p class="small">'+U('noimg')+'</p>';
   $('gal').querySelectorAll('.gth').forEach(b=>b.onclick=()=>{pick=results[+b.dataset.i];$('gal').querySelectorAll('.gth').forEach(x=>x.classList.toggle('on',x===b));showSel()})};
- const search=async q=>{$('gal').innerHTML='<p class="small">Bilder werden geladen …</p>';try{gallery(await aicSearch(q))}catch(e){$('gal').innerHTML='<p class="err">Das Bildarchiv ist nicht erreichbar ('+esc(e.message)+'). Bitte später nochmals versuchen.</p>'}};
+ const search=async q=>{$('gal').innerHTML='<p class="small">'+U('loading')+'</p>';try{gallery(await aicSearch(q))}catch(e){$('gal').innerHTML='<p class="err">'+U('noarch',{e:esc(e.message)})+'</p>'}};
  document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));search(b.dataset.q)});
  $('sb').onclick=()=>{const q=$('sq').value.trim();if(q){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));search(q)}};$('sq').onkeydown=e=>{if(e.key==='Enter')$('sb').click()};
  $('rnd').onclick=async()=>{if(!results.length){const c=CATS[Math.floor(Math.random()*CATS.length)];await search(c[1])}if(results.length){pick=results[Math.floor(Math.random()*results.length)];gallery(results);showSel()}};
+ $('bk').onclick=viewStart;
  showSel();search(CATS[0][1]);
- $('go').onclick=()=>{const names=[...new Set($('nm').value.split('\n').map(s=>s.trim()).filter(Boolean))].slice(0,NT);if(!names.length){$('err').textContent='Bitte Namen eingeben.';return}if(!pick){$('err').textContent='Bitte ein Bild wählen.';return}
-  const id=newId();LS.set('gwp-state-'+id,{names,seed:Math.floor(Math.random()*1e6),klasse:$('kl').value.trim()||'Klasse',title:$('rt').value.trim()||('Grenzwert-Puzzle '+($('kl').value.trim()||'')).trim(),lang:$('lg').value,created:Date.now(),img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
+ $('go').onclick=()=>{const names=[...new Set($('nm').value.split('\n').map(s=>s.trim()).filter(Boolean))].slice(0,NT);if(!names.length){$('err').textContent=U('errn');return}if(!pick){$('err').textContent=U('erri');return}
+  const kl=$('kl').value.trim();const id=newId();LS.set('gwp-state-'+id,{names,seed:Math.floor(Math.random()*1e6),klasse:kl||U('klasse'),title:$('rt').value.trim()||('Grenzwert-Puzzle '+kl).trim(),lang:$('lg').value,created:Date.now(),img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
 /* ---------- Puzzleteile (SVG) ---------- */
 const CS=100;
 function fitName(el,nm){const n=String(nm||'').length||1;el.setAttribute('font-size',Math.min(19,Math.round(88/(n*0.56))))}
-function jigsawSVG(seed,owner){const R=rng(seed*7+13);const H=[],V=[];
- for(let r=0;r<=ROWS;r++){H[r]=[];for(let c=0;c<COLS;c++)H[r][c]=(r===0||r===ROWS)?0:(R()<.5?1:-1)}
- for(let r=0;r<ROWS;r++){V[r]=[];for(let c=0;c<=COLS;c++)V[r][c]=(c===0||c===COLS)?0:(R()<.5?1:-1)}
- const K=[[35,0],[38,0],[40,4],[37,10],[33,20],[67,20],[63,10],[60,4],[62,0],[65,0]];
- const edge=(P,Q,sg)=>{const dx=(Q[0]-P[0])/100,dy=(Q[1]-P[1])/100;const nx=dy,ny=-dx;/* links der Laufrichtung = aussen bei Uhrzeigersinn */
-  if(!sg)return' L'+Q[0]+' '+Q[1];const f=([u,v])=>(P[0]+u*dx+v*sg*nx).toFixed(1)+' '+(P[1]+u*dy+v*sg*ny).toFixed(1);
-  return' L'+f(K[0])+' C'+f(K[1])+' '+f(K[2])+' '+f(K[3])+' C'+f(K[4])+' '+f(K[5])+' '+f(K[6])+' C'+f(K[7])+' '+f(K[8])+' '+f(K[9])+' L'+Q[0]+' '+Q[1]};
- let out='';for(let t=0;t<NT;t++){const c=t%COLS,r=Math.floor(t/COLS),x=c*CS,y=r*CS;
-  /* Vorzeichen: +1 = Nase nach aussen */
-  const top=-H[r][c],bot=H[r+1][c],lef=-V[r][c],rig=V[r][c+1];
-  const d='M'+x+' '+y+edge([x,y],[x+CS,y],top)+edge([x+CS,y],[x+CS,y+CS],rig)+edge([x+CS,y+CS],[x,y+CS],bot)+edge([x,y+CS],[x,y],lef)+'Z';
-  out+='<g class="pz'+((r+c)%2?' alt':'')+'" id="t'+t+'"><path d="'+d+'"/><text class="num" x="'+(x+50)+'" y="'+(y+47)+'">'+(t+1)+'</text><text class="who" x="'+(x+50)+'" y="'+(y+72)+'">'+esc(owner[t]||'')+'</text></g>'}
- const fl='<defs><filter id="bev" x="-15%" y="-15%" width="135%" height="135%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/>'+
+const KN=[[35,0],[38,0],[40,4],[37,10],[33,20],[67,20],[63,10],[60,4],[62,0],[65,0]];
+function pzEdge(P,Q,sg){const dx=(Q[0]-P[0])/100,dy=(Q[1]-P[1])/100;const nx=dy,ny=-dx;if(!sg)return' L'+Q[0]+' '+Q[1];const f=([u,v])=>(P[0]+u*dx+v*sg*nx).toFixed(1)+' '+(P[1]+u*dy+v*sg*ny).toFixed(1);
+ return' L'+f(KN[0])+' C'+f(KN[1])+' '+f(KN[2])+' '+f(KN[3])+' C'+f(KN[4])+' '+f(KN[5])+' '+f(KN[6])+' C'+f(KN[7])+' '+f(KN[8])+' '+f(KN[9])+' L'+Q[0]+' '+Q[1]}
+function pzPath(x,y,top,rig,bot,lef){return'M'+x+' '+y+pzEdge([x,y],[x+CS,y],top)+pzEdge([x+CS,y],[x+CS,y+CS],rig)+pzEdge([x+CS,y+CS],[x,y+CS],bot)+pzEdge([x,y+CS],[x,y],lef)+'Z'}
+const BEV='<filter id="bev" x="-15%" y="-15%" width="135%" height="135%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/>'+
   '<feSpecularLighting in="b" surfaceScale="5" specularConstant=".5" specularExponent="22" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>'+
   '<feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>'+
   '<feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>'+
   '<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.05" k2="0" k3="0" k4="0" result="sh"/>'+
   '<feComposite in="sh" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".45" k4="0" result="lit"/>'+
   '<feComposite in="lit" in2="SourceAlpha" operator="in" result="lit2"/>'+
-  '<feDropShadow in="lit2" dx="2" dy="3" stdDeviation="2.5" flood-color="#0b1e3d" flood-opacity=".45"/></filter></defs>';
+  '<feDropShadow in="lit2" dx="2" dy="3" stdDeviation="2.5" flood-color="#0b1e3d" flood-opacity=".45"/></filter>';
+function logoSVG(){const sy=['lim','±∞','?'];const P=[pzPath(0,0,0,1,0,0),pzPath(100,0,0,-1,0,-1),pzPath(200,0,0,0,0,1)];
+ return'<svg viewBox="-6 -26 312 152" aria-hidden="true"><defs>'+BEV.replace('id="bev"','id="bevl"')+'</defs>'+P.map((d,i)=>'<path d="'+d+'" fill="'+(i%2?'#5686d0':'#4a78c2')+'" stroke="#2f5a9e" stroke-width="1" filter="url(#bevl)"'+(i===2?' transform="translate(14 -16) rotate(8 250 50)"':'')+'/><text x="'+(i*100+50)+'" y="'+(i===1?62:64)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="'+(i===1?30:34)+'" fill="#fff"'+(i===2?' transform="translate(14 -16) rotate(8 250 50)"':'')+'>'+sy[i]+'</text>').join('')+'</svg>'}
+function jigsawSVG(seed,owner){const R=rng(seed*7+13);const H=[],V=[];
+ for(let r=0;r<=ROWS;r++){H[r]=[];for(let c=0;c<COLS;c++)H[r][c]=(r===0||r===ROWS)?0:(R()<.5?1:-1)}
+ for(let r=0;r<ROWS;r++){V[r]=[];for(let c=0;c<=COLS;c++)V[r][c]=(c===0||c===COLS)?0:(R()<.5?1:-1)}
+ let out='';for(let t=0;t<NT;t++){const c=t%COLS,r=Math.floor(t/COLS),x=c*CS,y=r*CS;
+  /* Vorzeichen: +1 = Nase nach aussen */
+  const top=-H[r][c],bot=H[r+1][c],lef=-V[r][c],rig=V[r][c+1];
+  const d=pzPath(x,y,top,rig,bot,lef);
+  out+='<g class="pz'+((r+c)%2?' alt':'')+'" id="t'+t+'"><path d="'+d+'"/><text class="num" x="'+(x+50)+'" y="'+(y+47)+'">'+(t+1)+'</text><text class="who" x="'+(x+50)+'" y="'+(y+72)+'">'+esc(owner[t]||'')+'</text></g>'}
+ const fl='<defs>'+BEV+'</defs>';
  return'<svg viewBox="-2 -2 '+(COLS*CS+4)+' '+(ROWS*CS+4)+'" preserveAspectRatio="none">'+fl+out+'</svg>'}
 /* ---------- Beamer ---------- */
 function viewBeamer(){const st=LS.get('gwp-state-'+ROOM);if(!st){$('app').innerHTML='<div class="center card"><h1>Runde nicht gefunden</h1><p>Diese Runde wurde auf einem anderen Computer erstellt.</p><a href="'+baseURL()+'">Zur Startseite</a></div>';return}

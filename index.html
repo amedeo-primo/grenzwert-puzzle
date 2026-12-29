@@ -12,24 +12,23 @@ input,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border
 h1{margin:0 0 10px}.row{display:flex;gap:8px;margin:12px 0}.row input{flex:1}.small{font-size:15px;color:#555}.warn{background:#fff4d6;border:1px solid #e9c46a;padding:8px 12px;border-radius:8px;font-size:15px}
 .err{color:#b00020}hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 /* Beamer */
-body.bm{background:#d9c7a7}
-.beamer{display:flex;gap:18px;padding:14px;height:100vh}.board{position:relative;flex:1;aspect-ratio:4/3;max-height:calc(100vh - 28px);align-self:center;border-radius:4px;box-shadow:0 0 0 6px #a88b5c,0 10px 30px rgba(60,40,10,.35);background:#c9b48e}
-.board img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+body.bm{background:#ffffff}
+.beamer{display:flex;gap:18px;padding:14px;height:100vh}.board{position:relative;flex:1;aspect-ratio:4/3;max-height:calc(100vh - 28px);align-self:center;border-radius:6px;box-shadow:0 0 0 1px #d6dde8,0 8px 26px rgba(20,40,80,.18);background:#dfe7f2}
+.board img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:6px}
 .grid{position:absolute;inset:0}.grid svg{width:100%;height:100%;display:block;overflow:visible}
-.pz path{fill:#efe3cb;stroke:#8a6d42;stroke-width:1.4;transition:opacity 1.2s ease}.pz.alt path{fill:#e7d6b6}
+.pz path{fill:#4a78c2;stroke:#2f5a9e;stroke-width:1;filter:url(#bev);transition:opacity 1.2s ease}.pz.alt path{fill:#5686d0}
 .pz{transform-box:fill-box;transform-origin:center;cursor:default}
-.pz .num{font:700 30px "STIX Two Text",Georgia,serif;fill:#6b5230;text-anchor:middle;transition:opacity 1s}
-.pz .who{font-family:system-ui,"Segoe UI",Arial,sans-serif;font-weight:700;fill:#5a4020;text-anchor:middle;paint-order:stroke;stroke:#efe3cb;stroke-width:4px;stroke-linejoin:round}
-.pz.alt .who{stroke:#e7d6b6}
+.pz .num{font:700 30px "STIX Two Text",Georgia,serif;fill:#dfe9fa;text-anchor:middle;transition:opacity 1s}
+.pz .who{font-family:system-ui,"Segoe UI",Arial,sans-serif;font-weight:700;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#3a66ad;stroke-width:3px;stroke-linejoin:round}
 .pz.open path,.pz.open .num{opacity:0}.pz.open .who{opacity:0;fill:#111;stroke:#fff;stroke-width:5px;transition:opacity 1s 6s}
 .pz.open.flash{animation:pop 1.2s ease}.pz.open.flash .who{opacity:1;transition:none}
 @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
-aside{width:320px;flex:none;background:#f3e9d6;border-radius:8px;padding:14px 16px;overflow:auto;border:2px solid #a88b5c;color:#4a3820}aside h2{margin:0 0 8px;font-size:24px}aside h3{margin:12px 0 6px;font-size:18px}
-.qr{width:150px;background:#fff;padding:4px;border-radius:4px}.qr svg{width:100%;height:auto;display:block}.url{font-size:12px;word-break:break-all;color:#6b5230;margin:4px 0}.code{font-size:26px;letter-spacing:3px}
-.prog{height:14px;background:#efe3cb;border:1px solid #a88b5c;border-radius:7px;overflow:hidden}#pbar{height:100%;width:0;background:#7a5a2e;transition:width .8s}
+aside{width:320px;flex:none;background:#f3f6fb;border-radius:10px;padding:14px 16px;overflow:auto;border:1px solid #d6dde8;color:#1f3a63}aside h2{margin:0 0 8px;font-size:24px}aside h3{margin:12px 0 6px;font-size:18px}
+.qr{width:150px;background:#fff;padding:4px;border-radius:4px}.qr svg{width:100%;height:auto;display:block}.url{font-size:12px;word-break:break-all;color:#4a5d7c;margin:4px 0}.code{font-size:26px;letter-spacing:3px}
+.prog{height:14px;background:#fff;border:1px solid #c3cfe2;border-radius:7px;overflow:hidden}#pbar{height:100%;width:0;background:#4a78c2;transition:width .8s}
 .pers{font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:15px}.pers.two{columns:2;column-gap:12px;font-size:13px}
 .pr{display:flex;align-items:center;gap:6px;padding:2px 4px;border-radius:5px;break-inside:avoid;transition:background .6s}.pn{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.pb{display:flex;gap:2px;flex:none}.pb i{width:11px;height:11px;border:1.5px solid #8a6d42;border-radius:2px}.pb i.f{background:#7a5a2e}
+.pb{display:flex;gap:2px;flex:none}.pb i{width:11px;height:11px;border:1.5px solid #4a78c2;border-radius:2px}.pb i.f{background:#4a78c2}
 .pr.fin .pn{color:#2e7d32}.pr.fin .pb i.f{background:#2e7d32;border-color:#2e7d32}.pr.now{background:#ffd34d}
 #conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}#conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -242,7 +241,15 @@ function jigsawSVG(seed,owner){const R=rng(seed*7+13);const H=[],V=[];
   const top=-H[r][c],bot=H[r+1][c],lef=-V[r][c],rig=V[r][c+1];
   const d='M'+x+' '+y+edge([x,y],[x+CS,y],top)+edge([x+CS,y],[x+CS,y+CS],rig)+edge([x+CS,y+CS],[x,y+CS],bot)+edge([x,y+CS],[x,y],lef)+'Z';
   out+='<g class="pz'+((r+c)%2?' alt':'')+'" id="t'+t+'"><path d="'+d+'"/><text class="num" x="'+(x+50)+'" y="'+(y+47)+'">'+(t+1)+'</text><text class="who" x="'+(x+50)+'" y="'+(y+72)+'">'+esc(owner[t]||'')+'</text></g>'}
- return'<svg viewBox="-2 -2 '+(COLS*CS+4)+' '+(ROWS*CS+4)+'" preserveAspectRatio="none">'+out+'</svg>'}
+ const fl='<defs><filter id="bev" x="-15%" y="-15%" width="135%" height="135%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/>'+
+  '<feSpecularLighting in="b" surfaceScale="5" specularConstant=".5" specularExponent="22" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>'+
+  '<feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>'+
+  '<feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>'+
+  '<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.05" k2="0" k3="0" k4="0" result="sh"/>'+
+  '<feComposite in="sh" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".45" k4="0" result="lit"/>'+
+  '<feComposite in="lit" in2="SourceAlpha" operator="in" result="lit2"/>'+
+  '<feDropShadow in="lit2" dx="2" dy="3" stdDeviation="2.5" flood-color="#0b1e3d" flood-opacity=".45"/></filter></defs>';
+ return'<svg viewBox="-2 -2 '+(COLS*CS+4)+' '+(ROWS*CS+4)+'" preserveAspectRatio="none">'+fl+out+'</svg>'}
 /* ---------- Beamer ---------- */
 function viewBeamer(){const st=LS.get('gwp-state-'+ROOM);if(!st){$('app').innerHTML='<div class="center card"><h1>Runde nicht gefunden</h1><p>Diese Runde wurde auf einem anderen Computer erstellt.</p><a href="'+baseURL()+'">Zur Startseite</a></div>';return}
  const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;

@@ -158,7 +158,7 @@ function viewCreate(){let thId=THEMES[localStorage.getItem('gwp-theme')]?localSt
  <p>${U('names')}</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
  <p class="small">${U('info')}</p>
  <h2>${U('theme')}</h2>
- <div class="themes">${Object.values(THEMES).map(t=>'<button class="thb'+(t.id===thId?' on':'')+'" data-t="'+t.id+'" aria-pressed="'+(t.id===thId)+'"><span class="thi">'+K(t.icon||'')+'</span><span>'+esc(t.name[ULANG]||t.name.de)+'</span></button>').join('')}</div>
+ <div class="themes">${Object.values(THEMES).sort((x,y)=>(x.pos||99)-(y.pos||99)).map(t=>'<button class="thb'+(t.id===thId?' on':'')+'" data-t="'+t.id+'" aria-pressed="'+(t.id===thId)+'"><span class="thi">'+K(t.icon||'')+'</span><span>'+esc(t.name[ULANG]||t.name.de)+'</span></button>').join('')}</div>
  <h2>${U('set')}</h2>
  <div class="row" style="align-items:center"><label>${U('per')} <input id="kk" type="number" min="1" max="12" step="1" value="${localStorage.getItem('gwp-k')||3}" style="width:5em"></label></div>
  <p class="small" id="calc" aria-live="polite"></p>
@@ -272,12 +272,12 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
   for(const t of ALL){if(t!==cur)continue;const Tk=genTask(st.seed,t,st.names.length),ok=isS(t),pend=!ok&&mine.has(t);const d=document.createElement('div');d.className='task'+(ok?' ok':'');d.dataset.t=t;
    const bp=pieceStyle(st,t,200);
    d.innerHTML=`<div class="th"><span class="tn">${L('step',{i:ALL.indexOf(t)+1,n:ALL.length})} · ${L('tile')} ${t+1}</span>${ok?'<span class="okb">'+L('solved')+(st.solved[t]!==me?' '+L('by')+' '+esc(st.solved[t]):'')+'</span>':pend?'<span class="okb">'+L('pend')+'</span>':''}</div>
-    <div class="tex">${K(Tk.tex+(ok||pend?'='+ansTex(Tk.ans):''),true)}</div>
+    <div class="tex">${K(Tk.tex+(ok||pend?'='+(THEME.ansTex||ansTex)(Tk.ans):''),true)}</div>
     ${ok?`<div class="piece" style="${bp}"></div>`:pend?'':`<div class="inp"><input class="ai" inputmode="none" autocomplete="off" placeholder="${L('res')}"><div class="pad">${(THEME.keys||['7','8','9','/','4','5','6','−','1','2','3','.','0','⌫']).map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')}</div><button class="pri chk">${L('check')}</button><div class="fb"></div></div>`}`;
    box.appendChild(d);if(ok||pend)continue;
    const inp=d.querySelector('.ai'),fb=d.querySelector('.fb');if(vals[t])inp.value=vals[t];
-   d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')inp.value=inp.value.slice(0,-1);else if(k.includes('∞'))inp.value=k;else{if(inp.value.includes('∞'))inp.value='';inp.value+=k}});
-   const check=()=>{const v=(THEME.parse||parseAns)(inp.value);if(!THEME.allowUnreduced&&unreduced(inp.value)){fb.className='fb bad';fb.textContent=L('reduce');return}if(isNaN(v)){fb.className='fb bad';fb.textContent=(THEME.invalid&&(THEME.invalid[LANG]||THEME.invalid.de))||L('invalid');return}
+   d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')inp.value=inp.value.slice(0,-1);else if(/∞|[a-z]/i.test(k))inp.value=k;else{if(/∞|[a-z]/i.test(inp.value))inp.value='';inp.value+=k}});
+   const check=()=>{const v=(THEME.parse||parseAns)(inp.value);if(!THEME.allowUnreduced&&unreduced(inp.value)){fb.className='fb bad';fb.textContent=L('reduce');return}if(typeof v==='number'&&isNaN(v)){fb.className='fb bad';fb.textContent=(THEME.invalid&&(THEME.invalid[LANG]||THEME.invalid.de))||L('invalid');return}
     if((THEME.same||same)(v,Tk.ans)){mine.add(t);save();T.send('solve',{tile:t,student:me});fb.className='fb good';fb.textContent=L('right');setTimeout(render,700)}
     else{tries[t]=(tries[t]||0)+1;fb.className='fb bad';fb.innerHTML=L('wrong')+(tries[t]>=2?'<br><b>'+L('tip')+'</b> '+esc(Tk.hint):'')+(tries[t]>=4?'<br>'+L('app'):'')}};
    d.querySelector('.chk').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}}};

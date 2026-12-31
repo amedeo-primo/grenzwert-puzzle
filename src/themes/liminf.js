@@ -83,7 +83,7 @@ function make(type,r,s){let f,ans;
      break}
   }
   return{tex:'\\lim\\limits_{x\\to '+(s>0?INF:NINF)+'}\\;'+f,ans}}
-registerTheme({id:'liminf',
+registerTheme({pos:1,id:'liminf',
  name:{de:'Grenzwerte im Unendlichen',it:'Limiti all’infinito',en:'Limits at infinity'},
  icon:'\\lim\\limits_{x\\to\\pm\\infty}',
  types:TYPES,groups:GROUPS,order:TORD,labels:TLAB,make,

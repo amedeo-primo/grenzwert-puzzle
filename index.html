@@ -391,7 +391,7 @@ function main(){
    Rechenweg gemäss Unterricht: bei 0/0 zuerst faktorisieren und alle gemeinsamen Faktoren kürzen,
    bei c/0 direkt einsetzen und das Vorzeichen bestimmen (c/0⁺ bzw. c/0⁻). */
 (()=>{
-const TYPES=['einsetzen','kuerzen','pol','luepol','wurzel','stueck'];
+const TYPES=['einsetzen','kuerzen','pol','luepol','stueck'];/* 'wurzel' bewusst nicht angeboten */
 /* Polynome als Koeffizientenlisten, höchster Grad zuerst */
 const pmul=(A,B)=>{const C=Array(A.length+B.length-1).fill(0);A.forEach((a,i)=>B.forEach((b,j)=>C[i+j]+=a*b));return C};
 const fromRoots=(k,roots)=>roots.reduce((P,r)=>pmul(P,[1,-r]),[k]);

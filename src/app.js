@@ -46,15 +46,15 @@ const same=(a,b)=>a===b||(isFinite(a)&&isFinite(b)&&Math.abs(a-b)<1e-6);
 const I18N={
 de:{reduce:'Bitte vollständig kürzen (z. B. 2/3 statt 4/6, 2 statt 4/2).',author:'Autor: Amedeo Primo · erstellt mit Claude · 2027',held:'Aufbewahrt in:',step:'Aufgabe {i} von {n}',bonus:'Bonus',prog:'Fortschritt',code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',tile:'Kachel',teach:'Lehrer-Modus (Kachel antippen = aufdecken)',full:'⛶ Vollbild',newr:'Neue Runde',reveal:'Kachel {n} aufdecken?',teacher:'Lehrperson',
  connect:'Verbinde mit dem Beamer …',needb:'Die Lehrperson muss die Runde am Beamer geöffnet haben.',pick:'Wählen Sie Ihren Namen:',switchn:'Name wechseln',
- mine:'Ihre Kacheln: <b>{d} von {m}</b> gelöst. {instr}',done:'Fertig! Helfen Sie mit',openl:'Diese Kacheln sind noch offen. Übernehmen Sie eine:',none:'Keine offenen Kacheln mehr.',
+ mine:'Ihre Kacheln: <b>{d} von {m}</b> gelöst. {instr}',done:'Fertig!',openl:'Es gibt noch freie Bonusteile. Übernehmen Sie eines:',none:'Schauen Sie am Beamer, wer noch nicht fertig ist, und helfen Sie dieser Person direkt an ihrem Platz.',
  solved:'✓ aufgedeckt',by:'von',pend:'✓ richtig, wird übermittelt …',res:'Resultat',check:'Prüfen',invalid:'Bitte eine Zahl, einen Bruch oder ±∞ eingeben.',right:'Richtig! Ihre Kachel wird aufgedeckt …',wrong:'Falsch. Versuchen Sie es nochmals.',tip:'Tipp:',app:'Kontrollieren Sie Ihre Rechnung mit der Analysis-App (Rechenschritte).',},
 it:{reduce:'Semplifichi completamente la frazione (p. es. 2/3 invece di 4/6, 2 invece di 4/2).',author:'Autore: Amedeo Primo · creato con Claude · 2027',held:'Conservato presso:',step:'Esercizio {i} di {n}',bonus:'Bonus',prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
  connect:'Collegamento al proiettore …',needb:'Il docente deve aver aperto la partita sul proiettore.',pick:'Scelga il Suo nome:',switchn:'Cambia nome',
- mine:'Le Sue tessere: <b>{d} di {m}</b> risolte. {instr}',done:'Finito! Aiuti gli altri',openl:'Queste tessere sono ancora aperte. Ne prenda una:',none:'Non ci sono più tessere aperte.',
+ mine:'Le Sue tessere: <b>{d} di {m}</b> risolte. {instr}',done:'Finito!',openl:'Ci sono ancora tessere bonus libere. Ne prenda una:',none:'Guardi al Beamer chi non ha ancora finito e vada ad aiutarlo al suo posto.',
  solved:'✓ scoperta',by:'da',pend:'✓ giusto, invio in corso …',res:'Risultato',check:'Controlla',invalid:'Inserisca un numero, una frazione oppure ±∞.',right:'Giusto! La Sua tessera viene scoperta …',wrong:'Sbagliato. Riprovi.',tip:'Suggerimento:',app:'Controlli il Suo calcolo con la Analysis-App (Rechenschritte).',},
 en:{reduce:'Please reduce the fraction fully (e.g. 2/3 instead of 4/6, 2 instead of 4/2).',author:'Author: Amedeo Primo · made with Claude · 2027',held:'Held at:',step:'Task {i} of {n}',bonus:'Bonus',prog:'Progress',code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently solved',tile:'Tile',teach:'Teacher mode (tap a tile = reveal it)',full:'⛶ Full screen',newr:'New round',reveal:'Reveal tile {n}?',teacher:'Teacher',
  connect:'Connecting to the projector …',needb:'Your teacher must have opened the round on the projector.',pick:'Choose your name:',switchn:'Change name',
- mine:'Your tiles: <b>{d} of {m}</b> solved. {instr}',done:'Done! Help the others',openl:'These tiles are still open. Take one:',none:'No open tiles left.',
+ mine:'Your tiles: <b>{d} of {m}</b> solved. {instr}',done:'Done!',openl:'There are still free bonus tiles. Take one:',none:'Look at the projector to see who has not finished yet, and go and help them at their place.',
  solved:'✓ revealed',by:'by',pend:'✓ correct, sending …',res:'Result',check:'Check',invalid:'Please enter a number, a fraction or ±∞.',right:'Correct! Your tile is being revealed …',wrong:'Wrong. Try again.',tip:'Hint:',app:'Check your work with the Analysis-App (Rechenschritte).',}};
 let LANG='de';const L=(k,v)=>{let t=(I18N[LANG]||I18N.de)[k];if(t==null)t=I18N.de[k];if(v)for(const x in v)t=t.split('{'+x+'}').join(v[x]);return t};
 const LANGS=[['de','Deutsch'],['it','Italiano'],['en','English']];
@@ -260,12 +260,12 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
   if(!me||!map[me]){$('app').innerHTML=`<div class="center card"><h1>Mathe-Puzzle</h1><p>${L('pick')}</p><div class="names">${st.names.map(n=>'<button class="nb" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')}</div></div>`;
    document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{me=b.dataset.n;localStorage.setItem('gwp-me-'+ROOM,me);render()});return}
   const my=map[me],isS=t=>st.solved[t]!==undefined,done=my.filter(isS).length;
-  const open=[...Array(NT).keys()].filter(t=>!isS(t)&&!my.includes(t)&&!extra.includes(t));const BO=bonusOf(st.seed);open.sort((a,b)=>BO.has(b)-BO.has(a)||a-b);
+  const open0=[...Array(NT).keys()].filter(t=>!isS(t)&&!my.includes(t)&&!extra.includes(t));const BO=bonusOf(st.seed);/* nur freie Bonusteile, nie Kacheln anderer */const open=open0.filter(t=>BO.has(t)).sort((a,b)=>a-b);
   $('app').innerHTML=`<div class="stud"><header><b>${esc(me)}</b> ${dot(T.status)} <span class="small">· ${esc(st.title||'Runde '+ROOM)} · <a href="#" id="sw">${L('switchn')}</a></span></header>
    <p>${L('mine',{d:done,m:my.length,instr:((THEME.instr[LANG]||THEME.instr.de)).split('{ex}').join(THEME.ex||'')})}</p>
    <div class="steps">${[...my,...extra].map(t=>'<i class="'+(isS(t)?'f':mine.has(t)?'p':'')+'"></i>').join('')}</div>
    <div id="tasks"></div>
-   ${done===my.length?`<div class="help"><h3>${L('done')}</h3><p>${L('openl')}</p><div class="names">${open.slice(0,12).map(t=>'<button class="xb" data-t="'+t+'">'+(BO.has(t)?'★ ':'')+L('tile')+' '+(t+1)+'</button>').join('')||'<i>'+L('none')+'</i>'}</div></div>`:''}</div>`;
+   ${done===my.length?`<div class="help"><h3>${L('done')}</h3>${open.length?'<p>'+L('openl')+'</p><div class="names">'+open.slice(0,12).map(t=>'<button class="xb" data-t="'+t+'">★ '+L('tile')+' '+(t+1)+'</button>').join('')+'</div>':''}<p class="helpme">${L('none')}</p></div>`:''}</div>`;
   $('sw').onclick=e=>{e.preventDefault();me=null;localStorage.removeItem('gwp-me-'+ROOM);render()};
   document.querySelectorAll('.xb').forEach(b=>b.onclick=()=>{extra.push(+b.dataset.t);save();render()});
   const box=$('tasks');const ALL=[...my,...extra];const cur=ALL.find(t=>!isS(t)&&!mine.has(t));

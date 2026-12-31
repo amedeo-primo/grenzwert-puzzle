@@ -132,18 +132,21 @@ function parseAns(str){let s=String(str).trim().replace(/\s/g,'').replace(/−/g
   if(/^(\+?(∞|inf|unendlich))$/.test(s))return Infinity;if(/^-(∞|inf|unendlich)$/.test(s))return-Infinity;
   let m=s.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);if(m){const q=+m[2];return q?+m[1]/q:NaN}
   if(/^[+-]?\d+(\.\d+)?$/.test(s))return+s;return NaN}
+/* Brüche müssen vollständig gekürzt sein (z. B. 2/3, nicht 4/6; 2, nicht 4/2) */
+function unreduced(str){const s=String(str).trim().replace(/\s/g,'').replace(/−/g,'-');const m=s.match(/^([+-]?[\d.]+)\/([+-]?[\d.]+)$/);if(!m)return false;
+ if(!/^[+-]?\d+$/.test(m[1])||!/^[+-]?\d+$/.test(m[2]))return true;const p=+m[1],q=+m[2];if(!q)return false;return q<0||Math.abs(q)===1||gcd(p,q)!==1}
 const same=(a,b)=>a===b||(isFinite(a)&&isFinite(b)&&Math.abs(a-b)<1e-6);
 /* ---------- Sprachen ---------- */
 const I18N={
-de:{author:'Autor: Amedeo Primo · erstellt mit Claude · 2027',held:'Aufbewahrt in:',step:'Aufgabe {i} von {n}',bonus:'Bonus',prog:'Fortschritt',code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',tile:'Kachel',teach:'Lehrer-Modus (Kachel antippen = aufdecken)',full:'⛶ Vollbild',newr:'Neue Runde',reveal:'Kachel {n} aufdecken?',teacher:'Lehrperson',
+de:{reduce:'Bitte vollständig kürzen (z. B. 2/3 statt 4/6, 2 statt 4/2).',author:'Autor: Amedeo Primo · erstellt mit Claude · 2027',held:'Aufbewahrt in:',step:'Aufgabe {i} von {n}',bonus:'Bonus',prog:'Fortschritt',code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',tile:'Kachel',teach:'Lehrer-Modus (Kachel antippen = aufdecken)',full:'⛶ Vollbild',newr:'Neue Runde',reveal:'Kachel {n} aufdecken?',teacher:'Lehrperson',
  connect:'Verbinde mit dem Beamer …',needb:'Die Lehrperson muss die Runde am Beamer geöffnet haben.',pick:'Wählen Sie Ihren Namen:',switchn:'Name wechseln',
  mine:'Ihre Kacheln: <b>{d} von {m}</b> gelöst. {instr}',done:'Fertig! Helfen Sie mit',openl:'Diese Kacheln sind noch offen. Übernehmen Sie eine:',none:'Keine offenen Kacheln mehr.',
  solved:'✓ aufgedeckt',by:'von',pend:'✓ richtig, wird übermittelt …',res:'Resultat',check:'Prüfen',invalid:'Bitte eine Zahl, einen Bruch oder ±∞ eingeben.',right:'Richtig! Ihre Kachel wird aufgedeckt …',wrong:'Falsch. Versuchen Sie es nochmals.',tip:'Tipp:',app:'Kontrollieren Sie Ihre Rechnung mit der Analysis-App (Rechenschritte).',},
-it:{author:'Autore: Amedeo Primo · creato con Claude · 2027',held:'Conservato presso:',step:'Esercizio {i} di {n}',bonus:'Bonus',prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
+it:{reduce:'Semplifichi completamente la frazione (p. es. 2/3 invece di 4/6, 2 invece di 4/2).',author:'Autore: Amedeo Primo · creato con Claude · 2027',held:'Conservato presso:',step:'Esercizio {i} di {n}',bonus:'Bonus',prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
  connect:'Collegamento al proiettore …',needb:'Il docente deve aver aperto la partita sul proiettore.',pick:'Scelga il Suo nome:',switchn:'Cambia nome',
  mine:'Le Sue tessere: <b>{d} di {m}</b> risolte. {instr}',done:'Finito! Aiuti gli altri',openl:'Queste tessere sono ancora aperte. Ne prenda una:',none:'Non ci sono più tessere aperte.',
  solved:'✓ scoperta',by:'da',pend:'✓ giusto, invio in corso …',res:'Risultato',check:'Controlla',invalid:'Inserisca un numero, una frazione oppure ±∞.',right:'Giusto! La Sua tessera viene scoperta …',wrong:'Sbagliato. Riprovi.',tip:'Suggerimento:',app:'Controlli il Suo calcolo con la Analysis-App (Rechenschritte).',},
-en:{author:'Author: Amedeo Primo · made with Claude · 2027',held:'Held at:',step:'Task {i} of {n}',bonus:'Bonus',prog:'Progress',code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently solved',tile:'Tile',teach:'Teacher mode (tap a tile = reveal it)',full:'⛶ Full screen',newr:'New round',reveal:'Reveal tile {n}?',teacher:'Teacher',
+en:{reduce:'Please reduce the fraction fully (e.g. 2/3 instead of 4/6, 2 instead of 4/2).',author:'Author: Amedeo Primo · made with Claude · 2027',held:'Held at:',step:'Task {i} of {n}',bonus:'Bonus',prog:'Progress',code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently solved',tile:'Tile',teach:'Teacher mode (tap a tile = reveal it)',full:'⛶ Full screen',newr:'New round',reveal:'Reveal tile {n}?',teacher:'Teacher',
  connect:'Connecting to the projector …',needb:'Your teacher must have opened the round on the projector.',pick:'Choose your name:',switchn:'Change name',
  mine:'Your tiles: <b>{d} of {m}</b> solved. {instr}',done:'Done! Help the others',openl:'These tiles are still open. Take one:',none:'No open tiles left.',
  solved:'✓ revealed',by:'by',pend:'✓ correct, sending …',res:'Result',check:'Check',invalid:'Please enter a number, a fraction or ±∞.',right:'Correct! Your tile is being revealed …',wrong:'Wrong. Try again.',tip:'Hint:',app:'Check your work with the Analysis-App (Rechenschritte).',}};
@@ -368,7 +371,7 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
    box.appendChild(d);if(ok||pend)continue;
    const inp=d.querySelector('.ai'),fb=d.querySelector('.fb');if(vals[t])inp.value=vals[t];
    d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')inp.value=inp.value.slice(0,-1);else if(k.includes('∞'))inp.value=k;else{if(inp.value.includes('∞'))inp.value='';inp.value+=k}});
-   const check=()=>{const v=(THEME.parse||parseAns)(inp.value);if(isNaN(v)){fb.className='fb bad';fb.textContent=(THEME.invalid&&(THEME.invalid[LANG]||THEME.invalid.de))||L('invalid');return}
+   const check=()=>{const v=(THEME.parse||parseAns)(inp.value);if(!THEME.allowUnreduced&&unreduced(inp.value)){fb.className='fb bad';fb.textContent=L('reduce');return}if(isNaN(v)){fb.className='fb bad';fb.textContent=(THEME.invalid&&(THEME.invalid[LANG]||THEME.invalid.de))||L('invalid');return}
     if((THEME.same||same)(v,Tk.ans)){mine.add(t);save();T.send('solve',{tile:t,student:me});fb.className='fb good';fb.textContent=L('right');setTimeout(render,700)}
     else{tries[t]=(tries[t]||0)+1;fb.className='fb bad';fb.innerHTML=L('wrong')+(tries[t]>=2?'<br><b>'+L('tip')+'</b> '+esc(Tk.hint):'')+(tries[t]>=4?'<br>'+L('app'):'')}};
    d.querySelector('.chk').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}}};

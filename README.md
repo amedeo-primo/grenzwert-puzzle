@@ -1,4 +1,4 @@
-# Grenzwert-Puzzle
+# Mathe-Puzzle
 
 Unterrichts-App: Die Klasse löst Grenzwerte im Unendlichen und deckt gemeinsam ein Bild am Beamer auf.
 

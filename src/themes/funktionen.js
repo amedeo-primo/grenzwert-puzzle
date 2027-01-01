@@ -3,7 +3,7 @@
    Voraussetzung: nur Pfeildiagramm, Funktionsnotation f(x) und Graph (kein Linientest, keine 𝔻/𝕎, keine Nullstellen). */
 (()=>{
 /* Posten und ihre Aufgaben in der gestellten Reihenfolge; p1b (Zahl x antippen) und b2 (Aussagen markieren) bewusst nicht angeboten */
-const PLAN=[['p1a','p1c'],['p2c','b1','b3'],['p2a','p2b'],['p3a','p3b','p3c'],['p4a','p4b','p4c'],['p5a','p5b','p5c']];
+const PLAN=[['p1a','p1c'],['p2c','b1','b3'],['p2a','p2b'],['p3a','p3b','p3c'],['p4a','p4b','p4c'],['m1','m2','m3']];
 const TYPES=PLAN.flat();
 const li=()=>({de:0,it:1,en:2}[LANG]||0);
 const m=n=>String(n).replace('-','−');
@@ -23,9 +23,9 @@ const TX={
  p4a:['Lesen Sie {q} aus dem Graphen ab.','Legga {q} dal grafico.','Read {q} from the graph.'],
  p4b:['Für welche x gilt {q}? Tippen Sie alle an.','Per quali x vale {q}? Li tocchi tutti.','For which x is {q}? Tap all of them.'],
  p4c:['Ordnen Sie die Werte mithilfe des Graphen: Tippen Sie zuerst auf den kleinsten.','Ordini i valori con l’aiuto del grafico: tocchi prima il più piccolo.','Use the graph to order the values: tap the smallest one first.'],
- p5a:['Die Maschine versteckt eine Regel. Geben Sie drei verschiedene Zahlen ein (jede Person eine) und notieren Sie die Resultate.','La macchina nasconde una regola. Inserite tre numeri diversi (uno a testa) e annotate i risultati.','The machine hides a rule. Enter three different numbers (one each) and write down the results.'],
- p5b:['Finden Sie die Regel. Sie dürfen weitere Zahlen ausprobieren.','Trovate la regola. Potete provare altri numeri.','Find the rule. You may try more numbers.'],
- p5c:['Die Maschine ist jetzt ausgeschaltet. Berechnen Sie {q} mit Ihrer Regel.','Ora la macchina è spenta. Calcolate {q} con la vostra regola.','The machine is now switched off. Work out {q} with your rule.'],
+ m1:['Maschine f versteckt eine Regel. Geben Sie mindestens drei Zahlen ein und finden Sie die Regel.','La macchina f nasconde una regola. Inserite almeno tre numeri e trovate la regola.','Machine f hides a rule. Enter at least three numbers and find the rule.'],
+ m2:['Maschine g rechnet anders als Maschine f. Geben Sie mindestens drei Zahlen ein und finden Sie die Regel.','La macchina g calcola in modo diverso dalla macchina f. Inserite almeno tre numeri e trovate la regola.','Machine g works differently from machine f. Enter at least three numbers and find the rule.'],
+ m3:['Welcher Graph gehört zu welcher Maschine? Ordnen Sie zu.','Quale grafico appartiene a quale macchina? Abbinate.','Which graph belongs to which machine? Match them.'],
  f1:['Auf welche Zahl zeigen die meisten Pfeile?','A quale numero arrivano più frecce?','Which number do most arrows point to?'],
  f2:['Berechnen Sie {q}.','Calcolate {q}.','Work out {q}.'],
  f3:['Welches ist das grösste x mit {q}?','Qual è il più grande x con {q}?','What is the largest x with {q}?'],
@@ -33,7 +33,7 @@ const TX={
  nofit:['Die Regel passt nicht zu {q}.','La regola non va bene per {q}.','The rule does not fit {q}.'],
  fitall:['Die Regel passt zu Ihren Zahlen, aber nicht zu allen. Testen Sie weitere Zahlen.','La regola va bene per i vostri numeri, ma non per tutti. Provate altri numeri.','The rule fits your numbers, but not all numbers. Try more.'],
  more:['Geben Sie zuerst mindestens drei verschiedene Zahlen ein.','Inserite prima almeno tre numeri diversi.','First enter at least three different numbers.']};
-const t=(k,q)=>TX[k][li()].replace(/(^|\s)([xf])(?=[\s,.?])/g,'$1<i>$2</i>').split('{q}').join(q==null?'':q);
+const t=(k,q)=>TX[k][li()].replace(/(^|\s)([xfg])(?=[\s,.?])/g,'$1<i>$2</i>').split('{q}').join(q==null?'':q);
 /* Lückentext: _ = Lücke; Wörter 0/1 gehören zum Input, 2/3 zum Output, 4 zu f(x), 5 ist falsch */
 const GAP={words:[['Input','Stelle','Output','Funktionswert','von','mal'],['input','punto x','output','valore della funzione','di','per'],['input','x-value','output','function value','of','times']],
  inn:['Die Zahl {p} ist der _ oder die _.','Il numero {p} è l’_ oppure il _.','The number {p} is the _ or the _.'],
@@ -63,8 +63,9 @@ const HINT={
  p4a:['Gehen Sie auf der x-Achse zu dieser Zahl, dann senkrecht zum Graphen und lesen Sie y ab.','Vada a questo numero sull’asse x, poi in verticale fino al grafico e legga y.','Go to this number on the x-axis, then vertically to the graph, and read off y.'],
  p4b:['Gesucht sind alle Punkte des Graphen auf dieser Höhe. Lesen Sie ihre x-Werte ab.','Si cercano tutti i punti del grafico a questa altezza. Legga i loro valori x.','You want all points of the graph at this height. Read off their x-values.'],
  p4c:['Vergleichen Sie die Höhe des Graphen an den drei Stellen.','Confronti l’altezza del grafico nei tre punti.','Compare the height of the graph at the three places.'],
- p5b:['Testen Sie 0, 1 und 2. Wie stark ändert sich das Resultat jeweils? Ergeben 2 und −2 dasselbe?','Provate 0, 1 e 2. Di quanto cambia ogni volta il risultato? 2 e −2 danno lo stesso valore?','Try 0, 1 and 2. How much does the result change each time? Do 2 and −2 give the same?'],
- p5c:['Setzen Sie die Zahl in Ihre Regel ein.','Sostituite il numero nella vostra regola.','Substitute the number into your rule.']};
+ m1:['Testen Sie 0, 1 und 2. Um wie viel ändert sich das Resultat bei jedem Schritt? Was kommt bei 0 heraus?','Provate 0, 1 e 2. Di quanto cambia il risultato a ogni passo? Che cosa esce con 0?','Try 0, 1 and 2. How much does the result change at each step? What comes out for 0?'],
+ m2:['Testen Sie 2 und −2: Was fällt auf? Das Resultat ändert sich nicht gleichmässig. Denken Sie an x².','Provate 2 e −2: che cosa notate? Il risultato non cambia in modo regolare. Pensate a x².','Try 2 and −2: what do you notice? The result does not change evenly. Think of x².'],
+ m3:['Berechnen Sie für jede Maschine zwei Werte, zum Beispiel an den Stellen 0 und 1. Suchen Sie diese Punkte in den Graphen.','Calcolate due valori per ogni macchina, per esempio per x = 0 e x = 1. Cercate questi punti nei grafici.','Work out two values for each machine, for example at 0 and 1. Look for these points in the graphs.']};
 HINT.p1b=HINT.p1c=HINT.p1a;
 
 /* ---------- Regeln lesen: + − · / ^, Klammern, 2x, x² ---------- */
@@ -93,7 +94,9 @@ function curve(r,nmin,nmax){for(let n=0;n<4000;n++){const Y=[ri(r,-4,4)];let ok=
  return{Y:[-3,-1,2,4,2,1,-1,-2,1,2,4],k:2,S:[-3,-1,4]}}
 const at=(C,x)=>C.Y[x+5];
 const sg=(n,first)=>(n<0?'−':first?'':'+')+Math.abs(n);
-const RULES=[[2,-1],[3,1],[-2,3],[2,5],[3,-4],[-1,6],[4,-3],[-3,2],[5,-2],[-2,-1]].map(([a,b])=>({f:x=>a*x+b,tex:polyT([[a,1],[b,0]])})).concat([-3,2,5,-6,1,-1].map(c=>({f:x=>x*x+c,tex:polyT([[1,2],[c,0]])})));
+/* Maschine f: linear; Maschine g: x²+c (gleicher Typ für alle Gruppen) */
+const RL=[[2,-1],[3,1],[-2,3],[2,5],[3,-4],[-1,6],[4,-3],[-3,2],[5,-2],[-2,-1],[2,1],[3,-2],[-2,5],[4,-1],[-3,4],[2,-3]].map(([a,b])=>({f:x=>a*x+b,tex:polyT([[a,1],[b,0]])}));
+const RQ=[-6,-5,-4,-3,-2,-1,1,2,3,4].map(c=>({f:x=>x*x+c,tex:polyT([[1,2],[c,0]])}));
 function ctx(seed,g,p,v){const r=rng(seed*7919+g*104729+p*15485863+v*32452843+17);r();r();
  if(p===1){const D=[dia(r,3,false,true),dia(r,3,true,false),r()<.5?dia(r,3,false,false):dia(r,3,true,false)];return{D:shuffle(D,r),B:dia(r,4,true,true)}}
  if(p===2){const b=nz(r,-5,5),x0=ri(r,-4,-1),a=ri(r,2,5),c=nz(r,-9,9);let x1=nz(r,-4,7);if(a*x1+c===0)x1=x1===7?6:x1===-1?1:x1+1;return{b,x0,a,c,x1}}
@@ -105,12 +108,11 @@ function ctx(seed,g,p,v){const r=rng(seed*7919+g*104729+p*15485863+v*32452843+17
  /* f(a)=b, f(b)=c, f(d)=g (nur d), f(e)=b oder c */
  if(p===7){const[a,b,d,e,g,z]=some(r,ints(-3,9),6),c=r()<.5?d:z,h=pick(r,[b,c]);const L=asc([a,b,d,e]),F={[a]:b,[b]:c,[d]:g,[e]:h},R=asc([...new Set([b,c,g])]);return{D:{L,R,E:L.map(x=>[x,F[x]])},a,d,e,g,sol:[h,d,c],N:asc([...new Set([...L,...R])])}}
  if(p===6){let a=ri(r,-4,9),b;do{b=ri(r,-4,9)}while(b===a);const n=ri(r,1,3),S=shuffle([...some(r,[0,1,2,3],n).map(i=>({k:'yes',i,ok:true})),...some(r,[0,1,2,3,4],4-n).map(i=>({k:'no',i,ok:false}))],r);return{p:a,q:b,q3:[a,b,pick(r,ints(-4,9).filter(x=>x!==a&&x!==b))],flip:r()<.5,W:shuffle([0,1,2,3,4,5],r),S}}
- if(p===5){const R=shuffle(RULES,rng(seed*31+5))[g%RULES.length];return{R}}
+ if(p===8)return{M:[shuffle(RL,rng(seed*31+5))[g%RL.length],shuffle(RQ,rng(seed*37+11))[g%RQ.length]],flip:r()<.5};
  const C=curve(r,2,3),L=asc(some(r,ints(-3,7),5)),R=asc(some(r,ints(-4,9),3)),w=pick(r,[0,1,2]),o=[0,1,2].filter(i=>i!==w),T=shuffle([w,w,w,...o],r);
  return{C,D:{L,R,E:L.map((x,i)=>[x,R[T[i]]])},win:R[w],b:nz(r,-5,5),x0:ri(r,-4,-1)}}
-function task(seed,g,type,v){const fin=type[0]==='f',p=fin?9:type==='b3'?7:type[0]==='b'||type==='p2c'?6:+type[1];const c=ctx(seed,fin?99:g,p,p===5?0:v);const o={type,c,v,hint:HINT[type]?HINT[type][li()]:'',fixed:type==='p5a'||type==='p5b'};
+function task(seed,g,type,v){const fin=type[0]==='f',p=fin?9:type[0]==='m'?8:type==='b3'?7:type[0]==='b'||type==='p2c'?6:+type[1];const c=ctx(seed,fin?99:g,p,p===8?0:v);const o={type,c,v,hint:HINT[type]?HINT[type][li()]:'',fixed:p===8};
  if(type==='p2a')o.ans=c.x0*c.x0+c.b*c.x0;if(type==='p2b')o.ans=c.x1;if(type==='p4a')o.ans=at(c.C,c.x0);
- if(type==='p5c'){o.x=[10,20,-10,12,15][v%5];o.ans=c.R.f(o.x)}
  if(type==='f1')o.ans=c.win;if(type==='f2')o.ans=c.x0*c.x0+c.b*c.x0;if(type==='f3')o.ans=Math.max(...c.C.S);return o}
 
 /* ---------- Figuren ---------- */
@@ -122,11 +124,11 @@ function diaSVG(D,o){o=o||{};const n=Math.max(D.L.length,D.R.length),H=Math.max(
  +D.E.map((e,i)=>{const a='x1="'+(lx+17)+'" y1="'+pos['l'+e[0]]+'" x2="'+(rx-17)+'" y2="'+pos['r'+e[1]]+'"';return'<g data-e="'+i+'"><line '+a+' stroke="#1d2433" stroke-width="2" marker-end="url(#'+id+')"/>'+(o.tapE?'<line '+a+' stroke="transparent" stroke-width="20"/>':'')+'</g>'}).join('')
  +[['l',D.L,lx],['r',D.R,rx]].map(([s,A,x])=>A.map(v=>'<g data-'+s+'="'+v+'"><circle cx="'+x+'" cy="'+pos[s+v]+'" r="19" fill="transparent"/><text x="'+x+'" y="'+(pos[s+v]+7)+'" text-anchor="middle" font-size="21">'+m(v)+'</text></g>').join('')).join('')+'</svg>'}
 /* Koordinatensystem: 1 Häuschen = 1 auf beiden Achsen */
-function gridSVG(y0,y1,o){const u=30,X=x=>(x+5.6)*u,Y=y=>(y1+.9-y)*u,W=11.4*u,H=(y1-y0+1.5)*u;let h='<svg class="cs" viewBox="0 0 '+W+' '+H+'">';
+function gridSVG(y0,y1,o){const u=30,X=x=>(x+5.6)*u,Y=y=>(y1+.9-y)*u,W=11.4*u,H=(y1-y0+1.5)*u;const mi=o.mini;let h='<svg class="cs'+(mi?' mini':'')+'" viewBox="0 0 '+W+' '+H+'">';
  for(let i=-5;i<=5;i++)h+='<path d="M'+X(i)+' '+Y(y0)+'V'+Y(y1)+'" stroke="#bcc8d8"/>';for(let j=y0;j<=y1;j++)h+='<path d="M'+X(-5)+' '+Y(j)+'H'+X(5)+'" stroke="#bcc8d8"/>';
  h+='<path d="M'+X(-5)+' '+Y(0)+'H'+X(5.4)+'M'+X(0)+' '+Y(y0)+'V'+Y(y1+.5)+'" stroke="#1d2433" stroke-width="2"/><path d="M'+X(5.6)+' '+Y(0)+'l-10 -5v10zM'+X(0)+' '+Y(y1+.75)+'l-5 10h10z" fill="#1d2433"/>';
- const hl='paint-order="stroke" stroke="#fff" stroke-width="4" font-size="15"';
- for(let i=-5;i<=5;i++)if(i)h+='<text x="'+X(i)+'" y="'+(Y(0)+17)+'" text-anchor="middle" '+hl+'>'+m(i)+'</text>';for(let j=y0;j<=y1;j++)if(j)h+='<text x="'+(X(0)-6)+'" y="'+(Y(j)+5)+'" text-anchor="end" '+hl+'>'+m(j)+'</text>';
+ const hl='paint-order="stroke" stroke="#fff" stroke-width="5" font-size="'+(mi?27:15)+'"';
+ for(let i=-5;i<=5;i++)if(i&&(!mi||i%2===0))h+='<text x="'+X(i)+'" y="'+(Y(0)+(mi?27:17))+'" text-anchor="middle" '+hl+'>'+m(i)+'</text>';for(let j=y0;j<=y1;j++)if(j&&(!mi||j%2===0))h+='<text x="'+(X(0)-6)+'" y="'+(Y(j)+(mi?9:5))+'" text-anchor="end" '+hl+'>'+m(j)+'</text>';
  h+='<text x="'+X(5.3)+'" y="'+(Y(0)-9)+'" font-style="italic" font-size="18">x</text><text x="'+(X(0)+9)+'" y="'+(Y(y1)-4)+'" font-style="italic" font-size="18">y</text>';
  if(o.Y){const d=o.Y.slice(1).map((y,i)=>y-o.Y[i]),s=o.Y.map((_,i)=>i===0?d[0]:i===10?d[9]:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));let p='M'+X(-5)+' '+Y(o.Y[0]);for(let i=0;i<10;i++)p+='C'+X(-5+i+1/3)+' '+Y(o.Y[i]+s[i]/3)+' '+X(-5+i+2/3)+' '+Y(o.Y[i+1]-s[i+1]/3)+' '+X(-4+i)+' '+Y(o.Y[i+1]);h+='<path d="'+p+'" fill="none" stroke="#1f3a93" stroke-width="3.5"/>'}
  if(o.f){let p='',on=false;for(let x=-5;x<=5.001;x+=.05){const y=o.f(x);if(y>=y0&&y<=y1){p+=(on?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);on=true}else on=false}h+='<path d="'+p+'" fill="none" stroke="#1f3a93" stroke-width="3.5"/>'}
@@ -135,7 +137,7 @@ const MACH='<svg class="mach" viewBox="0 0 330 150"><g class="mb"><path d="M62 2
 
 /* ---------- Aufgabe anzeigen. api: ok(), bad(text), store (Werte der Maschine), save() ---------- */
 const fx=x=>'f('+x+')';const k=s=>K(s);
-function ui(el,T,api){const c=T.c,y=T.type;const q={b1:()=>k(fx(c.p)+'='+c.q),b2:()=>k(fx(c.p)+'='+c.q),p2a:()=>k(fx(c.x0)),p2b:()=>k('f(x)='+(c.a*c.x1+c.c)),p2c:()=>k(fx(c.p)+'='+c.q),p3a:()=>k('x='+c.X[0])+', '+k('x='+c.X[1])+' '+t('and')+' '+k('x='+c.X[2]),p4a:()=>k(fx(c.x0)),p4b:()=>k('f(x)='+c.C.k),p5c:()=>k(fx(T.x)),f2:()=>k(fx(c.x0)),f3:()=>k('f(x)='+c.C.k)}[y];
+function ui(el,T,api){const c=T.c,y=T.type;const q={b1:()=>k(fx(c.p)+'='+c.q),b2:()=>k(fx(c.p)+'='+c.q),p2a:()=>k(fx(c.x0)),p2b:()=>k('f(x)='+(c.a*c.x1+c.c)),p2c:()=>k(fx(c.p)+'='+c.q),p3a:()=>k('x='+c.X[0])+', '+k('x='+c.X[1])+' '+t('and')+' '+k('x='+c.X[2]),p4a:()=>k(fx(c.x0)),p4b:()=>k('f(x)='+c.C.k),f2:()=>k(fx(c.x0)),f3:()=>k('f(x)='+c.C.k)}[y];
  el.innerHTML='<p class="ask">'+t(y,q?q():'')+'</p><div class="wk"></div>';const w=el.querySelector('.wk');const add=h=>{const d=document.createElement('div');d.innerHTML=h;w.appendChild(d);return d};
  const all=(s,f)=>w.querySelectorAll(s).forEach(f);const tex=s=>add('<div class="tex">'+K(s,true)+'</div>');
  const check=f=>{const b=document.createElement('button');b.className='pri chk';b.textContent=L('check');w.appendChild(b);b.onclick=()=>{if(!b.disabled)f(b)};return b};
@@ -144,9 +146,9 @@ function ui(el,T,api){const c=T.c,y=T.type;const q={b1:()=>k(fx(c.p)+'='+c.q),b2
   d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const x=b.dataset.k;inp.value=x==='⌫'?inp.value.slice(0,-1):inp.value+x});
   const go=()=>{const v=parseAns(inp.value);if(typeof v!=='number'||isNaN(v))return api.note(THEME.invalid[LANG]||THEME.invalid.de);verdict(same(v,T.ans))};const b=check(go);inp.onkeydown=e=>{if(e.key==='Enter')b.click()}};
  const multi=(sel,good)=>{const S=new Set();all(sel,(b,i)=>b.onclick=()=>{S.has(i)?S.delete(i):S.add(i);b.classList.toggle('on',S.has(i));b.setAttribute('aria-pressed',S.has(i))});check(()=>{if(!S.size)return;verdict(good.every((g,i)=>!!g===S.has(i)))})};
- const log=()=>'<div class="mlog">'+(api.store.log||[]).map(a=>'<span>'+k(fx(a[0])+'='+a[1])+'</span>').join('')+'</div>';
- const machine=cb=>{const d=add(MACH+'<div class="mk">'+ints(-5,5).map(x=>'<button data-x="'+x+'">'+m(x)+'</button>').join('')+'</div><div class="lg">'+log()+'</div>');let busy=false;const sv=d.querySelector('svg'),mi=d.querySelector('.mi'),mo=d.querySelector('.mo');
-  d.querySelectorAll('.mk button').forEach(b=>b.onclick=()=>{if(busy)return;busy=true;const x=+b.dataset.x,v=c.R.f(x);mi.textContent=m(x);mo.textContent='';sv.classList.add('run');setTimeout(()=>{busy=false;sv.classList.remove('run');mi.textContent='';mo.textContent=m(v);const G=api.store.log=api.store.log||[];if(!G.some(a=>a[0]===x))G.push([x,v]);api.save();d.querySelector('.lg').innerHTML=log();cb&&cb(G)},650)})};
+ const mn=y==='m2'?1:0,fn='fg'[mn],lk='log'+mn;const log=()=>'<div class="mlog">'+(api.store[lk]||[]).map(a=>'<span>'+k(fn+'('+a[0]+')='+a[1])+'</span>').join('')+'</div>';
+ const machine=()=>{const d=add(MACH.replace('>f</text>','>'+fn+'</text>')+'<div class="mk">'+ints(-5,5).map(x=>'<button data-x="'+x+'">'+m(x)+'</button>').join('')+'</div><div class="lg">'+log()+'</div>');let busy=false;const sv=d.querySelector('svg'),mi=d.querySelector('.mi'),mo=d.querySelector('.mo');
+  d.querySelectorAll('.mk button').forEach(b=>b.onclick=()=>{if(busy)return;busy=true;const x=+b.dataset.x,v=c.M[mn].f(x);mi.textContent=m(x);mo.textContent='';sv.classList.add('run');setTimeout(()=>{busy=false;sv.classList.remove('run');mi.textContent='';mo.textContent=m(v);const G=api.store[lk]=api.store[lk]||[];if(!G.some(a=>a[0]===x))G.push([x,v]);api.save();d.querySelector('.lg').innerHTML=log()},650)})};
  switch(y){
  case'b1':{const l=li(),W=GAP.words[l],fill=s=>s.split('{p}').join(k(String(c.p))).split('{q}').join(k(String(c.q))).split('{f}').join(k('f(x)')),G=[];const sen=(a,g)=>'<p>'+fill(GAP[a][l]).split('_').map((x,i)=>{if(i)G.push(g);return(i?'<button class="gap"></button>':'')+x}).join('')+'</p>';
   const body=(c.flip?[['out',1],['inn',0]]:[['inn',0],['out',1]]).concat([['read',2]]).map(a=>sen(...a)).join('');add('<div class="cloze">'+body+'</div>');add('<div class="bank">'+c.W.map(i=>'<button data-w="'+i+'">'+W[i]+'</button>').join('')+'</div>');
@@ -170,18 +172,18 @@ function ui(el,T,api){const c=T.c,y=T.type;const q={b1:()=>k(fx(c.p)+'='+c.q),b2
  case'p4a':case'f3':add(gridSVG(-5,5,{Y:c.C.Y}));numIn();break;
  case'p4b':add(gridSVG(-5,5,{Y:c.C.Y}));add('<div class="mk">'+ints(-5,5).map(x=>'<button class="nx" aria-pressed="false">'+m(x)+'</button>').join('')+'</div>');multi('.nx',c.C.Y.map(v=>v===c.C.k));break;
  case'p4c':{add(gridSVG(-5,5,{Y:c.C.Y}));add('<div class="opts">'+c.o.map(x=>'<button class="opt">'+k(fx(x))+' <i class="rk"></i></button>').join('')+'</div>');let S=[];const B=[...w.querySelectorAll('.opt')];B.forEach((b,i)=>b.onclick=()=>{S.includes(i)?S=S.slice(0,S.indexOf(i)):S.push(i);B.forEach((z,j)=>{z.classList.toggle('on',S.includes(j));z.querySelector('.rk').textContent=S.includes(j)?S.indexOf(j)+1+'.':''})});check(()=>{if(S.length<3)return;const v=S.map(i=>at(c.C,c.o[i]));verdict(v[0]<v[1]&&v[1]<v[2])});break}
- case'p5a':{let d=false;machine(G=>{if(G.length>=3&&!d){d=true;setTimeout(api.ok,900)}});if((api.store.log||[]).length>=3)setTimeout(api.ok,300);break}
- case'p5b':{machine();const d=add('<label class="rl">'+k('f(x)=')+' <input class="ai" inputmode="none" autocomplete="off" aria-label="f(x)"></label><div class="pad p5">'+['7','8','9','x','²','4','5','6','+','−','1','2','3','(',')','0','·','/','⌫'].map(x=>'<button data-k="'+x+'">'+x+'</button>').join('')+'</div>'),inp=d.querySelector('input');
+ case'm1':case'm2':{machine();const d=add('<label class="rl">'+k(fn+'(x)=')+' <input class="ai" inputmode="none" autocomplete="off" aria-label="'+fn+'(x)"></label><div class="pad p5">'+['7','8','9','x','²','4','5','6','+','−','1','2','3','(',')','0','·','/','⌫'].map(x=>'<button data-k="'+x+'">'+x+'</button>').join('')+'</div>'),inp=d.querySelector('input');
   d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const x=b.dataset.k;inp.value=x==='⌫'?inp.value.slice(0,-1):inp.value+x});
-  const b=check(()=>{const G=api.store.log||[];if(G.length<3)return api.note(t('more'));let f;try{f=rule(inp.value)}catch(e){return api.note(t('norule'))}
-   const no=G.find(a=>!same(f(a[0]),a[1]));if(no)return api.bad(t('nofit',k(fx(no[0])+'='+no[1])));if(![...ints(-6,6),.5,2.7,11].every(x=>same(f(x),c.R.f(x))))return api.bad(t('fitall'));api.ok()});inp.onkeydown=e=>{if(e.key==='Enter')b.click()};break}
- case'p5c':tex('f(x)='+c.R.tex);add(log());numIn();break;
+  const b=check(()=>{const G=api.store[lk]||[];if(G.length<3)return api.note(t('more'));let f;try{f=rule(inp.value)}catch(e){return api.note(t('norule'))}
+   const no=G.find(a=>!same(f(a[0]),a[1]));if(no)return api.bad(t('nofit',k(fn+'('+no[0]+')='+no[1])));if(![...ints(-6,6),.5,2.7,11].every(x=>same(f(x),c.M[mn].f(x))))return api.bad(t('fitall'));api.ok()});inp.onkeydown=e=>{if(e.key==='Enter')b.click()};break}
+ case'm3':{add('<div class="mrules">'+c.M.map((r,i)=>'<div>'+k('fg'[i]+'(x)='+r.tex)+'</div>').join('')+'</div>');const O=c.flip?[1,0]:[0,1];add('<div class="duo">'+O.map((o,i)=>'<div><b>Graph '+'AB'[i]+'</b>'+gridSVG(-7,9,{f:c.M[o].f,mini:true})+'<div class="mch">'+[0,1].map(z=>'<button data-i="'+i+'" data-z="'+z+'" aria-pressed="false">'+k('fg'[z])+'</button>').join('')+'</div></div>').join('')+'</div>');
+  let A=-1;const dr=()=>all('.mch button',b=>{const o=A>=0&&(+b.dataset.i?1-A:A)===+b.dataset.z;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});all('.mch button',b=>b.onclick=()=>{A=+b.dataset.i?1-b.dataset.z:+b.dataset.z;dr()});check(()=>{if(A>=0)verdict(A===O[0])});break}
  case'f1':add('<div class="one">'+diaSVG(c.D,{w:300})+'</div>');numIn();break}}
 
 registerTheme({pos:3,id:'funktionen',paint:true,k:TYPES.length,finale:['f1','f2','f3'],
  name:{de:'Funktionen (Gruppen malen ein Gemälde)',it:'Funzioni (i gruppi colorano un dipinto)',en:'Functions (groups colour a painting)'},
  icon:'f(x)',types:TYPES,plan:PLAN,order:TYPES,groups:{},labels:{},
- posts:[['Pfeildiagramm','Diagramma a frecce','Arrow diagram'],['Begriffe und f(x)','Termini e f(x)','Terms and f(x)'],['Funktionsgleichung','Equazione della funzione','Function equation'],['Vom Term zum Graphen','Dal termine al grafico','From rule to graph'],['Graph lesen','Leggere il grafico','Reading the graph'],['Geheime Maschine','Macchina segreta','Secret machine']],
+ posts:[['Pfeildiagramm','Diagramma a frecce','Arrow diagram'],['Begriffe und f(x)','Termini e f(x)','Terms and f(x)'],['Funktionsgleichung','Equazione della funzione','Function equation'],['Vom Term zum Graphen','Dal termine al grafico','From rule to graph'],['Graph lesen','Leggere il grafico','Reading the graph'],['Zwei geheime Maschinen','Due macchine segrete','Two secret machines']],
  task,ui,hints:{},
  invalid:{de:'Bitte eine Zahl eingeben.',it:'Inserisca un numero.',en:'Please enter a number.'}});
 })();

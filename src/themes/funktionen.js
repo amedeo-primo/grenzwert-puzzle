@@ -1,11 +1,15 @@
 /* ============ Thema: Funktionen (Gemälde-Modus, Gruppenarbeit) ============
-   5 Posten mit 2 oder 3 Aufgaben. Jede richtige Antwort färbt einen Pinselstrich des Gemäldes.
+   6 Posten mit 2 oder 3 Aufgaben (Reihenfolge: PLAN). Jede richtige Antwort färbt einen Pinselstrich des Gemäldes.
    Voraussetzung: nur Pfeildiagramm, Funktionsnotation f(x) und Graph (kein Linientest, keine 𝔻/𝕎, keine Nullstellen). */
 (()=>{
-const TYPES=[1,2,3,4,5].flatMap(p=>['a','b','c'].map(s=>'p'+p+s)).filter(t=>t!=='p1b');/* p1b (Zahl x antippen) bewusst nicht angeboten */
+/* Posten und ihre Aufgaben in der gestellten Reihenfolge; p1b (Zahl x antippen) bewusst nicht angeboten */
+const PLAN=[['p1a','p1c'],['b1','b2','p2c'],['p2a','p2b'],['p3a','p3b','p3c'],['p4a','p4b','p4c'],['p5a','p5b','p5c']];
+const TYPES=PLAN.flat();
 const li=()=>({de:0,it:1,en:2}[LANG]||0);
 const m=n=>String(n).replace('-','−');
 const TX={
+ b1:['Ergänzen Sie den Text zu {q}: Tippen Sie die passenden Wörter der Reihe nach an. Tippen auf ein eingesetztes Wort löscht es.','Completi il testo su {q}: tocchi le parole giuste in ordine. Toccando una parola inserita la si cancella.','Complete the text about {q}: tap the right words in order. Tap a word in the text to delete it.'],
+ b2:['Welche Aussagen folgen sicher aus {q}? Markieren Sie alle richtigen.','Quali affermazioni seguono con certezza da {q}? Segni tutte quelle corrette.','Which statements definitely follow from {q}? Mark all the correct ones.'],
  p1a:['Welche Pfeildiagramme stellen eine Funktion dar? Tippen Sie alle an.','Quali diagrammi a frecce rappresentano una funzione? Li tocchi tutti.','Which arrow diagrams show a function? Tap all of them.'],
  p1b:['Das ist keine Funktion. Tippen Sie auf die Zahl x, die das Problem verursacht.','Questa non è una funzione. Tocchi il numero x che crea il problema.','This is not a function. Tap the number x that causes the problem.'],
  p1c:['Das ist keine Funktion. Entfernen Sie einen einzigen Pfeil, sodass eine Funktion entsteht. Tippen Sie auf den Pfeil.','Questa non è una funzione. Tolga una sola freccia in modo da ottenere una funzione. Tocchi la freccia.','This is not a function. Remove a single arrow so that you get a function. Tap the arrow.'],
@@ -29,7 +33,24 @@ const TX={
  fitall:['Die Regel passt zu Ihren Zahlen, aber nicht zu allen. Testen Sie weitere Zahlen.','La regola va bene per i vostri numeri, ma non per tutti. Provate altri numeri.','The rule fits your numbers, but not all numbers. Try more.'],
  more:['Geben Sie zuerst mindestens drei verschiedene Zahlen ein.','Inserite prima almeno tre numeri diversi.','First enter at least three different numbers.']};
 const t=(k,q)=>TX[k][li()].replace(/(^|\s)([xf])(?=[\s,.?])/g,'$1<i>$2</i>').split('{q}').join(q==null?'':q);
+/* Lückentext: _ = Lücke; Wörter 0/1 gehören zum Input, 2/3 zum Output, 4 zu f(x), 5 ist falsch */
+const GAP={words:[['Input','Stelle','Output','Funktionswert','von','mal'],['input','punto x','output','valore della funzione','di','per'],['input','x-value','output','function value','of','times']],
+ inn:['Die Zahl {p} ist der _ oder die _.','Il numero {p} è l’_ oppure il _.','The number {p} is the _ or the _.'],
+ out:['Die Zahl {q} ist der _ oder der _.','Il numero {q} è l’_ oppure il _.','The number {q} is the _ or the _.'],
+ read:['{f} liest man «<i>f</i> _ <i>x</i>».','{f} si legge «<i>f</i> _ <i>x</i>».','{f} is read “<i>f</i> _ <i>x</i>”.']};
+/* Aussagen zu f(p)=q: zuerst die richtigen, dann die falschen bzw. nicht zwingenden */
+const SAY={yes:[['An der Stelle {p} hat <i>f</i> den Funktionswert {q}.','Nel punto {p} la funzione <i>f</i> ha il valore {q}.','At {p} the function <i>f</i> has the value {q}.'],
+  ['Der Input {p} liefert den Output {q}.','L’input {p} dà l’output {q}.','The input {p} gives the output {q}.'],
+  ['Im Pfeildiagramm führt ein Pfeil von {p} zu {q}.','Nel diagramma a frecce una freccia va da {p} a {q}.','In the arrow diagram an arrow goes from {p} to {q}.'],
+  ['Der Punkt {P} liegt auf dem Graphen von <i>f</i>.','Il punto {P} appartiene al grafico di <i>f</i>.','The point {P} lies on the graph of <i>f</i>.']],
+ no:[['An der Stelle {q} hat <i>f</i> den Funktionswert {p}.','Nel punto {q} la funzione <i>f</i> ha il valore {p}.','At {q} the function <i>f</i> has the value {p}.'],
+  ['{F} bedeutet: <i>f</i> mal {p}.','{F} significa: <i>f</i> per {p}.','{F} means: <i>f</i> times {p}.'],
+  ['{q} ist der Input.','{q} è l’input.','{q} is the input.'],
+  ['Der Punkt {Q} liegt auf dem Graphen von <i>f</i>.','Il punto {Q} appartiene al grafico di <i>f</i>.','The point {Q} lies on the graph of <i>f</i>.'],
+  ['Keine andere Stelle hat den Funktionswert {q}.','Nessun altro punto ha il valore {q}.','No other x-value has the function value {q}.']]};
 const HINT={
+ b1:['In der Klammer steht, was man in die Maschine eingibt. Nach dem Gleichheitszeichen steht, was herauskommt.','Tra parentesi c’è ciò che si inserisce nella macchina. Dopo l’uguale c’è ciò che esce.','The brackets show what goes into the machine. After the equals sign is what comes out.'],
+ b2:['Die Zahl in der Klammer ist der Input. Mehrere Stellen können denselben Funktionswert haben.','Il numero tra parentesi è l’input. Più punti possono avere lo stesso valore.','The number in the brackets is the input. Several x-values can have the same function value.'],
  p1a:['Bei einer Funktion geht von jeder Zahl links genau ein Pfeil aus. Rechts dürfen mehrere Pfeile ankommen.','In una funzione da ogni numero a sinistra parte esattamente una freccia. A destra possono arrivarne più di una.','In a function exactly one arrow leaves each number on the left. Several arrows may arrive at a number on the right.'],
  p2a:['Setzen Sie die Zahl mit Klammern ein. Das Quadrat einer negativen Zahl ist positiv.','Sostituisca il numero tra parentesi. Il quadrato di un numero negativo è positivo.','Substitute the number in brackets. The square of a negative number is positive.'],
  p2b:['Hier ist das Resultat gegeben und x gesucht: Lösen Sie die Gleichung.','Qui il risultato è dato e si cerca x: risolva l’equazione.','Here the result is given and x is wanted: solve the equation.'],
@@ -79,10 +100,11 @@ function ctx(seed,g,p,v){const r=rng(seed*7919+g*104729+p*15485863+v*32452843+17
   const LX=[-1,0,2];const mk=(d1,d2)=>LX.map(x=>[x,f(x)+(x===-1?d1:x===2?d2:0)]);const e=pick(r,[1,2,-1,-2]),h=pick(r,[1,2,-1,-2]);
   const V=shuffle([[0,0],[e,0],[0,h]].map(([a,b],i)=>{const E=mk(a,b);return{L:LX,R:asc([...new Set(E.map(q=>q[1]))]),E,ok:!i}}),r);return{f,tex,X,P,V}}
  if(p===4){const C=curve(r,2,3);const x0=pick(r,ints(-4,4).filter(x=>x&&at(C,x)!==C.k));const o=[];for(const x of shuffle(ints(-5,5),r))if(o.length<3&&!o.some(y=>at(C,y)===at(C,x)))o.push(x);return{C,x0,o}}
+ if(p===6){let a=ri(r,-4,9),b;do{b=ri(r,-4,9)}while(b===a);const n=ri(r,1,3),S=shuffle([...some(r,[0,1,2,3],n).map(i=>({k:'yes',i,ok:true})),...some(r,[0,1,2,3,4],4-n).map(i=>({k:'no',i,ok:false}))],r);return{p:a,q:b,flip:r()<.5,W:shuffle([0,1,2,3,4,5],r),S}}
  if(p===5){const R=shuffle(RULES,rng(seed*31+5))[g%RULES.length];return{R}}
  const C=curve(r,2,3),L=asc(some(r,ints(-3,7),5)),R=asc(some(r,ints(-4,9),3)),w=pick(r,[0,1,2]),o=[0,1,2].filter(i=>i!==w),T=shuffle([w,w,w,...o],r);
  return{C,D:{L,R,E:L.map((x,i)=>[x,R[T[i]]])},win:R[w],b:nz(r,-5,5),x0:ri(r,-4,-1)}}
-function task(seed,g,type,v){const fin=type[0]==='f',p=fin?9:+type[1];const c=ctx(seed,fin?99:g,p,p===5?0:v);const o={type,c,v,hint:HINT[type]?HINT[type][li()]:'',fixed:type==='p5a'||type==='p5b'};
+function task(seed,g,type,v){const fin=type[0]==='f',p=fin?9:type[0]==='b'?6:+type[1];const c=ctx(seed,fin?99:g,p,p===5?0:v);const o={type,c,v,hint:HINT[type]?HINT[type][li()]:'',fixed:type==='p5a'||type==='p5b'};
  if(type==='p2a')o.ans=c.x0*c.x0+c.b*c.x0;if(type==='p2b')o.ans=c.x1;if(type==='p4a')o.ans=at(c.C,c.x0);
  if(type==='p5c'){o.x=[10,20,-10,12,15][v%5];o.ans=c.R.f(o.x)}
  if(type==='f1')o.ans=c.win;if(type==='f2')o.ans=c.x0*c.x0+c.b*c.x0;if(type==='f3')o.ans=Math.max(...c.C.S);return o}
@@ -109,7 +131,7 @@ const MACH='<svg class="mach" viewBox="0 0 330 150"><g class="mb"><path d="M62 2
 
 /* ---------- Aufgabe anzeigen. api: ok(), bad(text), store (Werte der Maschine), save() ---------- */
 const fx=x=>'f('+x+')';const k=s=>K(s);
-function ui(el,T,api){const c=T.c,y=T.type;const q={p2a:()=>k(fx(c.x0)),p2b:()=>k('f(x)='+(c.a*c.x1+c.c)),p2c:()=>k(fx(c.q[0])+'='+c.q[1]),p3a:()=>k('x='+c.X[0])+', '+k('x='+c.X[1])+' '+t('and')+' '+k('x='+c.X[2]),p4a:()=>k(fx(c.x0)),p4b:()=>k('f(x)='+c.C.k),p5c:()=>k(fx(T.x)),f2:()=>k(fx(c.x0)),f3:()=>k('f(x)='+c.C.k)}[y];
+function ui(el,T,api){const c=T.c,y=T.type;const q={b1:()=>k(fx(c.p)+'='+c.q),b2:()=>k(fx(c.p)+'='+c.q),p2a:()=>k(fx(c.x0)),p2b:()=>k('f(x)='+(c.a*c.x1+c.c)),p2c:()=>k(fx(c.q[0])+'='+c.q[1]),p3a:()=>k('x='+c.X[0])+', '+k('x='+c.X[1])+' '+t('and')+' '+k('x='+c.X[2]),p4a:()=>k(fx(c.x0)),p4b:()=>k('f(x)='+c.C.k),p5c:()=>k(fx(T.x)),f2:()=>k(fx(c.x0)),f3:()=>k('f(x)='+c.C.k)}[y];
  el.innerHTML='<p class="ask">'+t(y,q?q():'')+'</p><div class="wk"></div>';const w=el.querySelector('.wk');const add=h=>{const d=document.createElement('div');d.innerHTML=h;w.appendChild(d);return d};
  const all=(s,f)=>w.querySelectorAll(s).forEach(f);const tex=s=>add('<div class="tex">'+K(s,true)+'</div>');
  const check=f=>{const b=document.createElement('button');b.className='pri chk';b.textContent=L('check');w.appendChild(b);b.onclick=()=>{if(!b.disabled)f(b)};return b};
@@ -122,6 +144,11 @@ function ui(el,T,api){const c=T.c,y=T.type;const q={p2a:()=>k(fx(c.x0)),p2b:()=>
  const machine=cb=>{const d=add(MACH+'<div class="mk">'+ints(-5,5).map(x=>'<button data-x="'+x+'">'+m(x)+'</button>').join('')+'</div><div class="lg">'+log()+'</div>');let busy=false;const sv=d.querySelector('svg'),mi=d.querySelector('.mi'),mo=d.querySelector('.mo');
   d.querySelectorAll('.mk button').forEach(b=>b.onclick=()=>{if(busy)return;busy=true;const x=+b.dataset.x,v=c.R.f(x);mi.textContent=m(x);mo.textContent='';sv.classList.add('run');setTimeout(()=>{busy=false;sv.classList.remove('run');mi.textContent='';mo.textContent=m(v);const G=api.store.log=api.store.log||[];if(!G.some(a=>a[0]===x))G.push([x,v]);api.save();d.querySelector('.lg').innerHTML=log();cb&&cb(G)},650)})};
  switch(y){
+ case'b1':{const l=li(),W=GAP.words[l],fill=s=>s.split('{p}').join(k(String(c.p))).split('{q}').join(k(String(c.q))).split('{f}').join(k('f(x)')),G=[];const sen=(a,g)=>'<p>'+fill(GAP[a][l]).split('_').map((x,i)=>{if(i)G.push(g);return(i?'<button class="gap"></button>':'')+x}).join('')+'</p>';
+  const body=(c.flip?[['out',1],['inn',0]]:[['inn',0],['out',1]]).concat([['read',2]]).map(a=>sen(...a)).join('');add('<div class="cloze">'+body+'</div>');add('<div class="bank">'+c.W.map(i=>'<button data-w="'+i+'">'+W[i]+'</button>').join('')+'</div>');
+  const A=G.map(()=>null),B=[...w.querySelectorAll('.gap')],dr=()=>{const nx=A.indexOf(null);B.forEach((b,i)=>{b.textContent=A[i]===null?'':W[A[i]];b.classList.toggle('nx',i===nx);b.setAttribute('aria-label',A[i]===null?'…':W[A[i]])});all('.bank button',b=>b.disabled=A.includes(+b.dataset.w))};
+  B.forEach((b,i)=>b.onclick=()=>{A[i]=null;dr()});all('.bank button',b=>b.onclick=()=>{const i=A.indexOf(null);if(i>=0){A[i]=+b.dataset.w;dr()}});dr();check(()=>{if(!A.includes(null))verdict(A.every((v,i)=>v<5&&v>>1===G[i]))});break}
+ case'b2':{const l=li();add('<div class="says">'+c.S.map(s=>'<button class="say" aria-pressed="false">'+SAY[s.k][s.i][l].split('{p}').join(k(String(c.p))).split('{q}').join(k(String(c.q))).split('{P}').join(k('('+c.p+';\\,'+c.q+')')).split('{Q}').join(k('('+c.q+';\\,'+c.p+')')).split('{F}').join(k(fx(c.p)))+'</button>').join('')+'</div>');multi('.say',c.S.map(s=>s.ok));break}
  case'p1a':add('<div class="opts">'+c.D.map((D,i)=>'<button class="op3" aria-pressed="false" aria-label="'+'ABC'[i]+'"><b>'+'ABC'[i]+'</b>'+diaSVG(D)+'</button>').join('')+'</div>');multi('.op3',c.D.map(D=>D.bad===null));break;
  case'p1b':case'p1c':{const E=y==='p1c';add('<div class="one">'+diaSVG(c.B,{w:300,tapE:E})+'</div>');let s=null;all(E?'[data-e]':'[data-l]',g=>{g.classList.add('tap');g.onclick=()=>{all('.sel1',z=>z.classList.remove('sel1'));g.classList.add('sel1');s=+(E?g.dataset.e:g.dataset.l)}});check(()=>{if(s===null)return;verdict(E?c.B.E[s][0]===c.B.bad:s===c.B.bad)});break}
  case'p2a':tex('f(x)='+polyT([[1,2],[c.b,1]]));numIn();break;
@@ -146,8 +173,8 @@ function ui(el,T,api){const c=T.c,y=T.type;const q={p2a:()=>k(fx(c.x0)),p2b:()=>
 
 registerTheme({pos:3,id:'funktionen',paint:true,k:TYPES.length,finale:['f1','f2','f3'],
  name:{de:'Funktionen (Gruppen malen ein Gemälde)',it:'Funzioni (i gruppi colorano un dipinto)',en:'Functions (groups colour a painting)'},
- icon:'f(x)',types:TYPES,order:TYPES,groups:{},labels:{},
- posts:[['Pfeildiagramm','Diagramma a frecce','Arrow diagram'],['Funktionsnotation','Notazione f(x)','Function notation'],['Vom Term zum Graphen','Dal termine al grafico','From rule to graph'],['Graph lesen','Leggere il grafico','Reading the graph'],['Geheime Maschine','Macchina segreta','Secret machine']],
+ icon:'f(x)',types:TYPES,plan:PLAN,order:TYPES,groups:{},labels:{},
+ posts:[['Pfeildiagramm','Diagramma a frecce','Arrow diagram'],['Begriffe und f(x)','Termini e f(x)','Terms and f(x)'],['Funktionsgleichung','Equazione della funzione','Function equation'],['Vom Term zum Graphen','Dal termine al grafico','From rule to graph'],['Graph lesen','Leggere il grafico','Reading the graph'],['Geheime Maschine','Macchina segreta','Secret machine']],
  task,ui,hints:{},
  invalid:{de:'Bitte eine Zahl eingeben.',it:'Inserisca un numero.',en:'Please enter a number.'}});
 })();

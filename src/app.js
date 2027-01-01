@@ -316,7 +316,7 @@ const PTX={
  enter:['PIN eingeben','Inserisca il PIN','Enter the PIN'],ok:['Öffnen','Apri','Open'],wpin:['Falsche PIN.','PIN errato.','Wrong PIN.'],wait:['Warte auf den Beamer …','In attesa del Beamer …','Waiting for the projector …'],notyet:['noch nicht verbunden','non ancora collegato','not connected yet'],since:['seit {m} min','da {m} min','for {m} min'],unl:['Freischalten','Sblocca','Unlock'],done:['fertig','finito','finished'],slow:['Gelb: seit mindestens 4 Minuten bei derselben Aufgabe. Nur Sie sehen das.','Giallo: fermo da almeno 4 minuti sullo stesso esercizio. Lo vede solo Lei.','Yellow: on the same task for at least 4 minutes. Only you can see this.']};
 const PT=(k,lg,v)=>{const a=PTX[k];let s=a[{de:0,it:1,en:2}[lg||LANG]||0];for(const x in v||{})s=s.split('{'+x+'}').join(v[x]);return s};
 /* Posten und Buchstabe aus der Aufgabenfolge */
-const postOf=k=>+THEME.types[k][1]-1,letterOf=k=>'abc'[k-THEME.types.findIndex(t=>t[1]===THEME.types[k][1])],lastOf=k=>k+1<THEME.types.length&&THEME.types[k+1][1]!==THEME.types[k][1];
+const postOf=k=>THEME.plan.findIndex(P=>P.includes(THEME.types[k])),letterOf=k=>'abcdef'[THEME.plan[postOf(k)].indexOf(THEME.types[k])],lastOf=k=>k+1<THEME.types.length&&postOf(k+1)!==postOf(k);
 const posOf=st=>{const order=shuffle([...Array(NT).keys()],rng(st.seed+99)),P=[];order.forEach((t,i)=>P[t]=i);return{order,info:t=>{const p=P[t],N=st.names.length;return p>=NA?{fin:p-NA,type:THEME.finale[p-NA]}:{g:p%N,k:Math.floor(p/N),type:THEME.types[Math.floor(p/N)]}}}};
 const MAXG=16;
 /* Gruppengrössen: möglichst die gewünschte Grösse, Unterschied höchstens 1, nie jemand allein */
@@ -327,7 +327,7 @@ function makePainter(cv,img,seed,tiles,finals){const W=480,H=360,R=rng(seed*13+7
  const cx=W*.5,cy=H*.52,rx=W*.17,ry=H*.21;const inC=(x,y)=>((x-cx)/rx)**2+((y-cy)/ry)**2<1;
  let P=[];while(P.length<n){const x=R()*W,y=R()*H;if(!inC(x,y))P.push([x,y])}
  for(let it=0;it<8;it++){const S=P.map(()=>[0,0,0]);for(let y=3;y<H;y+=6)for(let x=3;x<W;x+=6){if(inC(x,y))continue;let b=0,bd=1e9;for(let i=0;i<n;i++){const d=(P[i][0]-x)**2+(P[i][1]-y)**2;if(d<bd){bd=d;b=i}}S[b][0]+=x;S[b][1]+=y;S[b][2]++}P=P.map((p,i)=>S[i][2]?[S[i][0]/S[i][2],S[i][1]/S[i][2]]:p)}
- const a=R()*6,b=R()*6,c=R()*6,J=[...Array(H+80)].map(()=>(R()-.5)*16),lab=new Uint8Array(W*H),ids=[...tiles,...finals],M=ids.map(()=>({px:[],x:0,y:0})),ang=ids.map(()=>(R()-.5)*1.1);
+ const a=R()*6,b=R()*6,c=R()*6,J=[...Array(H+80)].map(()=>(R()-.5)*16),lab=new Uint16Array(W*H),ids=[...tiles,...finals],M=ids.map(()=>({px:[],x:0,y:0})),ang=ids.map(()=>(R()-.5)*1.1);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=J[Math.max(0,Math.round(y+x*.12))]||0;const X=x+5*Math.sin(y*.08+a)+3*Math.sin(x*.06+y*.13+b)+j,Y=y+4*Math.sin(x*.07+c);let l=0;
   if(inC(X,Y)){const w=(Math.atan2(Y-cy,X-cx)+Math.PI*2.5)%(Math.PI*2);l=n+Math.min(finals.length-1,Math.floor(w/(Math.PI*2)*finals.length))}
   else{let bd=1e9;for(let i=0;i<n;i++){const dx=P[i][0]-X,dy=P[i][1]-Y,d=dx*dx+dy*dy;if(d<bd){bd=d;l=i}}}

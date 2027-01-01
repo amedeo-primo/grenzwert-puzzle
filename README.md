@@ -14,4 +14,6 @@ Die Namen werden nur auf dem Beamer-Computer gespeichert.
 
 Der Quellcode liegt in `src/`: `app.js` (Kern), `template.html` (Layout), `themes/*.js` (ein File pro Thema).
 Ein neues Thema ist ein weiteres File in `src/themes/`, das `registerTheme({...})` aufruft (Vorlage: `themes/liminf.js`).
+Themen mit `paint:true` (Vorlage: `themes/funktionen.js`) laufen im Gemälde-Modus: Gruppen färben ein graues Gemälde,
+drei Schlussfragen färben die Mitte, und die Lehrperson hat auf dem Handy eine eigene Ansicht (PIN).
 `build.py` setzt alles zu `index.html` zusammen.

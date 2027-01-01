@@ -82,6 +82,28 @@ body.thm .thb.on{border:2px solid #4a78c2;box-shadow:0 0 0 2px #c9d8f0}.thi{font
 #credit{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font-family:Nunito,system-ui,sans-serif;font-size:clamp(14px,1.4vw,22px);padding:12px 18px;opacity:0;transition:opacity 1.5s 2s;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}#credit .ct{font-size:1.35em;font-style:italic;font-family:Georgia,serif;flex-basis:100%}#credit .cm{opacity:.85}
 .auth{font-size:12px;color:#6b5c45;margin-top:14px}#credit.show{opacity:1}
 .rounds{display:flex;flex-direction:column;gap:8px}.rnd{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.rnd .del{color:#b00020}
+/* Gemälde-Modus */
+[hidden]{display:none!important}
+.paint .board{flex:none;max-height:none;height:min(calc(100vh - 28px),calc((100vw - 400px)*3/4));overflow:hidden}.beamer.fin .board{height:min(calc(100vh - 28px),calc((56vw - 46px)*3/4))}
+.paint aside{flex:1;width:auto;max-width:520px}.beamer.fin aside{max-width:none}
+.gray{position:absolute;inset:0;overflow:hidden;background:#bbb}.gray img{filter:grayscale(1) blur(7px) contrast(.8) brightness(1.1);transform:scale(1.04)}
+#pc{position:absolute;inset:0;width:100%;height:100%}#tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-50%);background:#fffaf2;color:#2f5a9e;font:900 clamp(15px,1.5vw,24px) Nunito,system-ui,sans-serif;padding:3px 12px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 8px #0006;animation:tg 4.2s both}@keyframes tg{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+.qrow{display:flex;gap:14px;align-items:center}.qrow p{margin:0}.paint .pr{font-size:17px;padding:3px 4px}.paint .pb i.e:not(:last-child){margin-right:6px}
+#fbox h2{font-size:30px;color:#2f5a9e}#fbox .big{font-size:22px}#fbox .task{margin:8px 0 12px}#fbox .pri{background:#4a78c2;color:#fff;font-weight:700}
+.ft{font-family:"STIX Two Text","Cambria","Georgia",serif;font-weight:400}.ft .ask{font-size:25px}.ft .tex{font-size:28px}.ft .cs{max-width:min(100%,46vh)}.ft .one .dia{max-width:min(100%,46vh)}.ft .fb{font-size:24px}.ft .wk{display:grid;grid-template-columns:1.15fr 1fr;gap:0 18px;align-items:center}.ft .chk{grid-column:1/-1}@media(max-width:900px){.ft .wk{display:block}}
+.psteps i.e:not(:last-child){margin-right:8px}.psteps{gap:3px}
+.turn{margin:2px 0 6px;font-size:16px;color:#555}.ask{font-size:20px;margin:6px 0 10px}.wk>div{margin:8px 0}.wk .chk{width:100%;font-size:20px;margin-top:6px}.chk:disabled{opacity:.45}
+.dia,.cs,.mach{display:block;width:100%;height:auto;margin:0 auto;font-family:"STIX Two Text","Cambria","Georgia",serif}.cs{max-width:440px}.one .dia{max-width:360px}.mach{max-width:380px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{flex:1 1 0;min-width:84px;background:#fff}.op3{padding:4px 2px}.opt{font-size:20px;padding:10px 4px}.opts .opt{flex-basis:128px}.opt .rk:empty{display:none}
+.opts .on,.mk .on{background:#dbe7fb;border:2px solid #1f3a93}.rk{font-style:normal;font-weight:bold;color:#1f3a93}
+.tap{cursor:pointer}.tap.sel1 text{fill:#c0392b;font-weight:bold}.tap.sel1 circle{fill:#fbe3e0}.tap.sel1 line:first-child{stroke:#c0392b;stroke-width:4.5}
+.tapg{cursor:crosshair;touch-action:manipulation}
+.mk{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}.mk button{padding:0;font-size:18px}@media(max-width:560px){.mk{grid-template-columns:repeat(6,1fr)}}
+.pad.p3{grid-template-columns:repeat(3,1fr)}.pad.p5{grid-template-columns:repeat(5,1fr)}.wk .ai{width:100%;margin-bottom:8px}.rl{display:flex;align-items:center;gap:8px;font-size:20px}.rl .ai{flex:1;margin:0}.rl+.pad{margin-top:8px}
+.mlog{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:19px;min-height:1.5em}.run .mb{animation:mb .12s linear 5}@keyframes mb{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+.tg{margin:8px 0}.tg.slow{background:#ffe9a8!important}@media(prefers-reduced-motion:reduce){.run .mb{animation:none}}
+@media(max-width:900px){.paint .board,.beamer.fin .board{height:auto;width:100%}.paint aside{max-width:none}}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -96,7 +118,7 @@ const CONFIG={"url":"https://hpbidfxyzmbmfujwkefv.supabase.co","anon":"sb_publis
 let COLS=8,ROWS=6,NT=COLS*ROWS,NA=NT,TSEL=null;/* NA = zugeteilte Kacheln, Rest = Bonus */
 const MAXT=200;
 function gridFor(T){let best=null;for(let r=1;r<=16;r++){const c=Math.ceil(T/r);if(c>20)continue;const w=c*r-T,sc=Math.abs(Math.log((c/r)/(4/3)))*3+w/T;if(!best||sc<best.sc)best={c,r,sc}}return best}
-function setGeom(st){setTheme(st&&st.theme);if(st&&st.k&&Array.isArray(st.types)&&st.types.length){const T=Math.min(MAXT,st.names.length*st.k);const g=gridFor(T);COLS=g.c;ROWS=g.r;NT=COLS*ROWS;NA=T;TSEL=st.types.filter(x=>allT().includes(x));if(!TSEL.length)TSEL=THEME.types.slice()}
+function setGeom(st){setTheme(st&&st.theme);if(THEME.paint){COLS=4;ROWS=3;NA=st.names.length*THEME.k;NT=NA+THEME.finale.length;TSEL=THEME.types.slice();return}if(st&&st.k&&Array.isArray(st.types)&&st.types.length){const T=Math.min(MAXT,st.names.length*st.k);const g=gridFor(T);COLS=g.c;ROWS=g.r;NT=COLS*ROWS;NA=T;TSEL=st.types.filter(x=>allT().includes(x));if(!TSEL.length)TSEL=THEME.types.slice()}
  else{COLS=8;ROWS=6;NT=48;NA=48;TSEL=null}}
 const tilesOf=st=>{const a=[COLS,ROWS,NT,NA,TSEL,THEME];setGeom(st);const n=NT;[COLS,ROWS,NT,NA,TSEL,THEME]=a;return n};
 const $=id=>document.getElementById(id);
@@ -239,7 +261,7 @@ const bindSwitch=re=>document.querySelectorAll('.lsb').forEach(b=>b.onclick=()=>
 function viewStart(){document.body.classList.add('thm');document.documentElement.lang=ULANG;const R=savedRounds();$('app').innerHTML=`<div class="center card">${langSwitch()}<div class="logo">${logoSVG()}</div><h1>Mathe-Puzzle</h1>
  <p>${U('sub')}</p>
  <button id="tb" class="pri">${U('create')}</button>
- ${R.length?'<h2 style="margin-top:22px">'+U('saved')+'</h2><div class="rounds">'+R.map(({id,st})=>{const n=Object.keys(st.solved||{}).length;return'<div class="rnd"><div><b>'+esc(st.title||U('round')+' '+id)+'</b><br><span class="small">'+esc(st.klasse||'')+(st.created?' · '+new Date(st.created).toLocaleDateString('de-CH'):'')+' · '+n+'/'+tilesOf(st)+' '+U('tiles')+' · '+esc(tName(st.theme,ULANG))+' · '+((st.lang||'de').toUpperCase())+' · '+U('code')+' '+esc(id)+'</span></div><span><button class="op" data-id="'+id+'">'+U('open')+'</button> <button class="del" data-id="'+id+'" title="'+U('delt')+'">✕</button></span></div>'}).join('')+'</div>':''}
+ ${R.length?'<h2 style="margin-top:22px">'+U('saved')+'</h2><div class="rounds">'+R.map(({id,st})=>{const n=Object.keys(st.solved||{}).length;return'<div class="rnd"><div><b>'+esc(st.title||U('round')+' '+id)+'</b><br><span class="small">'+esc(st.klasse||'')+(st.created?' · '+new Date(st.created).toLocaleDateString('de-CH'):'')+' · '+n+'/'+tilesOf(st)+' '+U('tiles')+' · '+esc(tName(st.theme,ULANG))+' · '+((st.lang||'de').toUpperCase())+' · '+U('code')+' '+esc(id)+(st.pin?' · '+PT('pin',ULANG)+' '+esc(st.pin):'')+'</span></div><span><button class="op" data-id="'+id+'">'+U('open')+'</button> <button class="del" data-id="'+id+'" title="'+U('delt')+'">✕</button></span></div>'}).join('')+'</div>':''}
  ${ONLINE?'':'<p class="warn">'+U('demo')+'</p>'}
  <p class="small" style="margin-top:18px">${U('author')}: Amedeo Primo · ${U('made')} · 2027</p></div>`;
  bindSwitch(viewStart);$('tb').onclick=viewCreate;
@@ -249,16 +271,17 @@ function viewCreate(){let thId=THEMES[localStorage.getItem('gwp-theme')]?localSt
  const loadSel=()=>{const sv=LS.get('gwp-types-'+thId)||(thId==='liminf'?LS.get('gwp-types'):null);return(sv||THEME.order).filter(t=>THEME.order.includes(t))};let selOrder=loadSel();document.body.classList.add('thm');document.documentElement.lang=ULANG;let pick=null;$('app').innerHTML=`<div class="center card wide"><div class="logo sm">${logoSVG()}</div><h1>${U('newr')}</h1>
  <div class="row"><label>${U('rlang')} <select id="lg">${LANGS.map(l=>'<option value="'+l[0]+'"'+(l[0]===ULANG?' selected':'')+'>'+l[1]+'</option>').join('')}</select></label></div>
  <div class="row"><label style="flex:1">${U('rname')} <input id="rt" placeholder="${U('rph')}" style="width:100%"></label><label>${U('klasse')} <input id="kl" value="5b" style="width:6em"></label></div>
- <p>${U('names')}</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
+ <div id="gbox" class="row" hidden><label>${PT('ng',ULANG)} <input id="ng" type="number" min="1" max="13" value="8" style="width:5em"></label><label>${PT('pinl',ULANG)} <input id="pin" inputmode="numeric" maxlength="6" value="${1000+Math.floor(Math.random()*9000)}" style="width:6em"></label></div>
+ <p id="nmp">${U('names')}</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
  <p class="small">${U('info')}</p>
  <h2>${U('theme')}</h2>
  <div class="themes">${Object.values(THEMES).sort((x,y)=>(x.pos||99)-(y.pos||99)).map(t=>'<button class="thb'+(t.id===thId?' on':'')+'" data-t="'+t.id+'" aria-pressed="'+(t.id===thId)+'"><span class="thi">'+K(t.icon||'')+'</span><span>'+esc(t.name[ULANG]||t.name.de)+'</span></button>').join('')}</div>
- <h2>${U('set')}</h2>
+ <div id="pbox" hidden></div><div id="setbox"><h2>${U('set')}</h2>
  <div class="row" style="align-items:center"><label>${U('per')} <input id="kk" type="number" min="1" max="12" step="1" value="${localStorage.getItem('gwp-k')||3}" style="width:5em"></label></div>
  <p class="small" id="calc" aria-live="polite"></p>
  <p style="margin-bottom:4px"><b>${U('types')}</b> <button class="tq" data-v="1">${U('all')}</button> <button class="tq" data-v="0">${U('none')}</button></p>
  <div class="types" id="tybox"></div>
- <p class="small">${U('fair')}</p>
+ <p class="small">${U('fair')}</p></div>
  <h2>${U('img')}</h2>
  <div class="cats">${CATS.map((c,i)=>'<button class="cat'+(i?'':' on')+'" data-q="'+esc(c[1])+'">'+esc(UI[ULANG].cats[i]||c[0])+'</button>').join('')}</div>
  <div class="row"><input id="sq" placeholder="${U('sph')}"><button id="sb">${U('search')}</button><button id="rnd">${U('rand')}</button></div>
@@ -282,13 +305,19 @@ function viewCreate(){let thId=THEMES[localStorage.getItem('gwp-theme')]?localSt
  const calc=()=>{const N=names().length,k=kv();if(!N){$('calc').textContent='';return}const T=N*k;if(T>MAXT){$('calc').innerHTML='<span class="err">'+U('errmax',{M:MAXT})+'</span>';return}const g=gridFor(T),b=g.c*g.r-T;const m=tsel().length;$('calc').textContent=U('calc',{N,k,T,c:g.c,r:g.r})+(b?U('calcb',{b}):'')+(m>k?U('few',{m,k}):'')};
  $('nm').oninput=calc;$('kk').oninput=calc;calc();
  document.querySelectorAll('.tq').forEach(b=>b.onclick=()=>{selOrder=b.dataset.v==='1'?THEME.order.slice():[];document.querySelectorAll('.ty input').forEach(i=>i.checked=b.dataset.v==='1');numb();calc()});
- const renderTypes=()=>{const li={de:0,it:1,en:2}[ULANG];$('tybox').innerHTML=THEME.order.map(t=>{const lb=THEME.labels[t];return'<label class="ty"><input type="checkbox" value="'+t+'"'+(selOrder.includes(t)?' checked':'')+'><b class="tyn"></b><span class="tyl">'+esc(lb[li]||lb[0])+'</span><span class="tyx">'+K(lb[3]||'')+'</span></label>'}).join('');
+ const renderTypes=()=>{if(THEME.paint)return;const li={de:0,it:1,en:2}[ULANG];$('tybox').innerHTML=THEME.order.map(t=>{const lb=THEME.labels[t];return'<label class="ty"><input type="checkbox" value="'+t+'"'+(selOrder.includes(t)?' checked':'')+'><b class="tyn"></b><span class="tyl">'+esc(lb[li]||lb[0])+'</span><span class="tyx">'+K(lb[3]||'')+'</span></label>'}).join('');
   document.querySelectorAll('.ty input').forEach(i=>i.onchange=()=>{selOrder=selOrder.filter(x=>x!==i.value);if(i.checked)selOrder.push(i.value);numb();calc()});numb();calc()};
  document.querySelectorAll('.thb').forEach(b=>b.onclick=()=>{thId=b.dataset.t;setTheme(thId);selOrder=loadSel();document.querySelectorAll('.thb').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});renderTypes()});
- renderTypes();
+ let auto=false;
+ const groupNames=()=>{const n=Math.max(1,Math.min(13,parseInt($('ng').value,10)||1));$('nm').value=[...Array(n)].map((_,i)=>PT('grp',$('lg').value)+' '+(i+1)).join('\n');auto=true;paintInfo()};
+ const paintInfo=()=>{if(!THEME.paint)return;const i={de:0,it:1,en:2}[ULANG],N=names().length;$('pbox').innerHTML='<h2>'+U('set')+'</h2><ol>'+THEME.posts.map(p=>'<li>'+esc(p[i])+'</li>').join('')+'</ol><p class="small">'+PT('pinfo',ULANG,{N,T:N*THEME.k})+'</p><p class="small">'+PT('pick',ULANG)+'</p>'};
+ const mode=()=>{const P=!!THEME.paint;$('gbox').hidden=!P;$('pbox').hidden=!P;$('setbox').hidden=P;$('nmp').textContent=P?PT('gnames',ULANG):U('names');if(P){if(!$('nm').value.trim()||auto)groupNames()}else if(auto){$('nm').value='';auto=false;calc()}paintInfo()};
+ $('ng').oninput=groupNames;$('lg').addEventListener('change',()=>{if(auto)groupNames()});$('nm').addEventListener('input',()=>{auto=false;paintInfo()});
+ document.querySelectorAll('.thb').forEach(b=>b.addEventListener('click',mode));
+ renderTypes();mode();
  showSel();search(CATS[0][1]);
- $('go').onclick=()=>{const nm=names(),k=kv(),types=tsel();if(!nm.length){$('err').textContent=U('errn');return}if(!types.length){$('err').textContent=U('errt');return}if(nm.length*k>MAXT){$('err').textContent=U('errmax',{M:MAXT});return}if(!pick){$('err').textContent=U('erri');return}
-  const kl=$('kl').value.trim();const id=newId();localStorage.setItem('gwp-k',k);localStorage.setItem('gwp-theme',thId);LS.set('gwp-types-'+thId,types);LS.set('gwp-state-'+id,{theme:thId,k,types,names:nm,seed:Math.floor(Math.random()*1e6),klasse:kl||U('klasse'),title:$('rt').value.trim()||('Mathe-Puzzle '+kl).trim(),lang:$('lg').value,created:Date.now(),img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
+ $('go').onclick=()=>{const P=!!THEME.paint,nm=names(),k=P?THEME.k:kv(),types=P?THEME.types.slice():tsel();if(!nm.length){$('err').textContent=U('errn');return}if(!types.length){$('err').textContent=U('errt');return}if(P&&nm.length>13){$('err').textContent=PT('max',ULANG);return}if(nm.length*k>MAXT){$('err').textContent=U('errmax',{M:MAXT});return}if(!pick){$('err').textContent=U('erri');return}
+  const kl=$('kl').value.trim();const id=newId();if(!P){localStorage.setItem('gwp-k',k);LS.set('gwp-types-'+thId,types)}localStorage.setItem('gwp-theme',thId);LS.set('gwp-state-'+id,{theme:thId,k,types,names:nm,seed:Math.floor(Math.random()*1e6),klasse:kl||U('klasse'),title:$('rt').value.trim()||('Mathe-Puzzle '+kl).trim(),lang:$('lg').value,created:Date.now(),img:pick,...(P?{pin:$('pin').value.trim()}:{}),solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
 /* ---------- Puzzleteile (SVG) ---------- */
 const CS=100;
 function fitName(el,nm){const n=String(nm||'').length||1;el.setAttribute('font-size',Math.min(19,Math.round(88/(n*0.56))))}
@@ -318,7 +347,7 @@ function jigsawSVG(seed,owner){const R=rng(seed*7+13);const H=[],V=[];
  return'<svg viewBox="-2 -2 '+(COLS*CS+4)+' '+(ROWS*CS+4)+'" preserveAspectRatio="none">'+fl+out+'</svg>'}
 /* ---------- Beamer ---------- */
 function viewBeamer(){const st=LS.get('gwp-state-'+ROOM);if(!st){$('app').innerHTML='<div class="center card"><h1>Runde nicht gefunden</h1><p>Diese Runde wurde auf einem anderen Computer erstellt.</p><a href="'+baseURL()+'">Zur Startseite</a></div>';return}
- setGeom(st);const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;
+ setGeom(st);if(THEME.paint)return paintBeamer(st);const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;
  LANG=st.lang||'de';for(const t of bonusOf(st.seed))owner[t]=L('bonus');document.documentElement.lang=LANG;document.body.classList.add('bm');const url=baseURL()+'?r='+ROOM;const T=transport(ROOM);
  $('app').innerHTML=`<div class="beamer"><div class="board" id="board" style="aspect-ratio:${COLS}/${ROWS};flex:none;height:min(calc(100vh - 28px),calc((100vw - 380px) * ${ROWS} / ${COLS}))"><img src="${validImg(st.img)?esc(imgBig(st.img)):imgURL(st)}" data-alt="${esc(imgURL(st))}" alt="" id="bimg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.dataset.alt}"><div id="grid" class="grid"></div><div id="conf"></div><div id="credit">${validImg(st.img)?'<b class="ct">'+esc(st.img.title)+'</b><span>'+esc([st.img.artist,st.img.date].filter(Boolean).join(', '))+'</span><span class="cm">'+esc(L('held'))+' '+esc(museumOf(st.img))+'</span>':''}</div></div>
  <aside><h2>${esc(st.title||'Mathe-Puzzle')} <span id="cs"></span></h2><div id="qr" class="qr"></div><p class="url">${esc(url)}</p><p>${L('code')}: <b class="code">${esc(ROOM)}</b></p>
@@ -351,8 +380,9 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
  const render=()=>{if(st&&st.lang)LANG=st.lang;document.documentElement.lang=LANG;document.querySelectorAll('.task[data-t] .ai').forEach(i=>vals[i.closest('.task').dataset.t]=i.value);
   if(!st){$('app').innerHTML='<div class="center card"><h1>Mathe-Puzzle '+dot(T.status)+'</h1><p>'+L('connect')+' ('+esc(ROOM)+')</p><p class="small">'+L('needb')+'</p></div>';return}
   setGeom(st);const map=assign(st.names,st.seed);
-  if(!me||!map[me]){$('app').innerHTML=`<div class="center card"><h1>Mathe-Puzzle</h1><p>${L('pick')}</p><div class="names">${st.names.map(n=>'<button class="nb" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')}</div></div>`;
-   document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{me=b.dataset.n;localStorage.setItem('gwp-me-'+ROOM,me);render()});return}
+  if(!me||!map[me]){$('app').innerHTML=`<div class="center card"><h1>Mathe-Puzzle</h1><p>${THEME.paint?PT('pickg'):L('pick')}</p><div class="names">${st.names.map(n=>'<button class="nb" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')}</div>${THEME.paint?'<p class="small" style="margin-top:26px"><a href="?r='+esc(ROOM)+'#lehrer" id="tl">'+esc(PT('tview'))+'</a></p>':''}</div>`;if($('tl'))$('tl').onclick=()=>setTimeout(()=>location.reload(),0);
+   document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{me=b.dataset.n;localStorage.setItem('gwp-me-'+ROOM,me);if(THEME.paint)T.send('join',{student:me});render()});return}
+  if(THEME.paint)return paintStudent({st,me,map,mine,T,save,render,leave:()=>{me=null;localStorage.removeItem('gwp-me-'+ROOM);render()}});
   const my=map[me],isS=t=>st.solved[t]!==undefined,done=my.filter(isS).length;
   const open0=[...Array(NT).keys()].filter(t=>!isS(t)&&!my.includes(t)&&!extra.includes(t));const BO=bonusOf(st.seed);/* nur freie Bonusteile, nie Kacheln anderer */const open=open0.filter(t=>BO.has(t)).sort((a,b)=>a-b);
   $('app').innerHTML=`<div class="stud"><header><b>${esc(me)}</b> ${dot(T.status)} <span class="small">· ${esc(st.title||'Runde '+ROOM)} · <a href="#" id="sw">${L('switchn')}</a></span></header>
@@ -380,12 +410,260 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
  T.on('_status',()=>{T.send('hello',{});render()});
  setInterval(()=>{if(!st)T.send('hello',{});else resend()},3000);
  render()}
+/* ---------- Gemälde-Modus (THEME.paint): Gruppen färben ein graues Gemälde ---------- */
+const PTX={
+ pin:['PIN Lehreransicht','PIN docente','Teacher PIN'],ng:['Anzahl Gruppen','Numero di gruppi','Number of groups'],pinl:['PIN für die Lehreransicht','PIN per la vista docente','PIN for the teacher view'],
+ grp:['Gruppe','Gruppo','Group'],gnames:['Namen der Gruppen (ein Name pro Zeile, frei wählbar):','Nomi dei gruppi (uno per riga, a scelta):','Names of the groups (one per line, free choice):'],
+ pinfo:['{N} Gruppen × 15 Aufgaben = {T} Pinselstriche, danach 3 gemeinsame Schlussfragen für die Mitte des Gemäldes. Lehreransicht: QR-Code mit dem Handy scannen, unten «Lehreransicht» wählen und PIN eingeben.','{N} gruppi × 15 esercizi = {T} pennellate, poi 3 domande finali insieme per il centro del dipinto. Vista docente: scansioni il QR-Code con il telefono, scelga in basso «Vista docente» e inserisca il PIN.','{N} groups × 15 tasks = {T} brush strokes, then 3 final questions together for the centre of the painting. Teacher view: scan the QR code with your phone, choose «Teacher view» at the bottom and enter the PIN.'],
+ pick:['Tipp: Wählen Sie ein Gemälde mit kräftigen Farben.','Consiglio: scelga un dipinto dai colori forti.','Tip: choose a painting with strong colours.'],max:['Höchstens 13 Gruppen.','Al massimo 13 gruppi.','At most 13 groups.'],
+ strokes:['{n} von {N} Pinselstrichen','{n} di {N} pennellate','{n} of {N} brush strokes'],groups:['Gruppen','Gruppi','Groups'],
+ tmode:['Lehrer-Modus (Gruppe antippen = nächste Aufgabe freischalten)','Modalità docente (toccare un gruppo = sbloccare l’esercizio successivo)','Teacher mode (tap a group = unlock its next task)'],unq:['Nächste Aufgabe von «{n}» freischalten?','Sbloccare il prossimo esercizio di «{n}»?','Unlock the next task of «{n}»?'],
+ alld:['Alle Gruppen haben es geschafft!','Tutti i gruppi ce l’hanno fatta!','All groups have made it!'],mid:['Nur die Mitte des Gemäldes ist noch grau. Lösen Sie gemeinsam die drei Schlussfragen.','Solo il centro del dipinto è ancora grigio. Risolvete insieme le tre domande finali.','Only the centre of the painting is still grey. Solve the three final questions together.'],startf:['Schlussfragen starten','Inizia le domande finali','Start the final questions'],fq:['Schlussfrage {i} von 3','Domanda finale {i} di 3','Final question {i} of 3'],solve:['Auflösen','Mostra la soluzione','Show the answer'],sol:['Lösung','Soluzione','Answer'],next:['Weiter','Avanti','Next'],fin:['Das Gemälde ist fertig!','Il dipinto è completo!','The painting is complete!'],
+ pickg:['Wählen Sie Ihre Gruppe:','Scegliete il vostro gruppo:','Choose your group:'],tview:['Lehreransicht','Vista docente','Teacher view'],swg:['Gruppe wechseln','Cambia gruppo','Change group'],
+ post:['Posten {p}','Posto {p}','Station {p}'],turn:['Person {i} tippt, die anderen kontrollieren.','La persona {i} digita, le altre controllano.','Person {i} types, the others check.'],
+ good:['Richtig! Ihr Pinselstrich erscheint …','Giusto! La vostra pennellata appare …','Correct! Your brush stroke appears …'],bad:['Noch nicht richtig.','Non ancora giusto.','Not correct yet.'],newn:['Neue Zahlen: Versuchen Sie es nochmals.','Numeri nuovi: riprovate.','New numbers: try again.'],
+ ready:['Ihre Gruppe ist fertig!','Il vostro gruppo ha finito!','Your group has finished!'],helpg:['Schauen Sie am Beamer, welche Gruppe noch arbeitet, und helfen Sie ihr: erklären, aber nicht selber tippen. Das Gemälde wird nur fertig, wenn alle fertig sind.','Guardate al Beamer quale gruppo sta ancora lavorando e aiutatelo: spiegate, ma senza digitare. Il dipinto è completo solo quando hanno finito tutti.','Look at the projector to see which group is still working and help them: explain, but do not type. The painting is only complete when everyone has finished.'],look:['Schauen Sie jetzt alle zum Beamer.','Ora guardate tutti il Beamer.','Now everyone look at the projector.'],
+ enter:['PIN eingeben','Inserisca il PIN','Enter the PIN'],ok:['Öffnen','Apri','Open'],wpin:['Falsche PIN.','PIN errato.','Wrong PIN.'],wait:['Warte auf den Beamer …','In attesa del Beamer …','Waiting for the projector …'],notyet:['noch nicht verbunden','non ancora collegato','not connected yet'],since:['seit {m} min','da {m} min','for {m} min'],unl:['Freischalten','Sblocca','Unlock'],done:['fertig','finito','finished'],slow:['Gelb: seit mindestens 4 Minuten bei derselben Aufgabe. Nur Sie sehen das.','Giallo: fermo da almeno 4 minuti sullo stesso esercizio. Lo vede solo Lei.','Yellow: on the same task for at least 4 minutes. Only you can see this.']};
+const PT=(k,lg,v)=>{const a=PTX[k];let s=a[{de:0,it:1,en:2}[lg||LANG]||0];for(const x in v||{})s=s.split('{'+x+'}').join(v[x]);return s};
+const posOf=st=>{const order=shuffle([...Array(NT).keys()],rng(st.seed+99)),P=[];order.forEach((t,i)=>P[t]=i);return{order,info:t=>{const p=P[t],N=st.names.length;return p>=NA?{fin:p-NA,type:THEME.finale[p-NA]}:{g:p%N,k:Math.floor(p/N),type:THEME.types[Math.floor(p/N)]}}}};
+/* Maler: teilt das Bild in organische Flächen; die Schlussfragen liegen in der Mitte */
+function makePainter(cv,img,seed,tiles,finals){const W=480,H=360,R=rng(seed*13+7),n=tiles.length;cv.width=1440;cv.height=1080;const g=cv.getContext('2d'),mc=document.createElement('canvas');mc.width=W;mc.height=H;const mg=mc.getContext('2d'),md=mg.createImageData(W,H);
+ const cx=W*.5,cy=H*.52,rx=W*.17,ry=H*.21;const inC=(x,y)=>((x-cx)/rx)**2+((y-cy)/ry)**2<1;
+ let P=[];while(P.length<n){const x=R()*W,y=R()*H;if(!inC(x,y))P.push([x,y])}
+ for(let it=0;it<8;it++){const S=P.map(()=>[0,0,0]);for(let y=3;y<H;y+=6)for(let x=3;x<W;x+=6){if(inC(x,y))continue;let b=0,bd=1e9;for(let i=0;i<n;i++){const d=(P[i][0]-x)**2+(P[i][1]-y)**2;if(d<bd){bd=d;b=i}}S[b][0]+=x;S[b][1]+=y;S[b][2]++}P=P.map((p,i)=>S[i][2]?[S[i][0]/S[i][2],S[i][1]/S[i][2]]:p)}
+ const a=R()*6,b=R()*6,c=R()*6,J=[...Array(H+80)].map(()=>(R()-.5)*16),lab=new Uint8Array(W*H),ids=[...tiles,...finals],M=ids.map(()=>({px:[],x:0,y:0})),ang=ids.map(()=>(R()-.5)*1.1);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=J[Math.max(0,Math.round(y+x*.12))]||0;const X=x+5*Math.sin(y*.08+a)+3*Math.sin(x*.06+y*.13+b)+j,Y=y+4*Math.sin(x*.07+c);let l=0;
+  if(inC(X,Y)){const w=(Math.atan2(Y-cy,X-cx)+Math.PI*2.5)%(Math.PI*2);l=n+Math.min(finals.length-1,Math.floor(w/(Math.PI*2)*finals.length))}
+  else{let bd=1e9;for(let i=0;i<n;i++){const dx=P[i][0]-X,dy=P[i][1]-Y,d=dx*dx+dy*dy;if(d<bd){bd=d;l=i}}}
+  lab[y*W+x]=l;const m=M[l];m.px.push(y*W+x);m.x+=x;m.y+=y}
+ const ph=new Float32Array(W*H);M.forEach((m,i)=>{if(!m.px.length)return;m.x/=m.px.length;m.y/=m.px.length;const ca=Math.cos(ang[i]),sa=Math.sin(ang[i]);let lo=1e9,hi=-1e9;for(const q of m.px){const v=(q%W)*ca+((q/W)|0)*sa;ph[q]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+  const B=[...Array(64)].map(()=>R());for(const q of m.px){const u=-(q%W)*sa+((q/W)|0)*ca;ph[q]=(ph[q]-lo)/(hi-lo||1)*.75+B[((u*.9)|0)&63]*.25}});
+ const act=new Map(),full=new Set();let raf=0;
+ const put=(i,t)=>{for(const q of M[i].px)md.data[q*4+3]=255*Math.max(0,Math.min(1,(t*1.25-ph[q])/.2))};
+ const draw=()=>{mg.putImageData(md,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,1440,1080);if(!img.naturalWidth)return;g.imageSmoothingEnabled=true;g.drawImage(mc,0,0,1440,1080);g.globalCompositeOperation='source-in';const iw=img.naturalWidth,ih=img.naturalHeight,s=Math.max(1440/iw,1080/ih);g.drawImage(img,(1440-iw*s)/2,(1080-ih*s)/2,iw*s,ih*s)};
+ const loop=now=>{for(const[i,t0]of act){const t=Math.min(1,(now-t0)/1800);put(i,t);if(t>=1)act.delete(i)}draw();raf=act.size?requestAnimationFrame(loop):0};
+ return{draw,open(tile,anim){const i=ids.indexOf(tile);if(i<0||full.has(i))return;full.add(i);if(anim){act.set(i,performance.now());if(!raf)raf=requestAnimationFrame(loop)}else put(i,1)},at(tile){const m=M[ids.indexOf(tile)];return[100*m.x/W,100*m.y/H]}}}
+function paintBeamer(st){const map=assign(st.names,st.seed),{order,info}=posOf(st),finals=order.slice(NA),K3=THEME.k;LANG=st.lang||'de';document.documentElement.lang=LANG;document.body.classList.add('bm');const url=baseURL()+'?r='+ROOM,T=transport(ROOM),keep=()=>LS.set('gwp-state-'+ROOM,st);st.last=st.last||{};
+ const src=validImg(st.img)?imgBig(st.img):imgURL(st),alt=imgURL(st);
+ $('app').innerHTML=`<div class="beamer paint"><div class="board"><div class="gray"><img src="${esc(src)}" alt="" id="bimg"></div><canvas id="pc"></canvas><div id="tags"></div><div id="conf"></div><div id="credit">${validImg(st.img)?'<b class="ct">'+esc(st.img.title)+'</b><span>'+esc([st.img.artist,st.img.date].filter(Boolean).join(', '))+'</span><span class="cm">'+esc(L('held'))+' '+esc(museumOf(st.img))+'</span>':''}</div></div>
+ <aside><div id="side"><h2>${esc(st.title||'Mathe-Puzzle')} <span id="cs"></span></h2><div class="qrow"><div id="qr" class="qr"></div><p>${L('code')}:<br><b class="code">${esc(ROOM)}</b></p></div><p class="url">${esc(url)}</p>
+ <div class="prog"><div id="pbar"></div></div><p id="ptxt"></p><h3>${PT('groups')}</h3><div id="pers" class="pers"></div>
+ <p class="small"><label><input type="checkbox" id="tm"> ${PT('tmode')}</label></p></div><div id="fbox" hidden></div>
+ <p class="small"><button id="fs">${L('full')}</button> <button id="nr">${L('newr')}</button></p><p class="auth">${esc(L('author'))}</p></aside></div>`;
+ try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}
+ const col=new Image(),PA=makePainter($('pc'),col,st.seed,order.slice(0,NA),finals);
+ col.onload=()=>PA.draw();col.onerror=()=>{if(col.dataset.f)return;col.dataset.f=1;col.src=alt;$('bimg').src=alt};
+ const isS=t=>st.solved[t]!==undefined,cnt=()=>Object.keys(st.solved).length,left=()=>order.slice(0,NA).filter(t=>!isS(t)).length,nextOf=n=>(map[n]||[]).find(t=>!isS(t));
+ const pub=()=>{const now=Date.now(),age={};for(const n in st.last)age[n]=now-st.last[n];T.send('state',{theme:st.theme,k:K3,types:st.types,names:st.names,seed:st.seed,klasse:st.klasse,title:st.title||'',lang:LANG,img:st.img||null,solved:st.solved,age})};
+ let lastG=null;
+ const upd=()=>{$('pbar').style.width=100*cnt()/NT+'%';$('ptxt').textContent=PT('strokes',LANG,{n:cnt(),N:NT});
+  $('pers').innerHTML=st.names.map((n,i)=>{const ts=map[n],k=ts.filter(isS).length;return'<div class="pr'+(k===ts.length?' fin':'')+(n===lastG?' now':'')+'" data-i="'+i+'"><span class="pn">'+esc(n)+'</span><span class="pb">'+ts.map((t,j)=>'<i class="'+(isS(t)?'f':'')+(j%3===2?' e':'')+'"></i>').join('')+'</span></div>'}).join('')};
+ const tag=(t,who)=>{const[x,y]=PA.at(t),d=document.createElement('div');d.className='tag';d.textContent=who;d.style.left=Math.max(8,Math.min(92,x))+'%';d.style.top=y+'%';$('tags').appendChild(d);setTimeout(()=>d.remove(),4200)};
+ const solve=(t,who,show)=>{t=+t;if(!(t>=0&&t<NT)||isS(t))return;st.solved[t]=String(who).slice(0,40);PA.open(t,true);if(show)tag(t,who);keep();upd();pub();if(!left())setTimeout(finale,2200)};
+ const solveG=(t,n)=>{if(!st.names.includes(n)||!map[n].includes(+t)||isS(+t))return;st.last[n]=Date.now();lastG=n;solve(t,n,true)};
+ const unlock=n=>{const t=nextOf(n);if(t!==undefined)solveG(t,n)};
+ /* Schlussfragen: erst, wenn alle Gruppen fertig sind */
+ let started=false;
+ function finale(){if(left())return;const bx=$('fbox'),i=finals.findIndex(t=>!isS(t));$('side').hidden=true;bx.hidden=false;document.querySelector('.beamer').classList.add('fin');
+  if(i<0){bx.innerHTML='<h2>'+PT('fin')+'</h2>';document.querySelector('.beamer').classList.remove('fin');if(!finale.done){finale.done=true;celebrate()}return}
+  if(!started&&i===0){bx.innerHTML='<h2>'+PT('alld')+'</h2><p class="big">'+PT('mid')+'</p><button class="pri" id="sf">'+PT('startf')+'</button>';$('sf').onclick=()=>{started=true;finale()};return}
+  const tk=THEME.task(st.seed,99,THEME.finale[i],0);bx.innerHTML='<h2>'+PT('fq',LANG,{i:i+1})+'</h2><div class="task ft"><div id="fu"></div><div class="fb"></div></div><button id="so">'+PT('solve')+'</button>';const fb=bx.querySelector('.fb');let over=false;
+  const end=()=>{if(over)return;over=true;fb.className='fb good';fb.innerHTML=PT('sol')+': '+K(String(tk.ans));$('so').textContent=PT('next');$('so').className='pri';$('so').onclick=()=>{solve(finals[i],L('teacher'),false)};const c=bx.querySelector('.chk');if(c)c.disabled=true};
+  THEME.ui($('fu'),tk,{store:{},save(){},ok:end,bad:x=>{fb.className='fb bad';fb.innerHTML=x||PT('bad')},note:x=>{fb.className='fb bad';fb.innerHTML=x}});$('so').onclick=end}
+ for(const t in st.solved)PA.open(+t,false);upd();col.src=src;
+ $('pers').onclick=e=>{const d=e.target.closest('.pr');if(!d||!$('tm').checked)return;const n=st.names[d.dataset.i];if(nextOf(n)!==undefined&&confirm(PT('unq',LANG,{n})))unlock(n)};
+ let fails=0;const okPin=p=>{if(!st.pin||fails>20)return false;const ok=!!p&&String(p.pin)===String(st.pin);if(!ok)fails++;return ok};
+ T.on('solve',p=>{if(p)solveG(p.tile,p.student)});T.on('hello',pub);T.on('join',p=>{if(p&&st.names.includes(p.student)&&!st.last[p.student]){st.last[p.student]=Date.now();keep();pub()}});
+ T.on('tcheck',p=>{T.send('tres',{id:p&&p.id,ok:okPin(p)})});T.on('unlock',p=>{if(okPin(p)&&st.names.includes(p.student)&&nextOf(p.student)===p.tile)unlock(p.student)});
+ T.on('_status',v=>{$('cs').innerHTML=dot(v);if(v==='online'||v==='demo')pub()});setInterval(pub,8000);
+ $('fs').onclick=()=>{const e=document.documentElement;document.fullscreenElement?document.exitFullscreen():e.requestFullscreen&&e.requestFullscreen()};$('nr').onclick=()=>{location.href=baseURL()};
+ if(!left())finale()}
+/* Gruppen-Gerät: die laufende Aufgabe bleibt stehen, auch wenn andere Gruppen etwas lösen */
+function paintStudent({st,me,map,mine,T,save,render,leave}){const my=map[me],isS=t=>st.solved[t]!==undefined,{info}=posOf(st),ok=t=>isS(t)||mine.has(t),cur=my.find(t=>!ok(t)),rest=[...Array(NT).keys()].filter(t=>!info(t).type.startsWith('f')&&!isS(t)).length;
+ const vk='gwp-var-'+ROOM+'-'+st.seed,V=LS.get(vk)||{},sk='gwp-log-'+ROOM+'-'+st.seed+'-'+me,store=LS.get(sk)||{};let box=document.querySelector('.pstud');
+ if(!box||box.dataset.me!==me){$('app').innerHTML='<div class="stud pstud"><header><b>'+esc(me)+'</b> <span id="sd"></span> <span class="small">· '+esc(st.title||ROOM)+' · <a href="#" id="sw">'+PT('swg')+'</a></span></header><div class="steps psteps"></div><div id="tasks"></div></div>';box=document.querySelector('.pstud');box.dataset.me=me;T.send('join',{student:me})}
+ $('sw').onclick=e=>{e.preventDefault();leave()};$('sd').innerHTML=dot(T.status);
+ box.querySelector('.psteps').innerHTML=my.map((t,i)=>'<i class="'+(isS(t)?'f':mine.has(t)?'p':'')+(i%3===2?' e':'')+'"></i>').join('');
+ const key=cur===undefined?'done'+(rest?1:0):cur+'|'+((V[cur]||{}).v||0);if(box.dataset.key===key)return;box.dataset.key=key;
+ if(cur===undefined){$('tasks').innerHTML='<div class="help"><h3>'+PT('ready')+'</h3><p class="helpme">'+PT(rest?'helpg':'look')+'</p></div>';return}
+ const I=info(cur),p=Math.floor(I.k/3),s=I.k%3,vv=V[cur]||{v:0,n:0},Tk=THEME.task(st.seed,I.g,I.type,vv.v),li={de:0,it:1,en:2}[LANG]||0;
+ $('tasks').innerHTML='<div class="task" data-t="'+cur+'"><div class="th"><span class="tn">'+PT('post',LANG,{p:p+1})+': '+esc(THEME.posts[p][li])+' · '+'abc'[s]+')</span></div><p class="turn">'+PT('turn',LANG,{i:s+1})+'</p><div class="u"></div><div class="fb" aria-live="polite"></div></div>';
+ const d=$('tasks').firstChild,fb=d.querySelector('.fb');if(vv.n){fb.className='fb bad';fb.innerHTML=(vv.v&&vv.n%2===0?PT('newn')+'<br>':'')+(Tk.hint?'<b>'+L('tip')+'</b> '+esc(Tk.hint):'')}
+ let over=false;const wait=ms=>{const b=d.querySelector('.chk');if(b){b.disabled=true;setTimeout(()=>{if(!over)b.disabled=false},ms)}};
+ THEME.ui(d.querySelector('.u'),Tk,{store,save:()=>LS.set(sk,store),note:x=>{fb.className='fb bad';fb.innerHTML=x},
+  ok(){if(over)return;over=true;wait(0);mine.add(cur);save();T.send('solve',{tile:cur,student:me});fb.className='fb good';fb.textContent=PT('good');box.dataset.key='';box.dataset.key=key;setTimeout(render,1000)},
+  bad(x){if(over)return;const w=V[cur]=V[cur]||{v:0,n:0};w.n++;if(!Tk.fixed&&w.n%2===0){w.v++;over=true;fb.className='fb bad';fb.innerHTML=PT('bad');LS.set(vk,V);d.querySelector('.chk').disabled=true;setTimeout(render,1600);return}LS.set(vk,V);fb.className='fb bad';fb.innerHTML=(x||PT('bad'))+(Tk.hint?'<br><b>'+L('tip')+'</b> '+esc(Tk.hint):'');wait(4000)}});window.scrollTo(0,0)}
+/* Lehreransicht auf dem Handy (mit PIN): wer ist wo, seit wann, freischalten */
+function viewTeacher(){document.body.classList.add('thm');const T=transport(ROOM);let st=null,pin=sessionStorage.getItem('gwp-pin-'+ROOM)||'',auth=false,got=0,msg='';const id=Math.random().toString(36).slice(2);const ask=()=>{if(pin)T.send('tcheck',{pin,id})};
+ const login=()=>{$('app').innerHTML='<div class="center card"><h1>'+PT('tview')+'</h1><p>'+PT('enter')+' ('+esc(ROOM)+')</p><div class="row"><input id="pi" inputmode="numeric" autocomplete="off" aria-label="PIN"><button class="pri" id="po">'+PT('ok')+'</button></div><p class="err" role="alert">'+msg+'</p></div>';$('po').onclick=()=>{pin=$('pi').value.trim();msg='';ask()};$('pi').onkeydown=e=>{if(e.key==='Enter')$('po').click()}};
+ const draw=()=>{if(!auth)return;if(!st){$('app').innerHTML='<div class="center card"><h1>'+PT('tview')+'</h1><p>'+PT('wait')+'</p></div>';return}
+  setGeom(st);const map=assign(st.names,st.seed),{info}=posOf(st),li={de:0,it:1,en:2}[LANG]||0,el=Date.now()-got;
+  $('app').innerHTML='<div class="center card"><h1>'+PT('tview')+' '+dot(T.status)+'</h1>'+st.names.map((n,i)=>{const t=map[n].find(x=>st.solved[x]===undefined),a=st.age[n],mi=a===undefined?null:Math.floor((a+el)/6e4),I=t===undefined?null:info(t);
+   return'<div class="rnd tg'+(I&&mi!==null&&mi>=4?' slow':'')+'"><div><b>'+esc(n)+'</b><br><span class="small">'+(I?PT('post',LANG,{p:Math.floor(I.k/3)+1})+' '+'abc'[I.k%3]+') '+esc(THEME.posts[Math.floor(I.k/3)][li])+' · '+(mi===null?PT('notyet'):PT('since',LANG,{m:mi})):'✓ '+PT('done'))+'</span></div>'+(I?'<button class="ul" data-i="'+i+'" data-t="'+t+'">'+PT('unl')+'</button>':'')+'</div>'}).join('')+'<p class="small">'+PT('slow')+'</p></div>';
+  document.querySelectorAll('.ul').forEach(b=>b.onclick=()=>{const n=st.names[b.dataset.i];if(confirm(PT('unq',LANG,{n})))T.send('unlock',{pin,student:n,tile:+b.dataset.t})})};
+ T.on('tres',p=>{if(!p||p.id!==id||auth)return;auth=!!p.ok;if(auth){sessionStorage.setItem('gwp-pin-'+ROOM,pin);draw()}else{pin='';msg=PT('wpin');login()}});
+ T.on('state',p=>{if(!p||!Array.isArray(p.names)||!(THEMES[p.theme]||{}).paint)return;st={...p,solved:p.solved||{},age:p.age||{}};got=Date.now();const l=LANG;LANG=['de','it','en'].includes(p.lang)?p.lang:'de';if(!auth&&l!==LANG&&!pin)login();draw()});
+ T.on('_status',v=>{if(v==='online'||v==='demo'){T.send('hello',{});ask()}});setInterval(draw,15000);login()}
 /* ---------- Start ---------- */
 function main(){
  if(!ROOM){viewStart();return}
- if(location.hash==='#beamer')viewBeamer();else viewStudent()}
+ if(location.hash==='#beamer')viewBeamer();else if(location.hash==='#lehrer')viewTeacher();else viewStudent()}
 
 /* ======== Themen (themes/*.js) ======== */
+/* ============ Thema: Funktionen (Gemälde-Modus, Gruppenarbeit) ============
+   5 Posten mit je 3 Aufgaben. Jede richtige Antwort färbt einen Pinselstrich des Gemäldes.
+   Voraussetzung: nur Pfeildiagramm, Funktionsnotation f(x) und Graph (kein Linientest, keine 𝔻/𝕎, keine Nullstellen). */
+(()=>{
+const TYPES=[1,2,3,4,5].flatMap(p=>['a','b','c'].map(s=>'p'+p+s));
+const li=()=>({de:0,it:1,en:2}[LANG]||0);
+const m=n=>String(n).replace('-','−');
+const TX={
+ p1a:['Welche Pfeildiagramme stellen eine Funktion dar? Tippen Sie alle an.','Quali diagrammi a frecce rappresentano una funzione? Li tocchi tutti.','Which arrow diagrams show a function? Tap all of them.'],
+ p1b:['Das ist keine Funktion. Tippen Sie auf die Zahl x, die das Problem verursacht.','Questa non è una funzione. Tocchi il numero x che crea il problema.','This is not a function. Tap the number x that causes the problem.'],
+ p1c:['Entfernen Sie einen einzigen Pfeil, sodass eine Funktion entsteht. Tippen Sie auf den Pfeil.','Tolga una sola freccia in modo da ottenere una funzione. Tocchi la freccia.','Remove a single arrow so that you get a function. Tap the arrow.'],
+ p2a:['Berechnen Sie {q}.','Calcoli {q}.','Work out {q}.'],
+ p2b:['Für welches x gilt {q}?','Per quale x vale {q}?','For which x is {q}?'],
+ p2c:['Zeichnen Sie den Pfeil, der zu {q} gehört: Tippen Sie zuerst links, dann rechts.','Disegni la freccia che corrisponde a {q}: tocchi prima a sinistra, poi a destra.','Draw the arrow that belongs to {q}: tap on the left first, then on the right.'],
+ p3a:['Zeichnen Sie die Punkte des Graphen für {q}. Nochmals tippen löscht einen Punkt.','Disegni i punti del grafico per {q}. Toccando di nuovo il punto si cancella.','Plot the points of the graph for {q}. Tap again to delete a point.'],
+ p3b:['Welche Punkte liegen auf dem Graphen von f? Tippen Sie alle an.','Quali punti appartengono al grafico di f? Li tocchi tutti.','Which points lie on the graph of f? Tap all of them.'],
+ p3c:['Welches Pfeildiagramm passt zum Graphen?','Quale diagramma a frecce corrisponde al grafico?','Which arrow diagram matches the graph?'],
+ p4a:['Lesen Sie {q} aus dem Graphen ab.','Legga {q} dal grafico.','Read {q} from the graph.'],
+ p4b:['Für welche x gilt {q}? Tippen Sie alle an.','Per quali x vale {q}? Li tocchi tutti.','For which x is {q}? Tap all of them.'],
+ p4c:['Ordnen Sie die Werte mithilfe des Graphen: Tippen Sie zuerst auf den kleinsten.','Ordini i valori con l’aiuto del grafico: tocchi prima il più piccolo.','Use the graph to order the values: tap the smallest one first.'],
+ p5a:['Die Maschine versteckt eine Regel. Geben Sie drei verschiedene Zahlen ein (jede Person eine) und notieren Sie die Resultate.','La macchina nasconde una regola. Inserite tre numeri diversi (uno a testa) e annotate i risultati.','The machine hides a rule. Enter three different numbers (one each) and write down the results.'],
+ p5b:['Finden Sie die Regel. Sie dürfen weitere Zahlen ausprobieren.','Trovate la regola. Potete provare altri numeri.','Find the rule. You may try more numbers.'],
+ p5c:['Die Maschine ist jetzt ausgeschaltet. Berechnen Sie {q} mit Ihrer Regel.','Ora la macchina è spenta. Calcolate {q} con la vostra regola.','The machine is now switched off. Work out {q} with your rule.'],
+ f1:['Auf welche Zahl zeigen die meisten Pfeile?','A quale numero arrivano più frecce?','Which number do most arrows point to?'],
+ f2:['Berechnen Sie {q}.','Calcolate {q}.','Work out {q}.'],
+ f3:['Welches ist das grösste x mit {q}?','Qual è il più grande x con {q}?','What is the largest x with {q}?'],
+ and:['und','e','and'],norule:['Diese Regel kann ich nicht lesen. Beispiel: 3x + 2','Non riesco a leggere questa regola. Esempio: 3x + 2','I cannot read this rule. Example: 3x + 2'],
+ nofit:['Die Regel passt nicht zu {q}.','La regola non va bene per {q}.','The rule does not fit {q}.'],
+ fitall:['Die Regel passt zu Ihren Zahlen, aber nicht zu allen. Testen Sie weitere Zahlen.','La regola va bene per i vostri numeri, ma non per tutti. Provate altri numeri.','The rule fits your numbers, but not all numbers. Try more.'],
+ more:['Geben Sie zuerst mindestens drei verschiedene Zahlen ein.','Inserite prima almeno tre numeri diversi.','First enter at least three different numbers.']};
+const t=(k,q)=>TX[k][li()].replace(/(^|\s)([xf])(?=[\s,.?])/g,'$1<i>$2</i>').split('{q}').join(q==null?'':q);
+const HINT={
+ p1a:['Bei einer Funktion geht von jeder Zahl links genau ein Pfeil aus. Rechts dürfen mehrere Pfeile ankommen.','In una funzione da ogni numero a sinistra parte esattamente una freccia. A destra possono arrivarne più di una.','In a function exactly one arrow leaves each number on the left. Several arrows may arrive at a number on the right.'],
+ p2a:['Setzen Sie die Zahl mit Klammern ein. Das Quadrat einer negativen Zahl ist positiv.','Sostituisca il numero tra parentesi. Il quadrato di un numero negativo è positivo.','Substitute the number in brackets. The square of a negative number is positive.'],
+ p2b:['Hier ist das Resultat gegeben und x gesucht: Lösen Sie die Gleichung.','Qui il risultato è dato e si cerca x: risolva l’equazione.','Here the result is given and x is wanted: solve the equation.'],
+ p2c:['In der Klammer steht x. Dort beginnt der Pfeil.','Tra parentesi c’è x. La freccia parte da lì.','The number in the brackets is x. The arrow starts there.'],
+ p3a:['Berechnen Sie zu jedem x den Wert f(x). Der Punkt hat die Koordinaten (x; f(x)).','Calcoli f(x) per ogni x. Il punto ha coordinate (x; f(x)).','Work out f(x) for each x. The point has coordinates (x; f(x)).'],
+ p3b:['Setzen Sie die erste Koordinate für x ein. Kommt die zweite Koordinate heraus?','Sostituisca la prima coordinata a x. Si ottiene la seconda?','Substitute the first coordinate for x. Do you get the second one?'],
+ p3c:['Lesen Sie zu jedem x links die Höhe des Graphen ab.','Per ogni x a sinistra legga l’altezza del grafico.','For each x on the left, read off the height of the graph.'],
+ p4a:['Gehen Sie auf der x-Achse zu dieser Zahl, dann senkrecht zum Graphen und lesen Sie y ab.','Vada a questo numero sull’asse x, poi in verticale fino al grafico e legga y.','Go to this number on the x-axis, then vertically to the graph, and read off y.'],
+ p4b:['Gesucht sind alle Punkte des Graphen auf dieser Höhe. Lesen Sie ihre x-Werte ab.','Si cercano tutti i punti del grafico a questa altezza. Legga i loro valori x.','You want all points of the graph at this height. Read off their x-values.'],
+ p4c:['Vergleichen Sie die Höhe des Graphen an den drei Stellen.','Confronti l’altezza del grafico nei tre punti.','Compare the height of the graph at the three places.'],
+ p5b:['Testen Sie 0, 1 und 2. Wie stark ändert sich das Resultat jeweils? Ergeben 2 und −2 dasselbe?','Provate 0, 1 e 2. Di quanto cambia ogni volta il risultato? 2 e −2 danno lo stesso valore?','Try 0, 1 and 2. How much does the result change each time? Do 2 and −2 give the same?'],
+ p5c:['Setzen Sie die Zahl in Ihre Regel ein.','Sostituite il numero nella vostra regola.','Substitute the number into your rule.']};
+HINT.p1b=HINT.p1c=HINT.p1a;
+
+/* ---------- Regeln lesen: + − · / ^, Klammern, 2x, x² ---------- */
+function rule(src){let s=String(src).toLowerCase().replace(/\s/g,'').replace(/^(f\(x\)|y)=/,'').replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3'),i=0;
+ const sum=()=>{let a=prod();while(s[i]==='+'||s[i]==='-'){const o=s[i++],l=a,r=prod();a=o==='+'?x=>l(x)+r(x):x=>l(x)-r(x)}return a};
+ const prod=()=>{let a=un();for(;;){const c=s[i],l=a;if(c==='*'||c==='/'){i++;const r=un();a=c==='*'?x=>l(x)*r(x):x=>l(x)/r(x)}else if(c==='('||c==='x'||/[0-9.]/.test(c||'')){const r=pow();a=x=>l(x)*r(x)}else return a}};
+ const un=()=>{if(s[i]==='-'){i++;const a=un();return x=>-a(x)}if(s[i]==='+'){i++;return un()}return pow()};
+ const pow=()=>{const b=atom();if(s[i]==='^'){i++;const e=un();return x=>Math.pow(b(x),e(x))}return b};
+ const atom=()=>{if(s[i]==='('){i++;const a=sum();if(s[i++]!==')')throw 0;return a}if(s[i]==='x'){i++;return x=>x}const q=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));if(!q)throw 0;i+=q[0].length;const v=+q[0];return()=>v};
+ const f=sum();if(i<s.length)throw 0;return f}
+
+/* ---------- Aufgaben erzeugen ---------- */
+const ints=(a,b)=>[...Array(b-a+1)].map((_,i)=>a+i);
+const some=(r,A,n)=>shuffle(A,r).slice(0,n);
+const asc=A=>A.slice().sort((a,b)=>a-b);
+/* Pfeildiagramm mit n Zahlen links; dbl: eine Zahl erhält zwei Pfeile; join: zwei Zahlen zeigen auf dieselbe */
+function dia(r,n,dbl,join){const L=asc(some(r,ints(-3,6),n)),R=asc(some(r,ints(-5,9),n));const ys=shuffle(R,r);const E=L.map((x,i)=>[x,ys[i]]);
+ let bad=null;const idx=shuffle(ints(0,n-1),r);
+ if(join)E[idx[0]][1]=E[idx[1]][1];
+ if(dbl){const k=idx[join?2%n:0];bad=L[k];const free=R.filter(y=>y!==E[k][1]&&!E.some(e=>e[1]===y));E.push([bad,free.length?free[0]:R.find(y=>y!==E[k][1])])}
+ return{L,R:R.filter(y=>E.some(e=>e[1]===y)),E,bad}}
+/* Graph durch Gitterpunkte; die Höhe k wird nur in Gitterpunkten erreicht */
+function curve(r,nmin,nmax){for(let n=0;n<4000;n++){const Y=[ri(r,-4,4)];let ok=true;while(Y.length<11){const d=nz(r,-3,3),y=Y[Y.length-1]+d;if(Math.abs(y)>5){ok=false;break}Y.push(y)}if(!ok)continue;
+  const turns=Y.filter((y,i)=>i>0&&i<10&&(Y[i+1]-y)*(y-Y[i-1])<0).length;if(turns>3||turns<2)continue;
+  for(const k of shuffle([-3,-2,-1,1,2,3],r)){const S=ints(-5,5).filter((x,i)=>Y[i]===k);if(S.length<nmin||S.length>nmax)continue;if(Y.some((y,i)=>i<10&&(y-k)*(Y[i+1]-k)<0))continue;return{Y,k,S}}}
+ return{Y:[-3,-1,2,4,2,1,-1,-2,1,2,4],k:2,S:[-3,-1,4]}}
+const at=(C,x)=>C.Y[x+5];
+const sg=(n,first)=>(n<0?'−':first?'':'+')+Math.abs(n);
+const RULES=[[2,-1],[3,1],[-2,3],[2,5],[3,-4],[-1,6],[4,-3],[-3,2],[5,-2],[-2,-1]].map(([a,b])=>({f:x=>a*x+b,tex:polyT([[a,1],[b,0]])})).concat([-3,2,5,-6,1].map(c=>({f:x=>x*x+c,tex:polyT([[1,2],[c,0]])})));
+function ctx(seed,g,p,v){const r=rng(seed*7919+g*104729+p*15485863+v*32452843+17);r();r();
+ if(p===1){const D=[dia(r,3,false,true),dia(r,3,true,false),r()<.5?dia(r,3,false,false):dia(r,3,true,false)];return{D:shuffle(D,r),B:dia(r,4,true,true)}}
+ if(p===2){const b=nz(r,-5,5),x0=ri(r,-4,-1),a=ri(r,2,5),c=nz(r,-9,9);let x1=nz(r,-4,7);if(a*x1+c===0)x1=x1===7?6:x1===-1?1:x1+1;const q=some(r,ints(-4,9),3);return{b,x0,a,c,x1,q}}
+ if(p===3){const quad=r()<.6;let f,tex;if(quad){const c=pick(r,[-4,-3,-2,-1,1,2]);f=x=>x*x+c;tex=polyT([[1,2],[c,0]])}else{const a=pick(r,[2,-2]),b=pick(r,[-1,1,2]);f=x=>a*x+b;tex=polyT([[a,1],[b,0]])}
+  const X=asc(some(r,[-2,-1,0,1,2],3));const PX=some(r,[-4,-3,3,4,5,-5],3),nOk=ri(r,1,2);const P=shuffle(PX.map((x,i)=>{const y=f(x);return{x,y:i<nOk?y:y+pick(r,[-2,-1,1,2]),ok:i<nOk}}),r);
+  const LX=[-1,0,2];const mk=(d1,d2)=>LX.map(x=>[x,f(x)+(x===-1?d1:x===2?d2:0)]);const e=pick(r,[1,2,-1,-2]),h=pick(r,[1,2,-1,-2]);
+  const V=shuffle([[0,0],[e,0],[0,h]].map(([a,b],i)=>{const E=mk(a,b);return{L:LX,R:asc([...new Set(E.map(q=>q[1]))]),E,ok:!i}}),r);return{f,tex,X,P,V}}
+ if(p===4){const C=curve(r,2,3);const x0=pick(r,ints(-4,4).filter(x=>x&&at(C,x)!==C.k));const o=[];for(const x of shuffle(ints(-5,5),r))if(o.length<3&&!o.some(y=>at(C,y)===at(C,x)))o.push(x);return{C,x0,o}}
+ if(p===5){const R=shuffle(RULES,rng(seed*31+5))[g%RULES.length];return{R}}
+ const C=curve(r,2,3),L=asc(some(r,ints(-3,7),5)),R=asc(some(r,ints(-4,9),3)),w=pick(r,[0,1,2]),o=[0,1,2].filter(i=>i!==w),T=shuffle([w,w,w,...o],r);
+ return{C,D:{L,R,E:L.map((x,i)=>[x,R[T[i]]])},win:R[w],b:nz(r,-5,5),x0:ri(r,-4,-1)}}
+function task(seed,g,type,v){const fin=type[0]==='f',p=fin?9:+type[1];const c=ctx(seed,fin?99:g,p,p===5?0:v);const o={type,c,v,hint:HINT[type]?HINT[type][li()]:'',fixed:type==='p5a'||type==='p5b'};
+ if(type==='p2a')o.ans=c.x0*c.x0+c.b*c.x0;if(type==='p2b')o.ans=c.x1;if(type==='p4a')o.ans=at(c.C,c.x0);
+ if(type==='p5c'){o.x=[10,20,-10,12,15][v%5];o.ans=c.R.f(o.x)}
+ if(type==='f1')o.ans=c.win;if(type==='f2')o.ans=c.x0*c.x0+c.b*c.x0;if(type==='f3')o.ans=Math.max(...c.C.S);return o}
+
+/* ---------- Figuren ---------- */
+let uid=0;
+function diaSVG(D,o){o=o||{};const n=Math.max(D.L.length,D.R.length),H=Math.max(150,n*46+28),W=o.w||150,lx=W*.2,rx=W*.8,id='m'+(++uid),py=(i,k)=>H/2+(i-(k-1)/2)*Math.min(46,(H-44)/Math.max(1,k-1||1));
+ const pos={};D.L.forEach((x,i)=>pos['l'+x]=py(i,D.L.length));D.R.forEach((y,i)=>pos['r'+y]=py(i,D.R.length));
+ return'<svg class="dia" viewBox="0 0 '+W+' '+H+'"><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1d2433"/></marker></defs>'
+ +[lx,rx].map(x=>'<ellipse cx="'+x+'" cy="'+H/2+'" rx="'+Math.min(30,W*.16)+'" ry="'+(H/2-3)+'" fill="#f4f7fc" stroke="#4a78c2" stroke-width="1.5"/>').join('')
+ +D.E.map((e,i)=>{const a='x1="'+(lx+17)+'" y1="'+pos['l'+e[0]]+'" x2="'+(rx-17)+'" y2="'+pos['r'+e[1]]+'"';return'<g data-e="'+i+'"><line '+a+' stroke="#1d2433" stroke-width="2" marker-end="url(#'+id+')"/>'+(o.tapE?'<line '+a+' stroke="transparent" stroke-width="20"/>':'')+'</g>'}).join('')
+ +[['l',D.L,lx],['r',D.R,rx]].map(([s,A,x])=>A.map(v=>'<g data-'+s+'="'+v+'"><circle cx="'+x+'" cy="'+pos[s+v]+'" r="19" fill="transparent"/><text x="'+x+'" y="'+(pos[s+v]+7)+'" text-anchor="middle" font-size="21">'+m(v)+'</text></g>').join('')).join('')+'</svg>'}
+/* Koordinatensystem: 1 Häuschen = 1 auf beiden Achsen */
+function gridSVG(y0,y1,o){const u=30,X=x=>(x+5.6)*u,Y=y=>(y1+.9-y)*u,W=11.4*u,H=(y1-y0+1.5)*u;let h='<svg class="cs" viewBox="0 0 '+W+' '+H+'">';
+ for(let i=-5;i<=5;i++)h+='<path d="M'+X(i)+' '+Y(y0)+'V'+Y(y1)+'" stroke="#bcc8d8"/>';for(let j=y0;j<=y1;j++)h+='<path d="M'+X(-5)+' '+Y(j)+'H'+X(5)+'" stroke="#bcc8d8"/>';
+ h+='<path d="M'+X(-5)+' '+Y(0)+'H'+X(5.4)+'M'+X(0)+' '+Y(y0)+'V'+Y(y1+.5)+'" stroke="#1d2433" stroke-width="2"/><path d="M'+X(5.6)+' '+Y(0)+'l-10 -5v10zM'+X(0)+' '+Y(y1+.75)+'l-5 10h10z" fill="#1d2433"/>';
+ const hl='paint-order="stroke" stroke="#fff" stroke-width="4" font-size="15"';
+ for(let i=-5;i<=5;i++)if(i)h+='<text x="'+X(i)+'" y="'+(Y(0)+17)+'" text-anchor="middle" '+hl+'>'+m(i)+'</text>';for(let j=y0;j<=y1;j++)if(j)h+='<text x="'+(X(0)-6)+'" y="'+(Y(j)+5)+'" text-anchor="end" '+hl+'>'+m(j)+'</text>';
+ h+='<text x="'+X(5.3)+'" y="'+(Y(0)-9)+'" font-style="italic" font-size="18">x</text><text x="'+(X(0)+9)+'" y="'+(Y(y1)-4)+'" font-style="italic" font-size="18">y</text>';
+ if(o.Y){const d=o.Y.slice(1).map((y,i)=>y-o.Y[i]),s=o.Y.map((_,i)=>i===0?d[0]:i===10?d[9]:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));let p='M'+X(-5)+' '+Y(o.Y[0]);for(let i=0;i<10;i++)p+='C'+X(-5+i+1/3)+' '+Y(o.Y[i]+s[i]/3)+' '+X(-5+i+2/3)+' '+Y(o.Y[i+1]-s[i+1]/3)+' '+X(-4+i)+' '+Y(o.Y[i+1]);h+='<path d="'+p+'" fill="none" stroke="#1f3a93" stroke-width="3.5"/>'}
+ if(o.f){let p='',on=false;for(let x=-5;x<=5.001;x+=.05){const y=o.f(x);if(y>=y0&&y<=y1){p+=(on?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);on=true}else on=false}h+='<path d="'+p+'" fill="none" stroke="#1f3a93" stroke-width="3.5"/>'}
+ return h+'<g class="pts"></g></svg>'}
+const MACH='<svg class="mach" viewBox="0 0 330 150"><g class="mb"><path d="M62 24H140L116 50V62H86V50Z" fill="#8fa3b8"/><rect x="57" y="18" width="88" height="8" rx="4" fill="#b5c3d1"/><rect x="40" y="58" width="190" height="80" rx="12" fill="#4a78c2"/><path d="M196 58H218Q230 58 230 70V126Q230 138 218 138H196Z" fill="#2f5a9e"/><rect x="62" y="69" width="78" height="58" rx="8" fill="#fff"/><text x="100" y="111" font-size="42" font-style="italic" text-anchor="middle" fill="#2f5a9e">f</text><circle cx="168" cy="84" r="9" fill="#fff"/><circle cx="168" cy="112" r="7" fill="#ffd34d"/><rect x="226" y="88" width="36" height="28" fill="#8fa3b8"/><rect x="258" y="83" width="7" height="38" rx="3" fill="#b5c3d1"/></g><text class="mi" x="101" y="14" font-size="22" text-anchor="middle"></text><text class="mo" x="298" y="110" font-size="28" font-weight="700" text-anchor="middle"></text></svg>';
+
+/* ---------- Aufgabe anzeigen. api: ok(), bad(text), store (Werte der Maschine), save() ---------- */
+const fx=x=>'f('+x+')';const k=s=>K(s);
+function ui(el,T,api){const c=T.c,y=T.type;const q={p2a:()=>k(fx(c.x0)),p2b:()=>k('f(x)='+(c.a*c.x1+c.c)),p2c:()=>k(fx(c.q[0])+'='+c.q[1]),p3a:()=>k('x='+c.X[0])+', '+k('x='+c.X[1])+' '+t('and')+' '+k('x='+c.X[2]),p4a:()=>k(fx(c.x0)),p4b:()=>k('f(x)='+c.C.k),p5c:()=>k(fx(T.x)),f2:()=>k(fx(c.x0)),f3:()=>k('f(x)='+c.C.k)}[y];
+ el.innerHTML='<p class="ask">'+t(y,q?q():'')+'</p><div class="wk"></div>';const w=el.querySelector('.wk');const add=h=>{const d=document.createElement('div');d.innerHTML=h;w.appendChild(d);return d};
+ const all=(s,f)=>w.querySelectorAll(s).forEach(f);const tex=s=>add('<div class="tex">'+K(s,true)+'</div>');
+ const check=f=>{const b=document.createElement('button');b.className='pri chk';b.textContent=L('check');w.appendChild(b);b.onclick=()=>{if(!b.disabled)f(b)};return b};
+ const verdict=ok=>ok?api.ok():api.bad();
+ const numIn=()=>{const d=add('<input class="ai" inputmode="none" autocomplete="off" aria-label="'+L('res')+'" placeholder="'+L('res')+'"><div class="pad p3">'+['7','8','9','4','5','6','1','2','3','−','0','⌫'].map(x=>'<button data-k="'+x+'">'+x+'</button>').join('')+'</div>');const inp=d.querySelector('input');
+  d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const x=b.dataset.k;inp.value=x==='⌫'?inp.value.slice(0,-1):inp.value+x});
+  const go=()=>{const v=parseAns(inp.value);if(typeof v!=='number'||isNaN(v))return api.note(THEME.invalid[LANG]||THEME.invalid.de);verdict(same(v,T.ans))};const b=check(go);inp.onkeydown=e=>{if(e.key==='Enter')b.click()}};
+ const multi=(sel,good)=>{const S=new Set();all(sel,(b,i)=>b.onclick=()=>{S.has(i)?S.delete(i):S.add(i);b.classList.toggle('on',S.has(i));b.setAttribute('aria-pressed',S.has(i))});check(()=>{if(!S.size)return;verdict(good.every((g,i)=>!!g===S.has(i)))})};
+ const log=()=>'<div class="mlog">'+(api.store.log||[]).map(a=>'<span>'+k(fx(a[0])+'='+a[1])+'</span>').join('')+'</div>';
+ const machine=cb=>{const d=add(MACH+'<div class="mk">'+ints(-5,5).map(x=>'<button data-x="'+x+'">'+m(x)+'</button>').join('')+'</div><div class="lg">'+log()+'</div>');let busy=false;const sv=d.querySelector('svg'),mi=d.querySelector('.mi'),mo=d.querySelector('.mo');
+  d.querySelectorAll('.mk button').forEach(b=>b.onclick=()=>{if(busy)return;busy=true;const x=+b.dataset.x,v=c.R.f(x);mi.textContent=m(x);mo.textContent='';sv.classList.add('run');setTimeout(()=>{busy=false;sv.classList.remove('run');mi.textContent='';mo.textContent=m(v);const G=api.store.log=api.store.log||[];if(!G.some(a=>a[0]===x))G.push([x,v]);api.save();d.querySelector('.lg').innerHTML=log();cb&&cb(G)},650)})};
+ switch(y){
+ case'p1a':add('<div class="opts">'+c.D.map((D,i)=>'<button class="op3" aria-pressed="false" aria-label="'+'ABC'[i]+'"><b>'+'ABC'[i]+'</b>'+diaSVG(D)+'</button>').join('')+'</div>');multi('.op3',c.D.map(D=>D.bad===null));break;
+ case'p1b':case'p1c':{const E=y==='p1c';add('<div class="one">'+diaSVG(c.B,{w:300,tapE:E})+'</div>');let s=null;all(E?'[data-e]':'[data-l]',g=>{g.classList.add('tap');g.onclick=()=>{all('.sel1',z=>z.classList.remove('sel1'));g.classList.add('sel1');s=+(E?g.dataset.e:g.dataset.l)}});check(()=>{if(s===null)return;verdict(E?c.B.E[s][0]===c.B.bad:s===c.B.bad)});break}
+ case'p2a':tex('f(x)='+polyT([[1,2],[c.b,1]]));numIn();break;
+ case'f2':tex('f(x)='+polyT([[1,2],[c.b,1]]));numIn();break;
+ case'p2b':tex('f(x)='+polyT([[c.a,1],[c.c,0]]));numIn();break;
+ case'p2c':{const A=asc(c.q),D={L:A,R:A,E:[]};const d=add('<div class="one"></div>').firstChild;let l=null,r=null;const dr=()=>{D.E=l!==null&&r!==null?[[l,r]]:[];d.innerHTML=diaSVG(D,{w:300});d.querySelectorAll('[data-l],[data-r]').forEach(g=>{g.classList.add('tap');const s=g.dataset.l!==undefined?'l':'r',v=+(g.dataset.l??g.dataset.r);if((s==='l'?l:r)===v)g.classList.add('sel1');g.onclick=()=>{if(s==='l'){l=v;r=null}else if(l!==null)r=v;dr()}})};dr();check(()=>{if(r===null)return;verdict(l===c.q[0]&&r===c.q[1])});break}
+ case'p3a':{tex('f(x)='+c.tex);const d=add(gridSVG(-5,7,{}));const sv=d.querySelector('svg'),P=new Map();const dr=()=>sv.querySelector('.pts').innerHTML=[...P.values()].map(p=>'<circle cx="'+(p[0]+5.6)*30+'" cy="'+(7.9-p[1])*30+'" r="7" fill="#c0392b" stroke="#fff" stroke-width="1.5"/>').join('');
+  sv.classList.add('tapg');sv.onclick=e=>{const b=sv.getBoundingClientRect(),s=b.width/342,x=Math.round((e.clientX-b.left)/s/30-5.6),yy=Math.round(7.9-(e.clientY-b.top)/s/30);if(Math.abs(x)>5||yy<-5||yy>7)return;const id=x+';'+yy;P.has(id)?P.delete(id):P.set(id,[x,yy]);dr()};
+  check(()=>{if(!P.size)return;verdict(P.size===3&&c.X.every(x=>P.has(x+';'+c.f(x))))});break}
+ case'p3b':tex('f(x)='+c.tex);add('<div class="opts">'+c.P.map((p,i)=>'<button class="opt" aria-pressed="false">'+K('ABC'[i]+'('+p.x+';\\,'+p.y+')')+'</button>').join('')+'</div>');multi('.opt',c.P.map(p=>p.ok));break;
+ case'p3c':{add(gridSVG(-5,7,{f:c.f}));add('<div class="opts">'+c.V.map((D,i)=>'<button class="op3" aria-pressed="false" aria-label="'+'ABC'[i]+'"><b>'+'ABC'[i]+'</b>'+diaSVG(D)+'</button>').join('')+'</div>');let s=-1;all('.op3',(b,i)=>b.onclick=()=>{s=i;all('.op3',(z,j)=>{z.classList.toggle('on',j===i);z.setAttribute('aria-pressed',j===i)})});check(()=>{if(s>=0)verdict(c.V[s].ok)});break}
+ case'p4a':case'f3':add(gridSVG(-5,5,{Y:c.C.Y}));numIn();break;
+ case'p4b':add(gridSVG(-5,5,{Y:c.C.Y}));add('<div class="mk">'+ints(-5,5).map(x=>'<button class="nx" aria-pressed="false">'+m(x)+'</button>').join('')+'</div>');multi('.nx',c.C.Y.map(v=>v===c.C.k));break;
+ case'p4c':{add(gridSVG(-5,5,{Y:c.C.Y}));add('<div class="opts">'+c.o.map(x=>'<button class="opt">'+k(fx(x))+' <i class="rk"></i></button>').join('')+'</div>');let S=[];const B=[...w.querySelectorAll('.opt')];B.forEach((b,i)=>b.onclick=()=>{S.includes(i)?S=S.slice(0,S.indexOf(i)):S.push(i);B.forEach((z,j)=>{z.classList.toggle('on',S.includes(j));z.querySelector('.rk').textContent=S.includes(j)?S.indexOf(j)+1+'.':''})});check(()=>{if(S.length<3)return;const v=S.map(i=>at(c.C,c.o[i]));verdict(v[0]<v[1]&&v[1]<v[2])});break}
+ case'p5a':{let d=false;machine(G=>{if(G.length>=3&&!d){d=true;setTimeout(api.ok,900)}});if((api.store.log||[]).length>=3)setTimeout(api.ok,300);break}
+ case'p5b':{machine();const d=add('<label class="rl">'+k('f(x)=')+' <input class="ai" inputmode="none" autocomplete="off" aria-label="f(x)"></label><div class="pad p5">'+['7','8','9','x','²','4','5','6','+','−','1','2','3','(',')','0','·','/','⌫'].map(x=>'<button data-k="'+x+'">'+x+'</button>').join('')+'</div>'),inp=d.querySelector('input');
+  d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const x=b.dataset.k;inp.value=x==='⌫'?inp.value.slice(0,-1):inp.value+x});
+  const b=check(()=>{const G=api.store.log||[];if(G.length<3)return api.note(t('more'));let f;try{f=rule(inp.value)}catch(e){return api.note(t('norule'))}
+   const no=G.find(a=>!same(f(a[0]),a[1]));if(no)return api.bad(t('nofit',k(fx(no[0])+'='+no[1])));if(![...ints(-6,6),.5,2.7,11].every(x=>same(f(x),c.R.f(x))))return api.bad(t('fitall'));api.ok()});inp.onkeydown=e=>{if(e.key==='Enter')b.click()};break}
+ case'p5c':tex('f(x)='+c.R.tex);add(log());numIn();break;
+ case'f1':add('<div class="one">'+diaSVG(c.D,{w:300})+'</div>');numIn();break}}
+
+registerTheme({pos:3,id:'funktionen',paint:true,k:15,finale:['f1','f2','f3'],
+ name:{de:'Funktionen (Gruppen malen ein Gemälde)',it:'Funzioni (i gruppi colorano un dipinto)',en:'Functions (groups colour a painting)'},
+ icon:'f(x)',types:TYPES,order:TYPES,groups:{},labels:{},
+ posts:[['Pfeildiagramm','Diagramma a frecce','Arrow diagram'],['Funktionsnotation','Notazione f(x)','Function notation'],['Vom Term zum Graphen','Dal termine al grafico','From rule to graph'],['Graph lesen','Leggere il grafico','Reading the graph'],['Geheime Maschine','Macchina segreta','Secret machine']],
+ task,ui,hints:{},
+ invalid:{de:'Bitte eine Zahl eingeben.',it:'Inserisca un numero.',en:'Please enter a number.'}});
+})();
+
 /* ============ Thema: Grenzwerte an einer Stelle ============
    Antworten: Zahl, ±∞ oder «n. e.» (existiert nicht, intern 'ne').
    Rechenweg gemäss Unterricht: bei 0/0 zuerst faktorisieren und alle gemeinsamen Faktoren kürzen,

@@ -2,7 +2,7 @@
 let COLS=8,ROWS=6,NT=COLS*ROWS,NA=NT,TSEL=null;/* NA = zugeteilte Kacheln, Rest = Bonus */
 const MAXT=200;
 function gridFor(T){let best=null;for(let r=1;r<=16;r++){const c=Math.ceil(T/r);if(c>20)continue;const w=c*r-T,sc=Math.abs(Math.log((c/r)/(4/3)))*3+w/T;if(!best||sc<best.sc)best={c,r,sc}}return best}
-function setGeom(st){setTheme(st&&st.theme);if(st&&st.k&&Array.isArray(st.types)&&st.types.length){const T=Math.min(MAXT,st.names.length*st.k);const g=gridFor(T);COLS=g.c;ROWS=g.r;NT=COLS*ROWS;NA=T;TSEL=st.types.filter(x=>allT().includes(x));if(!TSEL.length)TSEL=THEME.types.slice()}
+function setGeom(st){setTheme(st&&st.theme);if(THEME.paint){COLS=4;ROWS=3;NA=st.names.length*THEME.k;NT=NA+THEME.finale.length;TSEL=THEME.types.slice();return}if(st&&st.k&&Array.isArray(st.types)&&st.types.length){const T=Math.min(MAXT,st.names.length*st.k);const g=gridFor(T);COLS=g.c;ROWS=g.r;NT=COLS*ROWS;NA=T;TSEL=st.types.filter(x=>allT().includes(x));if(!TSEL.length)TSEL=THEME.types.slice()}
  else{COLS=8;ROWS=6;NT=48;NA=48;TSEL=null}}
 const tilesOf=st=>{const a=[COLS,ROWS,NT,NA,TSEL,THEME];setGeom(st);const n=NT;[COLS,ROWS,NT,NA,TSEL,THEME]=a;return n};
 const $=id=>document.getElementById(id);
@@ -145,7 +145,7 @@ const bindSwitch=re=>document.querySelectorAll('.lsb').forEach(b=>b.onclick=()=>
 function viewStart(){document.body.classList.add('thm');document.documentElement.lang=ULANG;const R=savedRounds();$('app').innerHTML=`<div class="center card">${langSwitch()}<div class="logo">${logoSVG()}</div><h1>Mathe-Puzzle</h1>
  <p>${U('sub')}</p>
  <button id="tb" class="pri">${U('create')}</button>
- ${R.length?'<h2 style="margin-top:22px">'+U('saved')+'</h2><div class="rounds">'+R.map(({id,st})=>{const n=Object.keys(st.solved||{}).length;return'<div class="rnd"><div><b>'+esc(st.title||U('round')+' '+id)+'</b><br><span class="small">'+esc(st.klasse||'')+(st.created?' · '+new Date(st.created).toLocaleDateString('de-CH'):'')+' · '+n+'/'+tilesOf(st)+' '+U('tiles')+' · '+esc(tName(st.theme,ULANG))+' · '+((st.lang||'de').toUpperCase())+' · '+U('code')+' '+esc(id)+'</span></div><span><button class="op" data-id="'+id+'">'+U('open')+'</button> <button class="del" data-id="'+id+'" title="'+U('delt')+'">✕</button></span></div>'}).join('')+'</div>':''}
+ ${R.length?'<h2 style="margin-top:22px">'+U('saved')+'</h2><div class="rounds">'+R.map(({id,st})=>{const n=Object.keys(st.solved||{}).length;return'<div class="rnd"><div><b>'+esc(st.title||U('round')+' '+id)+'</b><br><span class="small">'+esc(st.klasse||'')+(st.created?' · '+new Date(st.created).toLocaleDateString('de-CH'):'')+' · '+n+'/'+tilesOf(st)+' '+U('tiles')+' · '+esc(tName(st.theme,ULANG))+' · '+((st.lang||'de').toUpperCase())+' · '+U('code')+' '+esc(id)+(st.pin?' · '+PT('pin',ULANG)+' '+esc(st.pin):'')+'</span></div><span><button class="op" data-id="'+id+'">'+U('open')+'</button> <button class="del" data-id="'+id+'" title="'+U('delt')+'">✕</button></span></div>'}).join('')+'</div>':''}
  ${ONLINE?'':'<p class="warn">'+U('demo')+'</p>'}
  <p class="small" style="margin-top:18px">${U('author')}: Amedeo Primo · ${U('made')} · 2027</p></div>`;
  bindSwitch(viewStart);$('tb').onclick=viewCreate;
@@ -155,16 +155,17 @@ function viewCreate(){let thId=THEMES[localStorage.getItem('gwp-theme')]?localSt
  const loadSel=()=>{const sv=LS.get('gwp-types-'+thId)||(thId==='liminf'?LS.get('gwp-types'):null);return(sv||THEME.order).filter(t=>THEME.order.includes(t))};let selOrder=loadSel();document.body.classList.add('thm');document.documentElement.lang=ULANG;let pick=null;$('app').innerHTML=`<div class="center card wide"><div class="logo sm">${logoSVG()}</div><h1>${U('newr')}</h1>
  <div class="row"><label>${U('rlang')} <select id="lg">${LANGS.map(l=>'<option value="'+l[0]+'"'+(l[0]===ULANG?' selected':'')+'>'+l[1]+'</option>').join('')}</select></label></div>
  <div class="row"><label style="flex:1">${U('rname')} <input id="rt" placeholder="${U('rph')}" style="width:100%"></label><label>${U('klasse')} <input id="kl" value="5b" style="width:6em"></label></div>
- <p>${U('names')}</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
+ <div id="gbox" class="row" hidden><label>${PT('ng',ULANG)} <input id="ng" type="number" min="1" max="13" value="8" style="width:5em"></label><label>${PT('pinl',ULANG)} <input id="pin" inputmode="numeric" maxlength="6" value="${1000+Math.floor(Math.random()*9000)}" style="width:6em"></label></div>
+ <p id="nmp">${U('names')}</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
  <p class="small">${U('info')}</p>
  <h2>${U('theme')}</h2>
  <div class="themes">${Object.values(THEMES).sort((x,y)=>(x.pos||99)-(y.pos||99)).map(t=>'<button class="thb'+(t.id===thId?' on':'')+'" data-t="'+t.id+'" aria-pressed="'+(t.id===thId)+'"><span class="thi">'+K(t.icon||'')+'</span><span>'+esc(t.name[ULANG]||t.name.de)+'</span></button>').join('')}</div>
- <h2>${U('set')}</h2>
+ <div id="pbox" hidden></div><div id="setbox"><h2>${U('set')}</h2>
  <div class="row" style="align-items:center"><label>${U('per')} <input id="kk" type="number" min="1" max="12" step="1" value="${localStorage.getItem('gwp-k')||3}" style="width:5em"></label></div>
  <p class="small" id="calc" aria-live="polite"></p>
  <p style="margin-bottom:4px"><b>${U('types')}</b> <button class="tq" data-v="1">${U('all')}</button> <button class="tq" data-v="0">${U('none')}</button></p>
  <div class="types" id="tybox"></div>
- <p class="small">${U('fair')}</p>
+ <p class="small">${U('fair')}</p></div>
  <h2>${U('img')}</h2>
  <div class="cats">${CATS.map((c,i)=>'<button class="cat'+(i?'':' on')+'" data-q="'+esc(c[1])+'">'+esc(UI[ULANG].cats[i]||c[0])+'</button>').join('')}</div>
  <div class="row"><input id="sq" placeholder="${U('sph')}"><button id="sb">${U('search')}</button><button id="rnd">${U('rand')}</button></div>
@@ -188,13 +189,19 @@ function viewCreate(){let thId=THEMES[localStorage.getItem('gwp-theme')]?localSt
  const calc=()=>{const N=names().length,k=kv();if(!N){$('calc').textContent='';return}const T=N*k;if(T>MAXT){$('calc').innerHTML='<span class="err">'+U('errmax',{M:MAXT})+'</span>';return}const g=gridFor(T),b=g.c*g.r-T;const m=tsel().length;$('calc').textContent=U('calc',{N,k,T,c:g.c,r:g.r})+(b?U('calcb',{b}):'')+(m>k?U('few',{m,k}):'')};
  $('nm').oninput=calc;$('kk').oninput=calc;calc();
  document.querySelectorAll('.tq').forEach(b=>b.onclick=()=>{selOrder=b.dataset.v==='1'?THEME.order.slice():[];document.querySelectorAll('.ty input').forEach(i=>i.checked=b.dataset.v==='1');numb();calc()});
- const renderTypes=()=>{const li={de:0,it:1,en:2}[ULANG];$('tybox').innerHTML=THEME.order.map(t=>{const lb=THEME.labels[t];return'<label class="ty"><input type="checkbox" value="'+t+'"'+(selOrder.includes(t)?' checked':'')+'><b class="tyn"></b><span class="tyl">'+esc(lb[li]||lb[0])+'</span><span class="tyx">'+K(lb[3]||'')+'</span></label>'}).join('');
+ const renderTypes=()=>{if(THEME.paint)return;const li={de:0,it:1,en:2}[ULANG];$('tybox').innerHTML=THEME.order.map(t=>{const lb=THEME.labels[t];return'<label class="ty"><input type="checkbox" value="'+t+'"'+(selOrder.includes(t)?' checked':'')+'><b class="tyn"></b><span class="tyl">'+esc(lb[li]||lb[0])+'</span><span class="tyx">'+K(lb[3]||'')+'</span></label>'}).join('');
   document.querySelectorAll('.ty input').forEach(i=>i.onchange=()=>{selOrder=selOrder.filter(x=>x!==i.value);if(i.checked)selOrder.push(i.value);numb();calc()});numb();calc()};
  document.querySelectorAll('.thb').forEach(b=>b.onclick=()=>{thId=b.dataset.t;setTheme(thId);selOrder=loadSel();document.querySelectorAll('.thb').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});renderTypes()});
- renderTypes();
+ let auto=false;
+ const groupNames=()=>{const n=Math.max(1,Math.min(13,parseInt($('ng').value,10)||1));$('nm').value=[...Array(n)].map((_,i)=>PT('grp',$('lg').value)+' '+(i+1)).join('\n');auto=true;paintInfo()};
+ const paintInfo=()=>{if(!THEME.paint)return;const i={de:0,it:1,en:2}[ULANG],N=names().length;$('pbox').innerHTML='<h2>'+U('set')+'</h2><ol>'+THEME.posts.map(p=>'<li>'+esc(p[i])+'</li>').join('')+'</ol><p class="small">'+PT('pinfo',ULANG,{N,T:N*THEME.k})+'</p><p class="small">'+PT('pick',ULANG)+'</p>'};
+ const mode=()=>{const P=!!THEME.paint;$('gbox').hidden=!P;$('pbox').hidden=!P;$('setbox').hidden=P;$('nmp').textContent=P?PT('gnames',ULANG):U('names');if(P){if(!$('nm').value.trim()||auto)groupNames()}else if(auto){$('nm').value='';auto=false;calc()}paintInfo()};
+ $('ng').oninput=groupNames;$('lg').addEventListener('change',()=>{if(auto)groupNames()});$('nm').addEventListener('input',()=>{auto=false;paintInfo()});
+ document.querySelectorAll('.thb').forEach(b=>b.addEventListener('click',mode));
+ renderTypes();mode();
  showSel();search(CATS[0][1]);
- $('go').onclick=()=>{const nm=names(),k=kv(),types=tsel();if(!nm.length){$('err').textContent=U('errn');return}if(!types.length){$('err').textContent=U('errt');return}if(nm.length*k>MAXT){$('err').textContent=U('errmax',{M:MAXT});return}if(!pick){$('err').textContent=U('erri');return}
-  const kl=$('kl').value.trim();const id=newId();localStorage.setItem('gwp-k',k);localStorage.setItem('gwp-theme',thId);LS.set('gwp-types-'+thId,types);LS.set('gwp-state-'+id,{theme:thId,k,types,names:nm,seed:Math.floor(Math.random()*1e6),klasse:kl||U('klasse'),title:$('rt').value.trim()||('Mathe-Puzzle '+kl).trim(),lang:$('lg').value,created:Date.now(),img:pick,solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
+ $('go').onclick=()=>{const P=!!THEME.paint,nm=names(),k=P?THEME.k:kv(),types=P?THEME.types.slice():tsel();if(!nm.length){$('err').textContent=U('errn');return}if(!types.length){$('err').textContent=U('errt');return}if(P&&nm.length>13){$('err').textContent=PT('max',ULANG);return}if(nm.length*k>MAXT){$('err').textContent=U('errmax',{M:MAXT});return}if(!pick){$('err').textContent=U('erri');return}
+  const kl=$('kl').value.trim();const id=newId();if(!P){localStorage.setItem('gwp-k',k);LS.set('gwp-types-'+thId,types)}localStorage.setItem('gwp-theme',thId);LS.set('gwp-state-'+id,{theme:thId,k,types,names:nm,seed:Math.floor(Math.random()*1e6),klasse:kl||U('klasse'),title:$('rt').value.trim()||('Mathe-Puzzle '+kl).trim(),lang:$('lg').value,created:Date.now(),img:pick,...(P?{pin:$('pin').value.trim()}:{}),solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
 /* ---------- Puzzleteile (SVG) ---------- */
 const CS=100;
 function fitName(el,nm){const n=String(nm||'').length||1;el.setAttribute('font-size',Math.min(19,Math.round(88/(n*0.56))))}
@@ -224,7 +231,7 @@ function jigsawSVG(seed,owner){const R=rng(seed*7+13);const H=[],V=[];
  return'<svg viewBox="-2 -2 '+(COLS*CS+4)+' '+(ROWS*CS+4)+'" preserveAspectRatio="none">'+fl+out+'</svg>'}
 /* ---------- Beamer ---------- */
 function viewBeamer(){const st=LS.get('gwp-state-'+ROOM);if(!st){$('app').innerHTML='<div class="center card"><h1>Runde nicht gefunden</h1><p>Diese Runde wurde auf einem anderen Computer erstellt.</p><a href="'+baseURL()+'">Zur Startseite</a></div>';return}
- setGeom(st);const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;
+ setGeom(st);if(THEME.paint)return paintBeamer(st);const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;
  LANG=st.lang||'de';for(const t of bonusOf(st.seed))owner[t]=L('bonus');document.documentElement.lang=LANG;document.body.classList.add('bm');const url=baseURL()+'?r='+ROOM;const T=transport(ROOM);
  $('app').innerHTML=`<div class="beamer"><div class="board" id="board" style="aspect-ratio:${COLS}/${ROWS};flex:none;height:min(calc(100vh - 28px),calc((100vw - 380px) * ${ROWS} / ${COLS}))"><img src="${validImg(st.img)?esc(imgBig(st.img)):imgURL(st)}" data-alt="${esc(imgURL(st))}" alt="" id="bimg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.dataset.alt}"><div id="grid" class="grid"></div><div id="conf"></div><div id="credit">${validImg(st.img)?'<b class="ct">'+esc(st.img.title)+'</b><span>'+esc([st.img.artist,st.img.date].filter(Boolean).join(', '))+'</span><span class="cm">'+esc(L('held'))+' '+esc(museumOf(st.img))+'</span>':''}</div></div>
  <aside><h2>${esc(st.title||'Mathe-Puzzle')} <span id="cs"></span></h2><div id="qr" class="qr"></div><p class="url">${esc(url)}</p><p>${L('code')}: <b class="code">${esc(ROOM)}</b></p>
@@ -257,8 +264,9 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
  const render=()=>{if(st&&st.lang)LANG=st.lang;document.documentElement.lang=LANG;document.querySelectorAll('.task[data-t] .ai').forEach(i=>vals[i.closest('.task').dataset.t]=i.value);
   if(!st){$('app').innerHTML='<div class="center card"><h1>Mathe-Puzzle '+dot(T.status)+'</h1><p>'+L('connect')+' ('+esc(ROOM)+')</p><p class="small">'+L('needb')+'</p></div>';return}
   setGeom(st);const map=assign(st.names,st.seed);
-  if(!me||!map[me]){$('app').innerHTML=`<div class="center card"><h1>Mathe-Puzzle</h1><p>${L('pick')}</p><div class="names">${st.names.map(n=>'<button class="nb" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')}</div></div>`;
-   document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{me=b.dataset.n;localStorage.setItem('gwp-me-'+ROOM,me);render()});return}
+  if(!me||!map[me]){$('app').innerHTML=`<div class="center card"><h1>Mathe-Puzzle</h1><p>${THEME.paint?PT('pickg'):L('pick')}</p><div class="names">${st.names.map(n=>'<button class="nb" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')}</div>${THEME.paint?'<p class="small" style="margin-top:26px"><a href="?r='+esc(ROOM)+'#lehrer" id="tl">'+esc(PT('tview'))+'</a></p>':''}</div>`;if($('tl'))$('tl').onclick=()=>setTimeout(()=>location.reload(),0);
+   document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{me=b.dataset.n;localStorage.setItem('gwp-me-'+ROOM,me);if(THEME.paint)T.send('join',{student:me});render()});return}
+  if(THEME.paint)return paintStudent({st,me,map,mine,T,save,render,leave:()=>{me=null;localStorage.removeItem('gwp-me-'+ROOM);render()}});
   const my=map[me],isS=t=>st.solved[t]!==undefined,done=my.filter(isS).length;
   const open0=[...Array(NT).keys()].filter(t=>!isS(t)&&!my.includes(t)&&!extra.includes(t));const BO=bonusOf(st.seed);/* nur freie Bonusteile, nie Kacheln anderer */const open=open0.filter(t=>BO.has(t)).sort((a,b)=>a-b);
   $('app').innerHTML=`<div class="stud"><header><b>${esc(me)}</b> ${dot(T.status)} <span class="small">· ${esc(st.title||'Runde '+ROOM)} · <a href="#" id="sw">${L('switchn')}</a></span></header>
@@ -286,8 +294,102 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
  T.on('_status',()=>{T.send('hello',{});render()});
  setInterval(()=>{if(!st)T.send('hello',{});else resend()},3000);
  render()}
+/* ---------- Gemälde-Modus (THEME.paint): Gruppen färben ein graues Gemälde ---------- */
+const PTX={
+ pin:['PIN Lehreransicht','PIN docente','Teacher PIN'],ng:['Anzahl Gruppen','Numero di gruppi','Number of groups'],pinl:['PIN für die Lehreransicht','PIN per la vista docente','PIN for the teacher view'],
+ grp:['Gruppe','Gruppo','Group'],gnames:['Namen der Gruppen (ein Name pro Zeile, frei wählbar):','Nomi dei gruppi (uno per riga, a scelta):','Names of the groups (one per line, free choice):'],
+ pinfo:['{N} Gruppen × 15 Aufgaben = {T} Pinselstriche, danach 3 gemeinsame Schlussfragen für die Mitte des Gemäldes. Lehreransicht: QR-Code mit dem Handy scannen, unten «Lehreransicht» wählen und PIN eingeben.','{N} gruppi × 15 esercizi = {T} pennellate, poi 3 domande finali insieme per il centro del dipinto. Vista docente: scansioni il QR-Code con il telefono, scelga in basso «Vista docente» e inserisca il PIN.','{N} groups × 15 tasks = {T} brush strokes, then 3 final questions together for the centre of the painting. Teacher view: scan the QR code with your phone, choose «Teacher view» at the bottom and enter the PIN.'],
+ pick:['Tipp: Wählen Sie ein Gemälde mit kräftigen Farben.','Consiglio: scelga un dipinto dai colori forti.','Tip: choose a painting with strong colours.'],max:['Höchstens 13 Gruppen.','Al massimo 13 gruppi.','At most 13 groups.'],
+ strokes:['{n} von {N} Pinselstrichen','{n} di {N} pennellate','{n} of {N} brush strokes'],groups:['Gruppen','Gruppi','Groups'],
+ tmode:['Lehrer-Modus (Gruppe antippen = nächste Aufgabe freischalten)','Modalità docente (toccare un gruppo = sbloccare l’esercizio successivo)','Teacher mode (tap a group = unlock its next task)'],unq:['Nächste Aufgabe von «{n}» freischalten?','Sbloccare il prossimo esercizio di «{n}»?','Unlock the next task of «{n}»?'],
+ alld:['Alle Gruppen haben es geschafft!','Tutti i gruppi ce l’hanno fatta!','All groups have made it!'],mid:['Nur die Mitte des Gemäldes ist noch grau. Lösen Sie gemeinsam die drei Schlussfragen.','Solo il centro del dipinto è ancora grigio. Risolvete insieme le tre domande finali.','Only the centre of the painting is still grey. Solve the three final questions together.'],startf:['Schlussfragen starten','Inizia le domande finali','Start the final questions'],fq:['Schlussfrage {i} von 3','Domanda finale {i} di 3','Final question {i} of 3'],solve:['Auflösen','Mostra la soluzione','Show the answer'],sol:['Lösung','Soluzione','Answer'],next:['Weiter','Avanti','Next'],fin:['Das Gemälde ist fertig!','Il dipinto è completo!','The painting is complete!'],
+ pickg:['Wählen Sie Ihre Gruppe:','Scegliete il vostro gruppo:','Choose your group:'],tview:['Lehreransicht','Vista docente','Teacher view'],swg:['Gruppe wechseln','Cambia gruppo','Change group'],
+ post:['Posten {p}','Posto {p}','Station {p}'],turn:['Person {i} tippt, die anderen kontrollieren.','La persona {i} digita, le altre controllano.','Person {i} types, the others check.'],
+ good:['Richtig! Ihr Pinselstrich erscheint …','Giusto! La vostra pennellata appare …','Correct! Your brush stroke appears …'],bad:['Noch nicht richtig.','Non ancora giusto.','Not correct yet.'],newn:['Neue Zahlen: Versuchen Sie es nochmals.','Numeri nuovi: riprovate.','New numbers: try again.'],
+ ready:['Ihre Gruppe ist fertig!','Il vostro gruppo ha finito!','Your group has finished!'],helpg:['Schauen Sie am Beamer, welche Gruppe noch arbeitet, und helfen Sie ihr: erklären, aber nicht selber tippen. Das Gemälde wird nur fertig, wenn alle fertig sind.','Guardate al Beamer quale gruppo sta ancora lavorando e aiutatelo: spiegate, ma senza digitare. Il dipinto è completo solo quando hanno finito tutti.','Look at the projector to see which group is still working and help them: explain, but do not type. The painting is only complete when everyone has finished.'],look:['Schauen Sie jetzt alle zum Beamer.','Ora guardate tutti il Beamer.','Now everyone look at the projector.'],
+ enter:['PIN eingeben','Inserisca il PIN','Enter the PIN'],ok:['Öffnen','Apri','Open'],wpin:['Falsche PIN.','PIN errato.','Wrong PIN.'],wait:['Warte auf den Beamer …','In attesa del Beamer …','Waiting for the projector …'],notyet:['noch nicht verbunden','non ancora collegato','not connected yet'],since:['seit {m} min','da {m} min','for {m} min'],unl:['Freischalten','Sblocca','Unlock'],done:['fertig','finito','finished'],slow:['Gelb: seit mindestens 4 Minuten bei derselben Aufgabe. Nur Sie sehen das.','Giallo: fermo da almeno 4 minuti sullo stesso esercizio. Lo vede solo Lei.','Yellow: on the same task for at least 4 minutes. Only you can see this.']};
+const PT=(k,lg,v)=>{const a=PTX[k];let s=a[{de:0,it:1,en:2}[lg||LANG]||0];for(const x in v||{})s=s.split('{'+x+'}').join(v[x]);return s};
+const posOf=st=>{const order=shuffle([...Array(NT).keys()],rng(st.seed+99)),P=[];order.forEach((t,i)=>P[t]=i);return{order,info:t=>{const p=P[t],N=st.names.length;return p>=NA?{fin:p-NA,type:THEME.finale[p-NA]}:{g:p%N,k:Math.floor(p/N),type:THEME.types[Math.floor(p/N)]}}}};
+/* Maler: teilt das Bild in organische Flächen; die Schlussfragen liegen in der Mitte */
+function makePainter(cv,img,seed,tiles,finals){const W=480,H=360,R=rng(seed*13+7),n=tiles.length;cv.width=1440;cv.height=1080;const g=cv.getContext('2d'),mc=document.createElement('canvas');mc.width=W;mc.height=H;const mg=mc.getContext('2d'),md=mg.createImageData(W,H);
+ const cx=W*.5,cy=H*.52,rx=W*.17,ry=H*.21;const inC=(x,y)=>((x-cx)/rx)**2+((y-cy)/ry)**2<1;
+ let P=[];while(P.length<n){const x=R()*W,y=R()*H;if(!inC(x,y))P.push([x,y])}
+ for(let it=0;it<8;it++){const S=P.map(()=>[0,0,0]);for(let y=3;y<H;y+=6)for(let x=3;x<W;x+=6){if(inC(x,y))continue;let b=0,bd=1e9;for(let i=0;i<n;i++){const d=(P[i][0]-x)**2+(P[i][1]-y)**2;if(d<bd){bd=d;b=i}}S[b][0]+=x;S[b][1]+=y;S[b][2]++}P=P.map((p,i)=>S[i][2]?[S[i][0]/S[i][2],S[i][1]/S[i][2]]:p)}
+ const a=R()*6,b=R()*6,c=R()*6,J=[...Array(H+80)].map(()=>(R()-.5)*16),lab=new Uint8Array(W*H),ids=[...tiles,...finals],M=ids.map(()=>({px:[],x:0,y:0})),ang=ids.map(()=>(R()-.5)*1.1);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=J[Math.max(0,Math.round(y+x*.12))]||0;const X=x+5*Math.sin(y*.08+a)+3*Math.sin(x*.06+y*.13+b)+j,Y=y+4*Math.sin(x*.07+c);let l=0;
+  if(inC(X,Y)){const w=(Math.atan2(Y-cy,X-cx)+Math.PI*2.5)%(Math.PI*2);l=n+Math.min(finals.length-1,Math.floor(w/(Math.PI*2)*finals.length))}
+  else{let bd=1e9;for(let i=0;i<n;i++){const dx=P[i][0]-X,dy=P[i][1]-Y,d=dx*dx+dy*dy;if(d<bd){bd=d;l=i}}}
+  lab[y*W+x]=l;const m=M[l];m.px.push(y*W+x);m.x+=x;m.y+=y}
+ const ph=new Float32Array(W*H);M.forEach((m,i)=>{if(!m.px.length)return;m.x/=m.px.length;m.y/=m.px.length;const ca=Math.cos(ang[i]),sa=Math.sin(ang[i]);let lo=1e9,hi=-1e9;for(const q of m.px){const v=(q%W)*ca+((q/W)|0)*sa;ph[q]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+  const B=[...Array(64)].map(()=>R());for(const q of m.px){const u=-(q%W)*sa+((q/W)|0)*ca;ph[q]=(ph[q]-lo)/(hi-lo||1)*.75+B[((u*.9)|0)&63]*.25}});
+ const act=new Map(),full=new Set();let raf=0;
+ const put=(i,t)=>{for(const q of M[i].px)md.data[q*4+3]=255*Math.max(0,Math.min(1,(t*1.25-ph[q])/.2))};
+ const draw=()=>{mg.putImageData(md,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,1440,1080);if(!img.naturalWidth)return;g.imageSmoothingEnabled=true;g.drawImage(mc,0,0,1440,1080);g.globalCompositeOperation='source-in';const iw=img.naturalWidth,ih=img.naturalHeight,s=Math.max(1440/iw,1080/ih);g.drawImage(img,(1440-iw*s)/2,(1080-ih*s)/2,iw*s,ih*s)};
+ const loop=now=>{for(const[i,t0]of act){const t=Math.min(1,(now-t0)/1800);put(i,t);if(t>=1)act.delete(i)}draw();raf=act.size?requestAnimationFrame(loop):0};
+ return{draw,open(tile,anim){const i=ids.indexOf(tile);if(i<0||full.has(i))return;full.add(i);if(anim){act.set(i,performance.now());if(!raf)raf=requestAnimationFrame(loop)}else put(i,1)},at(tile){const m=M[ids.indexOf(tile)];return[100*m.x/W,100*m.y/H]}}}
+function paintBeamer(st){const map=assign(st.names,st.seed),{order,info}=posOf(st),finals=order.slice(NA),K3=THEME.k;LANG=st.lang||'de';document.documentElement.lang=LANG;document.body.classList.add('bm');const url=baseURL()+'?r='+ROOM,T=transport(ROOM),keep=()=>LS.set('gwp-state-'+ROOM,st);st.last=st.last||{};
+ const src=validImg(st.img)?imgBig(st.img):imgURL(st),alt=imgURL(st);
+ $('app').innerHTML=`<div class="beamer paint"><div class="board"><div class="gray"><img src="${esc(src)}" alt="" id="bimg"></div><canvas id="pc"></canvas><div id="tags"></div><div id="conf"></div><div id="credit">${validImg(st.img)?'<b class="ct">'+esc(st.img.title)+'</b><span>'+esc([st.img.artist,st.img.date].filter(Boolean).join(', '))+'</span><span class="cm">'+esc(L('held'))+' '+esc(museumOf(st.img))+'</span>':''}</div></div>
+ <aside><div id="side"><h2>${esc(st.title||'Mathe-Puzzle')} <span id="cs"></span></h2><div class="qrow"><div id="qr" class="qr"></div><p>${L('code')}:<br><b class="code">${esc(ROOM)}</b></p></div><p class="url">${esc(url)}</p>
+ <div class="prog"><div id="pbar"></div></div><p id="ptxt"></p><h3>${PT('groups')}</h3><div id="pers" class="pers"></div>
+ <p class="small"><label><input type="checkbox" id="tm"> ${PT('tmode')}</label></p></div><div id="fbox" hidden></div>
+ <p class="small"><button id="fs">${L('full')}</button> <button id="nr">${L('newr')}</button></p><p class="auth">${esc(L('author'))}</p></aside></div>`;
+ try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}
+ const col=new Image(),PA=makePainter($('pc'),col,st.seed,order.slice(0,NA),finals);
+ col.onload=()=>PA.draw();col.onerror=()=>{if(col.dataset.f)return;col.dataset.f=1;col.src=alt;$('bimg').src=alt};
+ const isS=t=>st.solved[t]!==undefined,cnt=()=>Object.keys(st.solved).length,left=()=>order.slice(0,NA).filter(t=>!isS(t)).length,nextOf=n=>(map[n]||[]).find(t=>!isS(t));
+ const pub=()=>{const now=Date.now(),age={};for(const n in st.last)age[n]=now-st.last[n];T.send('state',{theme:st.theme,k:K3,types:st.types,names:st.names,seed:st.seed,klasse:st.klasse,title:st.title||'',lang:LANG,img:st.img||null,solved:st.solved,age})};
+ let lastG=null;
+ const upd=()=>{$('pbar').style.width=100*cnt()/NT+'%';$('ptxt').textContent=PT('strokes',LANG,{n:cnt(),N:NT});
+  $('pers').innerHTML=st.names.map((n,i)=>{const ts=map[n],k=ts.filter(isS).length;return'<div class="pr'+(k===ts.length?' fin':'')+(n===lastG?' now':'')+'" data-i="'+i+'"><span class="pn">'+esc(n)+'</span><span class="pb">'+ts.map((t,j)=>'<i class="'+(isS(t)?'f':'')+(j%3===2?' e':'')+'"></i>').join('')+'</span></div>'}).join('')};
+ const tag=(t,who)=>{const[x,y]=PA.at(t),d=document.createElement('div');d.className='tag';d.textContent=who;d.style.left=Math.max(8,Math.min(92,x))+'%';d.style.top=y+'%';$('tags').appendChild(d);setTimeout(()=>d.remove(),4200)};
+ const solve=(t,who,show)=>{t=+t;if(!(t>=0&&t<NT)||isS(t))return;st.solved[t]=String(who).slice(0,40);PA.open(t,true);if(show)tag(t,who);keep();upd();pub();if(!left())setTimeout(finale,2200)};
+ const solveG=(t,n)=>{if(!st.names.includes(n)||!map[n].includes(+t)||isS(+t))return;st.last[n]=Date.now();lastG=n;solve(t,n,true)};
+ const unlock=n=>{const t=nextOf(n);if(t!==undefined)solveG(t,n)};
+ /* Schlussfragen: erst, wenn alle Gruppen fertig sind */
+ let started=false;
+ function finale(){if(left())return;const bx=$('fbox'),i=finals.findIndex(t=>!isS(t));$('side').hidden=true;bx.hidden=false;document.querySelector('.beamer').classList.add('fin');
+  if(i<0){bx.innerHTML='<h2>'+PT('fin')+'</h2>';document.querySelector('.beamer').classList.remove('fin');if(!finale.done){finale.done=true;celebrate()}return}
+  if(!started&&i===0){bx.innerHTML='<h2>'+PT('alld')+'</h2><p class="big">'+PT('mid')+'</p><button class="pri" id="sf">'+PT('startf')+'</button>';$('sf').onclick=()=>{started=true;finale()};return}
+  const tk=THEME.task(st.seed,99,THEME.finale[i],0);bx.innerHTML='<h2>'+PT('fq',LANG,{i:i+1})+'</h2><div class="task ft"><div id="fu"></div><div class="fb"></div></div><button id="so">'+PT('solve')+'</button>';const fb=bx.querySelector('.fb');let over=false;
+  const end=()=>{if(over)return;over=true;fb.className='fb good';fb.innerHTML=PT('sol')+': '+K(String(tk.ans));$('so').textContent=PT('next');$('so').className='pri';$('so').onclick=()=>{solve(finals[i],L('teacher'),false)};const c=bx.querySelector('.chk');if(c)c.disabled=true};
+  THEME.ui($('fu'),tk,{store:{},save(){},ok:end,bad:x=>{fb.className='fb bad';fb.innerHTML=x||PT('bad')},note:x=>{fb.className='fb bad';fb.innerHTML=x}});$('so').onclick=end}
+ for(const t in st.solved)PA.open(+t,false);upd();col.src=src;
+ $('pers').onclick=e=>{const d=e.target.closest('.pr');if(!d||!$('tm').checked)return;const n=st.names[d.dataset.i];if(nextOf(n)!==undefined&&confirm(PT('unq',LANG,{n})))unlock(n)};
+ let fails=0;const okPin=p=>{if(!st.pin||fails>20)return false;const ok=!!p&&String(p.pin)===String(st.pin);if(!ok)fails++;return ok};
+ T.on('solve',p=>{if(p)solveG(p.tile,p.student)});T.on('hello',pub);T.on('join',p=>{if(p&&st.names.includes(p.student)&&!st.last[p.student]){st.last[p.student]=Date.now();keep();pub()}});
+ T.on('tcheck',p=>{T.send('tres',{id:p&&p.id,ok:okPin(p)})});T.on('unlock',p=>{if(okPin(p)&&st.names.includes(p.student)&&nextOf(p.student)===p.tile)unlock(p.student)});
+ T.on('_status',v=>{$('cs').innerHTML=dot(v);if(v==='online'||v==='demo')pub()});setInterval(pub,8000);
+ $('fs').onclick=()=>{const e=document.documentElement;document.fullscreenElement?document.exitFullscreen():e.requestFullscreen&&e.requestFullscreen()};$('nr').onclick=()=>{location.href=baseURL()};
+ if(!left())finale()}
+/* Gruppen-Gerät: die laufende Aufgabe bleibt stehen, auch wenn andere Gruppen etwas lösen */
+function paintStudent({st,me,map,mine,T,save,render,leave}){const my=map[me],isS=t=>st.solved[t]!==undefined,{info}=posOf(st),ok=t=>isS(t)||mine.has(t),cur=my.find(t=>!ok(t)),rest=[...Array(NT).keys()].filter(t=>!info(t).type.startsWith('f')&&!isS(t)).length;
+ const vk='gwp-var-'+ROOM+'-'+st.seed,V=LS.get(vk)||{},sk='gwp-log-'+ROOM+'-'+st.seed+'-'+me,store=LS.get(sk)||{};let box=document.querySelector('.pstud');
+ if(!box||box.dataset.me!==me){$('app').innerHTML='<div class="stud pstud"><header><b>'+esc(me)+'</b> <span id="sd"></span> <span class="small">· '+esc(st.title||ROOM)+' · <a href="#" id="sw">'+PT('swg')+'</a></span></header><div class="steps psteps"></div><div id="tasks"></div></div>';box=document.querySelector('.pstud');box.dataset.me=me;T.send('join',{student:me})}
+ $('sw').onclick=e=>{e.preventDefault();leave()};$('sd').innerHTML=dot(T.status);
+ box.querySelector('.psteps').innerHTML=my.map((t,i)=>'<i class="'+(isS(t)?'f':mine.has(t)?'p':'')+(i%3===2?' e':'')+'"></i>').join('');
+ const key=cur===undefined?'done'+(rest?1:0):cur+'|'+((V[cur]||{}).v||0);if(box.dataset.key===key)return;box.dataset.key=key;
+ if(cur===undefined){$('tasks').innerHTML='<div class="help"><h3>'+PT('ready')+'</h3><p class="helpme">'+PT(rest?'helpg':'look')+'</p></div>';return}
+ const I=info(cur),p=Math.floor(I.k/3),s=I.k%3,vv=V[cur]||{v:0,n:0},Tk=THEME.task(st.seed,I.g,I.type,vv.v),li={de:0,it:1,en:2}[LANG]||0;
+ $('tasks').innerHTML='<div class="task" data-t="'+cur+'"><div class="th"><span class="tn">'+PT('post',LANG,{p:p+1})+': '+esc(THEME.posts[p][li])+' · '+'abc'[s]+')</span></div><p class="turn">'+PT('turn',LANG,{i:s+1})+'</p><div class="u"></div><div class="fb" aria-live="polite"></div></div>';
+ const d=$('tasks').firstChild,fb=d.querySelector('.fb');if(vv.n){fb.className='fb bad';fb.innerHTML=(vv.v&&vv.n%2===0?PT('newn')+'<br>':'')+(Tk.hint?'<b>'+L('tip')+'</b> '+esc(Tk.hint):'')}
+ let over=false;const wait=ms=>{const b=d.querySelector('.chk');if(b){b.disabled=true;setTimeout(()=>{if(!over)b.disabled=false},ms)}};
+ THEME.ui(d.querySelector('.u'),Tk,{store,save:()=>LS.set(sk,store),note:x=>{fb.className='fb bad';fb.innerHTML=x},
+  ok(){if(over)return;over=true;wait(0);mine.add(cur);save();T.send('solve',{tile:cur,student:me});fb.className='fb good';fb.textContent=PT('good');box.dataset.key='';box.dataset.key=key;setTimeout(render,1000)},
+  bad(x){if(over)return;const w=V[cur]=V[cur]||{v:0,n:0};w.n++;if(!Tk.fixed&&w.n%2===0){w.v++;over=true;fb.className='fb bad';fb.innerHTML=PT('bad');LS.set(vk,V);d.querySelector('.chk').disabled=true;setTimeout(render,1600);return}LS.set(vk,V);fb.className='fb bad';fb.innerHTML=(x||PT('bad'))+(Tk.hint?'<br><b>'+L('tip')+'</b> '+esc(Tk.hint):'');wait(4000)}});window.scrollTo(0,0)}
+/* Lehreransicht auf dem Handy (mit PIN): wer ist wo, seit wann, freischalten */
+function viewTeacher(){document.body.classList.add('thm');const T=transport(ROOM);let st=null,pin=sessionStorage.getItem('gwp-pin-'+ROOM)||'',auth=false,got=0,msg='';const id=Math.random().toString(36).slice(2);const ask=()=>{if(pin)T.send('tcheck',{pin,id})};
+ const login=()=>{$('app').innerHTML='<div class="center card"><h1>'+PT('tview')+'</h1><p>'+PT('enter')+' ('+esc(ROOM)+')</p><div class="row"><input id="pi" inputmode="numeric" autocomplete="off" aria-label="PIN"><button class="pri" id="po">'+PT('ok')+'</button></div><p class="err" role="alert">'+msg+'</p></div>';$('po').onclick=()=>{pin=$('pi').value.trim();msg='';ask()};$('pi').onkeydown=e=>{if(e.key==='Enter')$('po').click()}};
+ const draw=()=>{if(!auth)return;if(!st){$('app').innerHTML='<div class="center card"><h1>'+PT('tview')+'</h1><p>'+PT('wait')+'</p></div>';return}
+  setGeom(st);const map=assign(st.names,st.seed),{info}=posOf(st),li={de:0,it:1,en:2}[LANG]||0,el=Date.now()-got;
+  $('app').innerHTML='<div class="center card"><h1>'+PT('tview')+' '+dot(T.status)+'</h1>'+st.names.map((n,i)=>{const t=map[n].find(x=>st.solved[x]===undefined),a=st.age[n],mi=a===undefined?null:Math.floor((a+el)/6e4),I=t===undefined?null:info(t);
+   return'<div class="rnd tg'+(I&&mi!==null&&mi>=4?' slow':'')+'"><div><b>'+esc(n)+'</b><br><span class="small">'+(I?PT('post',LANG,{p:Math.floor(I.k/3)+1})+' '+'abc'[I.k%3]+') '+esc(THEME.posts[Math.floor(I.k/3)][li])+' · '+(mi===null?PT('notyet'):PT('since',LANG,{m:mi})):'✓ '+PT('done'))+'</span></div>'+(I?'<button class="ul" data-i="'+i+'" data-t="'+t+'">'+PT('unl')+'</button>':'')+'</div>'}).join('')+'<p class="small">'+PT('slow')+'</p></div>';
+  document.querySelectorAll('.ul').forEach(b=>b.onclick=()=>{const n=st.names[b.dataset.i];if(confirm(PT('unq',LANG,{n})))T.send('unlock',{pin,student:n,tile:+b.dataset.t})})};
+ T.on('tres',p=>{if(!p||p.id!==id||auth)return;auth=!!p.ok;if(auth){sessionStorage.setItem('gwp-pin-'+ROOM,pin);draw()}else{pin='';msg=PT('wpin');login()}});
+ T.on('state',p=>{if(!p||!Array.isArray(p.names)||!(THEMES[p.theme]||{}).paint)return;st={...p,solved:p.solved||{},age:p.age||{}};got=Date.now();const l=LANG;LANG=['de','it','en'].includes(p.lang)?p.lang:'de';if(!auth&&l!==LANG&&!pin)login();draw()});
+ T.on('_status',v=>{if(v==='online'||v==='demo'){T.send('hello',{});ask()}});setInterval(draw,15000);login()}
 /* ---------- Start ---------- */
 function main(){
  if(!ROOM){viewStart();return}
- if(location.hash==='#beamer')viewBeamer();else viewStudent()}
+ if(location.hash==='#beamer')viewBeamer();else if(location.hash==='#lehrer')viewTeacher();else viewStudent()}
 main();

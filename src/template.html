@@ -101,7 +101,7 @@ body.thm .gm{min-height:36px;padding:2px 10px;text-align:left;font-size:16px;ove
 .dia,.cs,.mach{display:block;width:100%;height:auto;margin:0 auto;font-family:"STIX Two Text","Cambria","Georgia",serif}.cs{max-width:440px}.one .dia{max-width:360px}.mach{max-width:380px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{flex:1 1 0;min-width:84px;background:#fff}.op3{padding:4px 2px}.opt{font-size:20px;padding:10px 4px}.opts .opt{flex-basis:128px}.opt .rk:empty{display:none}
 .opts .on,.mk .on{background:#dbe7fb;border:2px solid #1f3a93}.rk{font-style:normal;font-weight:bold;color:#1f3a93}
-.cloze{font-size:20px;line-height:2.1}.cloze p{margin:4px 0}.gap{min-width:92px;min-height:36px;padding:0 10px;margin:0 3px;border:0;border-bottom:2.5px solid #1f3a93;border-radius:6px 6px 0 0;background:#eef3fc;font-weight:bold;color:#1f3a93;vertical-align:baseline}.gap.nx{background:#ffe9a8}.bank{display:flex;flex-wrap:wrap;gap:8px}.bank button{font-size:19px}.bank button:disabled{opacity:.3}.says{display:flex;flex-direction:column;gap:8px}.say{text-align:left;font-size:19px;padding:10px 14px}.say.on{background:#dbe7fb;border:2px solid #1f3a93;padding:9px 13px}
+.cloze{font-size:20px;line-height:2.1}.cloze p{margin:4px 0}.gap{min-width:92px;min-height:36px;padding:0 10px;margin:0 3px;border:0;border-bottom:2.5px solid #1f3a93;border-radius:6px 6px 0 0;background:#eef3fc;font-weight:bold;color:#1f3a93;vertical-align:baseline}.gap.nx{background:#ffe9a8}.gap.num{min-width:54px}.eqs{display:flex;flex-wrap:wrap;gap:0 26px}.nb0 button{min-width:52px;padding:8px 6px}.bank{display:flex;flex-wrap:wrap;gap:8px}.bank button{font-size:19px}.bank button:disabled{opacity:.3}.says{display:flex;flex-direction:column;gap:8px}.say{text-align:left;font-size:19px;padding:10px 14px}.say.on{background:#dbe7fb;border:2px solid #1f3a93;padding:9px 13px}
 .tap{cursor:pointer}.tap.sel1 text{fill:#c0392b;font-weight:bold}.tap.sel1 circle{fill:#fbe3e0}.tap.sel1 line:first-child{stroke:#c0392b;stroke-width:4.5}
 .tapg{cursor:crosshair;touch-action:manipulation}
 .mk{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}.mk button{padding:0;font-size:18px}@media(max-width:560px){.mk{grid-template-columns:repeat(6,1fr)}}
@@ -532,12 +532,13 @@ function main(){
    6 Posten mit 2 oder 3 Aufgaben (Reihenfolge: PLAN). Jede richtige Antwort färbt einen Pinselstrich des Gemäldes.
    Voraussetzung: nur Pfeildiagramm, Funktionsnotation f(x) und Graph (kein Linientest, keine 𝔻/𝕎, keine Nullstellen). */
 (()=>{
-/* Posten und ihre Aufgaben in der gestellten Reihenfolge; p1b (Zahl x antippen) bewusst nicht angeboten */
-const PLAN=[['p1a','p1c'],['p2c','b1','b2'],['p2a','p2b'],['p3a','p3b','p3c'],['p4a','p4b','p4c'],['p5a','p5b','p5c']];
+/* Posten und ihre Aufgaben in der gestellten Reihenfolge; p1b (Zahl x antippen) und b2 (Aussagen markieren) bewusst nicht angeboten */
+const PLAN=[['p1a','p1c'],['p2c','b1','b3'],['p2a','p2b'],['p3a','p3b','p3c'],['p4a','p4b','p4c'],['p5a','p5b','p5c']];
 const TYPES=PLAN.flat();
 const li=()=>({de:0,it:1,en:2}[LANG]||0);
 const m=n=>String(n).replace('-','−');
 const TX={
+ b3:['Lesen Sie aus dem Pfeildiagramm ab und füllen Sie die Lücken: Tippen Sie auf die passenden Zahlen.','Legga dal diagramma a frecce e completi gli spazi: tocchi i numeri giusti.','Read from the arrow diagram and fill the gaps: tap the right numbers.'],
  b1:['Ergänzen Sie den Text zu {q}: Tippen Sie die passenden Wörter der Reihe nach an. Tippen auf ein eingesetztes Wort löscht es.','Completi il testo su {q}: tocchi le parole giuste in ordine. Toccando una parola inserita la si cancella.','Complete the text about {q}: tap the right words in order. Tap a word in the text to delete it.'],
  b2:['Welche Aussagen folgen sicher aus {q}? Markieren Sie alle richtigen.','Quali affermazioni seguono con certezza da {q}? Segni tutte quelle corrette.','Which statements definitely follow from {q}? Mark all the correct ones.'],
  p1a:['Welche Pfeildiagramme stellen eine Funktion dar? Tippen Sie alle an.','Quali diagrammi a frecce rappresentano una funzione? Li tocchi tutti.','Which arrow diagrams show a function? Tap all of them.'],
@@ -579,6 +580,7 @@ const SAY={yes:[['An der Stelle {p} hat <i>f</i> den Funktionswert {q}.','Nel pu
   ['Der Punkt {Q} liegt auf dem Graphen von <i>f</i>.','Il punto {Q} appartiene al grafico di <i>f</i>.','The point {Q} lies on the graph of <i>f</i>.'],
   ['Keine andere Stelle hat den Funktionswert {q}.','Nessun altro punto ha il valore {q}.','No other x-value has the function value {q}.']]};
 const HINT={
+ b3:['In der Klammer steht die Zahl links, das Resultat steht rechts. Bei f(f(x)) zuerst innen: Suchen Sie das erste Resultat wieder links und folgen Sie dem nächsten Pfeil.','Tra parentesi c’è il numero a sinistra, il risultato è a destra. Per f(f(x)) si comincia dall’interno: cerchi il primo risultato di nuovo a sinistra e segua la freccia successiva.','The number in the brackets is on the left, the result is on the right. For f(f(x)) start inside: find the first result on the left again and follow the next arrow.'],
  b1:['In der Klammer steht, was man in die Maschine eingibt. Nach dem Gleichheitszeichen steht, was herauskommt.','Tra parentesi c’è ciò che si inserisce nella macchina. Dopo l’uguale c’è ciò che esce.','The brackets show what goes into the machine. After the equals sign is what comes out.'],
  b2:['Die Zahl in der Klammer ist der Input. Mehrere Stellen können denselben Funktionswert haben.','Il numero tra parentesi è l’input. Più punti possono avere lo stesso valore.','The number in the brackets is the input. Several x-values can have the same function value.'],
  p1a:['Bei einer Funktion geht von jeder Zahl links genau ein Pfeil aus. Rechts dürfen mehrere Pfeile ankommen.','In una funzione da ogni numero a sinistra parte esattamente una freccia. A destra possono arrivarne più di una.','In a function exactly one arrow leaves each number on the left. Several arrows may arrive at a number on the right.'],
@@ -630,11 +632,13 @@ function ctx(seed,g,p,v){const r=rng(seed*7919+g*104729+p*15485863+v*32452843+17
   const LX=[-1,0,2];const mk=(d1,d2)=>LX.map(x=>[x,f(x)+(x===-1?d1:x===2?d2:0)]);const e=pick(r,[1,2,-1,-2]),h=pick(r,[1,2,-1,-2]);
   const V=shuffle([[0,0],[e,0],[0,h]].map(([a,b],i)=>{const E=mk(a,b);return{L:LX,R:asc([...new Set(E.map(q=>q[1]))]),E,ok:!i}}),r);return{f,tex,X,P,V}}
  if(p===4){const C=curve(r,2,3);const x0=pick(r,ints(-4,4).filter(x=>x&&at(C,x)!==C.k));const o=[];for(const x of shuffle(ints(-5,5),r))if(o.length<3&&!o.some(y=>at(C,y)===at(C,x)))o.push(x);return{C,x0,o}}
+ /* f(a)=b, f(b)=c, f(d)=g (nur d), f(e)=b oder c */
+ if(p===7){const[a,b,d,e,g,z]=some(r,ints(-3,9),6),c=r()<.5?d:z,h=pick(r,[b,c]);const L=asc([a,b,d,e]),F={[a]:b,[b]:c,[d]:g,[e]:h},R=asc([...new Set([b,c,g])]);return{D:{L,R,E:L.map(x=>[x,F[x]])},a,d,e,g,sol:[h,d,c],N:asc([...new Set([...L,...R])])}}
  if(p===6){let a=ri(r,-4,9),b;do{b=ri(r,-4,9)}while(b===a);const n=ri(r,1,3),S=shuffle([...some(r,[0,1,2,3],n).map(i=>({k:'yes',i,ok:true})),...some(r,[0,1,2,3,4],4-n).map(i=>({k:'no',i,ok:false}))],r);return{p:a,q:b,q3:[a,b,pick(r,ints(-4,9).filter(x=>x!==a&&x!==b))],flip:r()<.5,W:shuffle([0,1,2,3,4,5],r),S}}
  if(p===5){const R=shuffle(RULES,rng(seed*31+5))[g%RULES.length];return{R}}
  const C=curve(r,2,3),L=asc(some(r,ints(-3,7),5)),R=asc(some(r,ints(-4,9),3)),w=pick(r,[0,1,2]),o=[0,1,2].filter(i=>i!==w),T=shuffle([w,w,w,...o],r);
  return{C,D:{L,R,E:L.map((x,i)=>[x,R[T[i]]])},win:R[w],b:nz(r,-5,5),x0:ri(r,-4,-1)}}
-function task(seed,g,type,v){const fin=type[0]==='f',p=fin?9:type[0]==='b'||type==='p2c'?6:+type[1];const c=ctx(seed,fin?99:g,p,p===5?0:v);const o={type,c,v,hint:HINT[type]?HINT[type][li()]:'',fixed:type==='p5a'||type==='p5b'};
+function task(seed,g,type,v){const fin=type[0]==='f',p=fin?9:type==='b3'?7:type[0]==='b'||type==='p2c'?6:+type[1];const c=ctx(seed,fin?99:g,p,p===5?0:v);const o={type,c,v,hint:HINT[type]?HINT[type][li()]:'',fixed:type==='p5a'||type==='p5b'};
  if(type==='p2a')o.ans=c.x0*c.x0+c.b*c.x0;if(type==='p2b')o.ans=c.x1;if(type==='p4a')o.ans=at(c.C,c.x0);
  if(type==='p5c'){o.x=[10,20,-10,12,15][v%5];o.ans=c.R.f(o.x)}
  if(type==='f1')o.ans=c.win;if(type==='f2')o.ans=c.x0*c.x0+c.b*c.x0;if(type==='f3')o.ans=Math.max(...c.C.S);return o}
@@ -678,6 +682,9 @@ function ui(el,T,api){const c=T.c,y=T.type;const q={b1:()=>k(fx(c.p)+'='+c.q),b2
   const body=(c.flip?[['out',1],['inn',0]]:[['inn',0],['out',1]]).concat([['read',2]]).map(a=>sen(...a)).join('');add('<div class="cloze">'+body+'</div>');add('<div class="bank">'+c.W.map(i=>'<button data-w="'+i+'">'+W[i]+'</button>').join('')+'</div>');
   const A=G.map(()=>null),B=[...w.querySelectorAll('.gap')],dr=()=>{const nx=A.indexOf(null);B.forEach((b,i)=>{b.textContent=A[i]===null?'':W[A[i]];b.classList.toggle('nx',i===nx);b.setAttribute('aria-label',A[i]===null?'…':W[A[i]])});all('.bank button',b=>b.disabled=A.includes(+b.dataset.w))};
   B.forEach((b,i)=>b.onclick=()=>{A[i]=null;dr()});all('.bank button',b=>b.onclick=()=>{const i=A.indexOf(null);if(i>=0){A[i]=+b.dataset.w;dr()}});dr();check(()=>{if(!A.includes(null))verdict(A.every((v,i)=>v<5&&v>>1===G[i]))});break}
+ case'b3':{add('<div class="one">'+diaSVG(c.D,{w:300})+'</div>');const gp='<button class="gap num"></button>';add('<div class="cloze eqs"><p>'+k(fx(c.e)+'=')+gp+'</p><p>'+k('f\\,(')+gp+k(')='+c.g)+'</p><p>'+k('f(f('+c.a+'))=')+gp+'</p></div>');add('<div class="bank nb0">'+c.N.map(n=>'<button data-n="'+n+'">'+m(n)+'</button>').join('')+'</div>');
+  const A=[null,null,null],B=[...w.querySelectorAll('.gap')];let on=0;const dr=()=>B.forEach((b,i)=>{b.textContent=A[i]===null?'':m(A[i]);b.classList.toggle('nx',i===on);b.setAttribute('aria-label',A[i]===null?'…':m(A[i]))});
+  B.forEach((b,i)=>b.onclick=()=>{A[i]=null;on=i;dr()});all('.bank button',b=>b.onclick=()=>{if(on<0)return;A[on]=+b.dataset.n;on=A.indexOf(null);dr()});dr();check(()=>{if(!A.includes(null))verdict(A.every((v,i)=>v===c.sol[i]))});break}
  case'b2':{const l=li();add('<div class="says">'+c.S.map(s=>'<button class="say" aria-pressed="false">'+SAY[s.k][s.i][l].split('{p}').join(k(String(c.p))).split('{q}').join(k(String(c.q))).split('{P}').join(k('('+c.p+';\\,'+c.q+')')).split('{Q}').join(k('('+c.q+';\\,'+c.p+')')).split('{F}').join(k(fx(c.p)))+'</button>').join('')+'</div>');multi('.say',c.S.map(s=>s.ok));break}
  case'p1a':add('<div class="opts">'+c.D.map((D,i)=>'<button class="op3" aria-pressed="false" aria-label="'+'ABC'[i]+'"><b>'+'ABC'[i]+'</b>'+diaSVG(D)+'</button>').join('')+'</div>');multi('.op3',c.D.map(D=>D.bad===null));break;
  case'p1b':case'p1c':{const E=y==='p1c';add('<div class="one">'+diaSVG(c.B,{w:300,tapE:E})+'</div>');let s=null;all(E?'[data-e]':'[data-l]',g=>{g.classList.add('tap');g.onclick=()=>{all('.sel1',z=>z.classList.remove('sel1'));g.classList.add('sel1');s=+(E?g.dataset.e:g.dataset.l)}});check(()=>{if(s===null)return;verdict(E?c.B.E[s][0]===c.B.bad:s===c.B.bad)});break}

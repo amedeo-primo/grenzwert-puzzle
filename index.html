@@ -320,7 +320,7 @@ function viewCreate(){let thId=THEMES[localStorage.getItem('gwp-theme')]?localSt
  const paintInfo=()=>{if(!THEME.paint)return;const i={de:0,it:1,en:2}[ULANG],A=GR.flat(),G=GR.length,cnt={};GR.forEach(g=>cnt[g.length]=(cnt[g.length]||0)+1);
   $('gprev').innerHTML=G?'<p class="small" id="gsum">'+PT('gsum',ULANG,{N:A.length,G,S:Object.keys(cnt).sort((a,b)=>b-a).map(k=>cnt[k]+' × '+k).join(', ')})+(G>MAXG?' <span class="err">'+PT('max',ULANG)+'</span>':'')+'</p><div class="gcards">'+GR.map((g,a)=>'<div class="gc"><b>'+PT('grp',ULANG)+' '+(a+1)+'</b>'+g.map((n,b)=>'<button class="gm'+(sel&&sel[0]===a&&sel[1]===b?' on':'')+'" data-a="'+a+'" data-b="'+b+'">'+esc(n)+'</button>').join('')+'</div>').join('')+'</div><p class="small">'+PT('swap',ULANG)+'</p>':'';
   $('gprev').querySelectorAll('.gm').forEach(b=>b.onclick=()=>{const a=+b.dataset.a,c=+b.dataset.b;if(!sel)sel=[a,c];else{const[x,y]=sel;[GR[x][y],GR[a][c]]=[GR[a][c],GR[x][y]];sel=null}paintInfo()});
-  $('pbox').innerHTML='<h2>'+U('set')+'</h2><ol>'+THEME.posts.map(p=>'<li>'+esc(p[i])+'</li>').join('')+'</ol><p class="small">'+PT('pinfo',ULANG,{N:G||'n',T:G?G*THEME.k:'n × 15'})+'</p><p class="small">'+PT('pick',ULANG)+'</p>'};
+  $('pbox').innerHTML='<h2>'+U('set')+'</h2><ol>'+THEME.posts.map(p=>'<li>'+esc(p[i])+'</li>').join('')+'</ol><p class="small">'+PT('pinfo',ULANG,{N:G||'n',K:THEME.k,T:G?G*THEME.k:'n × '+THEME.k})+'</p><p class="small">'+PT('pick',ULANG)+'</p>'};
  const mode=()=>{const P=!!THEME.paint;for(const x of['gbox','gprev','pbox'])$(x).hidden=!P;$('setbox').hidden=P;$('nmp').textContent=P?PT('gnames',ULANG):U('names');if(P&&!GR.length)drawGroups();else paintInfo()};
  $('gs').onchange=drawGroups;$('gre').onclick=()=>{gseed=Math.floor(Math.random()*1e9);drawGroups()};$('nm').addEventListener('input',drawGroups);
  document.querySelectorAll('.thb').forEach(b=>b.addEventListener('click',mode));
@@ -424,7 +424,7 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
 const PTX={
  pin:['PIN Lehreransicht','PIN docente','Teacher PIN'],gsize:['Personen pro Gruppe','Persone per gruppo','People per group'],redraw:['Neu auslosen','Estrai di nuovo','Draw again'],gsum:['{N} Personen in {G} Gruppen ({S}).','{N} persone in {G} gruppi ({S}).','{N} people in {G} groups ({S}).'],swap:['Zwei Personen tauschen: nacheinander auf beide Namen tippen.','Per scambiare due persone: tocchi un nome e poi l’altro.','To swap two people: tap one name, then the other.'],go:['Los geht’s','Si comincia','Let’s go'],showg:['Gruppen zeigen','Mostra i gruppi','Show the groups'],turnn:['{n} tippt, die anderen kontrollieren.','Digita {n}, gli altri controllano.','{n} types, the others check.'],pinl:['PIN für die Lehreransicht','PIN per la vista docente','PIN for the teacher view'],
  grp:['Gruppe','Gruppo','Group'],gnames:['Klassenliste (ein Name pro Zeile, Vornamen genügen). Wer fehlt, wird einfach gelöscht:','Lista della classe (un nome per riga, bastano i nomi). Chi è assente si cancella semplicemente:','Class list (one name per line, first names are enough). Simply delete anyone who is absent:'],
- pinfo:['{N} Gruppen × 15 Aufgaben = {T} Pinselstriche, danach 3 gemeinsame Schlussfragen für die Mitte des Gemäldes. Lehreransicht: QR-Code mit dem Handy scannen, unten «Lehreransicht» wählen und PIN eingeben.','{N} gruppi × 15 esercizi = {T} pennellate, poi 3 domande finali insieme per il centro del dipinto. Vista docente: scansioni il QR-Code con il telefono, scelga in basso «Vista docente» e inserisca il PIN.','{N} groups × 15 tasks = {T} brush strokes, then 3 final questions together for the centre of the painting. Teacher view: scan the QR code with your phone, choose «Teacher view» at the bottom and enter the PIN.'],
+ pinfo:['{N} Gruppen × {K} Aufgaben = {T} Pinselstriche, danach 3 gemeinsame Schlussfragen für die Mitte des Gemäldes. Lehreransicht: QR-Code mit dem Handy scannen, unten «Lehreransicht» wählen und PIN eingeben.','{N} gruppi × {K} esercizi = {T} pennellate, poi 3 domande finali insieme per il centro del dipinto. Vista docente: scansioni il QR-Code con il telefono, scelga in basso «Vista docente» e inserisca il PIN.','{N} groups × {K} tasks = {T} brush strokes, then 3 final questions together for the centre of the painting. Teacher view: scan the QR code with your phone, choose «Teacher view» at the bottom and enter the PIN.'],
  pick:['Tipp: Wählen Sie ein Gemälde mit kräftigen Farben.','Consiglio: scelga un dipinto dai colori forti.','Tip: choose a painting with strong colours.'],max:['Höchstens 16 Gruppen: bitte grössere Gruppen wählen.','Al massimo 16 gruppi: scelga gruppi più grandi.','At most 16 groups: please choose larger groups.'],
  strokes:['{n} von {N} Pinselstrichen','{n} di {N} pennellate','{n} of {N} brush strokes'],groups:['Gruppen','Gruppi','Groups'],
  tmode:['Lehrer-Modus (Gruppe antippen = nächste Aufgabe freischalten)','Modalità docente (toccare un gruppo = sbloccare l’esercizio successivo)','Teacher mode (tap a group = unlock its next task)'],unq:['Nächste Aufgabe von «{n}» freischalten?','Sbloccare il prossimo esercizio di «{n}»?','Unlock the next task of «{n}»?'],
@@ -435,6 +435,8 @@ const PTX={
  ready:['Ihre Gruppe ist fertig!','Il vostro gruppo ha finito!','Your group has finished!'],helpg:['Schauen Sie am Beamer, welche Gruppe noch arbeitet, und helfen Sie ihr: erklären, aber nicht selber tippen. Das Gemälde wird nur fertig, wenn alle fertig sind.','Guardate al Beamer quale gruppo sta ancora lavorando e aiutatelo: spiegate, ma senza digitare. Il dipinto è completo solo quando hanno finito tutti.','Look at the projector to see which group is still working and help them: explain, but do not type. The painting is only complete when everyone has finished.'],look:['Schauen Sie jetzt alle zum Beamer.','Ora guardate tutti il Beamer.','Now everyone look at the projector.'],
  enter:['PIN eingeben','Inserisca il PIN','Enter the PIN'],ok:['Öffnen','Apri','Open'],wpin:['Falsche PIN.','PIN errato.','Wrong PIN.'],wait:['Warte auf den Beamer …','In attesa del Beamer …','Waiting for the projector …'],notyet:['noch nicht verbunden','non ancora collegato','not connected yet'],since:['seit {m} min','da {m} min','for {m} min'],unl:['Freischalten','Sblocca','Unlock'],done:['fertig','finito','finished'],slow:['Gelb: seit mindestens 4 Minuten bei derselben Aufgabe. Nur Sie sehen das.','Giallo: fermo da almeno 4 minuti sullo stesso esercizio. Lo vede solo Lei.','Yellow: on the same task for at least 4 minutes. Only you can see this.']};
 const PT=(k,lg,v)=>{const a=PTX[k];let s=a[{de:0,it:1,en:2}[lg||LANG]||0];for(const x in v||{})s=s.split('{'+x+'}').join(v[x]);return s};
+/* Posten und Buchstabe aus der Aufgabenfolge */
+const postOf=k=>+THEME.types[k][1]-1,letterOf=k=>'abc'[k-THEME.types.findIndex(t=>t[1]===THEME.types[k][1])],lastOf=k=>k+1<THEME.types.length&&THEME.types[k+1][1]!==THEME.types[k][1];
 const posOf=st=>{const order=shuffle([...Array(NT).keys()],rng(st.seed+99)),P=[];order.forEach((t,i)=>P[t]=i);return{order,info:t=>{const p=P[t],N=st.names.length;return p>=NA?{fin:p-NA,type:THEME.finale[p-NA]}:{g:p%N,k:Math.floor(p/N),type:THEME.types[Math.floor(p/N)]}}}};
 const MAXG=16;
 /* Gruppengrössen: möglichst die gewünschte Grösse, Unterschied höchstens 1, nie jemand allein */
@@ -472,7 +474,7 @@ function paintBeamer(st){const map=assign(st.names,st.seed),{order,info}=posOf(s
  const groupsOn=on=>{const g=$('gshow');g.hidden=!on;if(on){g.innerHTML='<div class="gcards">'+st.names.map(n=>'<div class="gc"><b>'+esc(n)+'</b>'+memOf(st,n).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>').join('')+'</div><button class="pri" id="gok">'+PT('go')+'</button>';g.classList.toggle('many',st.names.length>9);$('gok').onclick=()=>groupsOn(false)}};
  let lastG=null;
  const upd=()=>{$('pbar').style.width=100*cnt()/NT+'%';$('ptxt').textContent=PT('strokes',LANG,{n:cnt(),N:NT});
-  $('pers').innerHTML=st.names.map((n,i)=>{const ts=map[n],k=ts.filter(isS).length;return'<div class="pr'+(k===ts.length?' fin':'')+(n===lastG?' now':'')+'" data-i="'+i+'"><span class="pn">'+esc(n)+'</span><span class="pb">'+ts.map((t,j)=>'<i class="'+(isS(t)?'f':'')+(j%3===2?' e':'')+'"></i>').join('')+'</span></div>'}).join('')};
+  $('pers').innerHTML=st.names.map((n,i)=>{const ts=map[n],k=ts.filter(isS).length;return'<div class="pr'+(k===ts.length?' fin':'')+(n===lastG?' now':'')+'" data-i="'+i+'"><span class="pn">'+esc(n)+'</span><span class="pb">'+ts.map((t,j)=>'<i class="'+(isS(t)?'f':'')+(lastOf(j)?' e':'')+'"></i>').join('')+'</span></div>'}).join('')};
  const tag=(t,who)=>{const[x,y]=PA.at(t),d=document.createElement('div');d.className='tag';d.textContent=who;d.style.left=Math.max(8,Math.min(92,x))+'%';d.style.top=y+'%';$('tags').appendChild(d);setTimeout(()=>d.remove(),4200)};
  const solve=(t,who,show)=>{t=+t;if(!(t>=0&&t<NT)||isS(t))return;st.solved[t]=String(who).slice(0,40);PA.open(t,true);if(show)tag(t,who);keep();upd();pub();if(!left())setTimeout(finale,2200)};
  const solveG=(t,n)=>{if(!st.names.includes(n)||!map[n].includes(+t)||isS(+t))return;if(!$('gshow').hidden)groupsOn(false);st.last[n]=Date.now();lastG=n;solve(t,n,true)};
@@ -498,11 +500,11 @@ function paintStudent({st,me,map,mine,T,save,render,leave}){const my=map[me],isS
  const vk='gwp-var-'+ROOM+'-'+st.seed,V=LS.get(vk)||{},sk='gwp-log-'+ROOM+'-'+st.seed+'-'+me,store=LS.get(sk)||{};let box=document.querySelector('.pstud');
  if(!box||box.dataset.me!==me){$('app').innerHTML='<div class="stud pstud"><header><b>'+esc(me)+'</b>'+(memOf(st,me).length?': '+esc(memOf(st,me).join(', ')):'')+' <span id="sd"></span> <span class="small">· '+esc(st.title||ROOM)+' · <a href="#" id="sw">'+PT('swg')+'</a></span></header><div class="steps psteps"></div><div id="tasks"></div></div>';box=document.querySelector('.pstud');box.dataset.me=me;T.send('join',{student:me})}
  $('sw').onclick=e=>{e.preventDefault();leave()};$('sd').innerHTML=dot(T.status);
- box.querySelector('.psteps').innerHTML=my.map((t,i)=>'<i class="'+(isS(t)?'f':mine.has(t)?'p':'')+(i%3===2?' e':'')+'"></i>').join('');
+ box.querySelector('.psteps').innerHTML=my.map((t,i)=>'<i class="'+(isS(t)?'f':mine.has(t)?'p':'')+(lastOf(i)?' e':'')+'"></i>').join('');
  const key=cur===undefined?'done'+(rest?1:0):cur+'|'+((V[cur]||{}).v||0);if(box.dataset.key===key)return;box.dataset.key=key;
  if(cur===undefined){$('tasks').innerHTML='<div class="help"><h3>'+PT('ready')+'</h3><p class="helpme">'+PT(rest?'helpg':'look')+'</p></div>';return}
- const I=info(cur),p=Math.floor(I.k/3),s=I.k%3,vv=V[cur]||{v:0,n:0},Tk=THEME.task(st.seed,I.g,I.type,vv.v),li={de:0,it:1,en:2}[LANG]||0;
- $('tasks').innerHTML='<div class="task" data-t="'+cur+'"><div class="th"><span class="tn">'+PT('post',LANG,{p:p+1})+': '+esc(THEME.posts[p][li])+' · '+'abc'[s]+')</span></div><p class="turn">'+(memOf(st,me).length?PT('turnn',LANG,{n:'<b>'+esc(memOf(st,me)[I.k%memOf(st,me).length])+'</b>'}):PT('turn',LANG,{i:s+1}))+'</p><div class="u"></div><div class="fb" aria-live="polite"></div></div>';
+ const I=info(cur),p=postOf(I.k),s=I.k%3,vv=V[cur]||{v:0,n:0},Tk=THEME.task(st.seed,I.g,I.type,vv.v),li={de:0,it:1,en:2}[LANG]||0;
+ $('tasks').innerHTML='<div class="task" data-t="'+cur+'"><div class="th"><span class="tn">'+PT('post',LANG,{p:p+1})+': '+esc(THEME.posts[p][li])+' · '+letterOf(I.k)+')</span></div><p class="turn">'+(memOf(st,me).length?PT('turnn',LANG,{n:'<b>'+esc(memOf(st,me)[I.k%memOf(st,me).length])+'</b>'}):PT('turn',LANG,{i:s+1}))+'</p><div class="u"></div><div class="fb" aria-live="polite"></div></div>';
  const d=$('tasks').firstChild,fb=d.querySelector('.fb');if(vv.n){fb.className='fb bad';fb.innerHTML=(vv.v&&vv.n%2===0?PT('newn')+'<br>':'')+(Tk.hint?'<b>'+L('tip')+'</b> '+esc(Tk.hint):'')}
  let over=false;const wait=ms=>{const b=d.querySelector('.chk');if(b){b.disabled=true;setTimeout(()=>{if(!over)b.disabled=false},ms)}};
  THEME.ui(d.querySelector('.u'),Tk,{store,save:()=>LS.set(sk,store),note:x=>{fb.className='fb bad';fb.innerHTML=x},
@@ -514,7 +516,7 @@ function viewTeacher(){document.body.classList.add('thm');const T=transport(ROOM
  const draw=()=>{if(!auth)return;if(!st){$('app').innerHTML='<div class="center card"><h1>'+PT('tview')+'</h1><p>'+PT('wait')+'</p></div>';return}
   setGeom(st);const map=assign(st.names,st.seed),{info}=posOf(st),li={de:0,it:1,en:2}[LANG]||0,el=Date.now()-got;
   $('app').innerHTML='<div class="center card"><h1>'+PT('tview')+' '+dot(T.status)+'</h1>'+st.names.map((n,i)=>{const t=map[n].find(x=>st.solved[x]===undefined),a=st.age[n],mi=a===undefined?null:Math.floor((a+el)/6e4),I=t===undefined?null:info(t);
-   return'<div class="rnd tg'+(I&&mi!==null&&mi>=4?' slow':'')+'"><div><b>'+esc(n)+'</b>'+(memOf(st,n).length?' <span class="small">'+esc(memOf(st,n).join(', '))+'</span>':'')+'<br><span class="small">'+(I?PT('post',LANG,{p:Math.floor(I.k/3)+1})+' '+'abc'[I.k%3]+') '+esc(THEME.posts[Math.floor(I.k/3)][li])+' · '+(mi===null?PT('notyet'):PT('since',LANG,{m:mi})):'✓ '+PT('done'))+'</span></div>'+(I?'<button class="ul" data-i="'+i+'" data-t="'+t+'">'+PT('unl')+'</button>':'')+'</div>'}).join('')+'<p class="small">'+PT('slow')+'</p></div>';
+   return'<div class="rnd tg'+(I&&mi!==null&&mi>=4?' slow':'')+'"><div><b>'+esc(n)+'</b>'+(memOf(st,n).length?' <span class="small">'+esc(memOf(st,n).join(', '))+'</span>':'')+'<br><span class="small">'+(I?PT('post',LANG,{p:postOf(I.k)+1})+' '+letterOf(I.k)+') '+esc(THEME.posts[postOf(I.k)][li])+' · '+(mi===null?PT('notyet'):PT('since',LANG,{m:mi})):'✓ '+PT('done'))+'</span></div>'+(I?'<button class="ul" data-i="'+i+'" data-t="'+t+'">'+PT('unl')+'</button>':'')+'</div>'}).join('')+'<p class="small">'+PT('slow')+'</p></div>';
   document.querySelectorAll('.ul').forEach(b=>b.onclick=()=>{const n=st.names[b.dataset.i];if(confirm(PT('unq',LANG,{n})))T.send('unlock',{pin,student:n,tile:+b.dataset.t})})};
  T.on('tres',p=>{if(!p||p.id!==id||auth)return;auth=!!p.ok;if(auth){sessionStorage.setItem('gwp-pin-'+ROOM,pin);draw()}else{pin='';msg=PT('wpin');login()}});
  T.on('state',p=>{if(!p||!Array.isArray(p.names)||!(THEMES[p.theme]||{}).paint)return;st={...p,solved:p.solved||{},age:p.age||{}};got=Date.now();const l=LANG;LANG=['de','it','en'].includes(p.lang)?p.lang:'de';if(!auth&&l!==LANG&&!pin)login();draw()});
@@ -526,16 +528,16 @@ function main(){
 
 /* ======== Themen (themes/*.js) ======== */
 /* ============ Thema: Funktionen (Gemälde-Modus, Gruppenarbeit) ============
-   5 Posten mit je 3 Aufgaben. Jede richtige Antwort färbt einen Pinselstrich des Gemäldes.
+   5 Posten mit 2 oder 3 Aufgaben. Jede richtige Antwort färbt einen Pinselstrich des Gemäldes.
    Voraussetzung: nur Pfeildiagramm, Funktionsnotation f(x) und Graph (kein Linientest, keine 𝔻/𝕎, keine Nullstellen). */
 (()=>{
-const TYPES=[1,2,3,4,5].flatMap(p=>['a','b','c'].map(s=>'p'+p+s));
+const TYPES=[1,2,3,4,5].flatMap(p=>['a','b','c'].map(s=>'p'+p+s)).filter(t=>t!=='p1b');/* p1b (Zahl x antippen) bewusst nicht angeboten */
 const li=()=>({de:0,it:1,en:2}[LANG]||0);
 const m=n=>String(n).replace('-','−');
 const TX={
  p1a:['Welche Pfeildiagramme stellen eine Funktion dar? Tippen Sie alle an.','Quali diagrammi a frecce rappresentano una funzione? Li tocchi tutti.','Which arrow diagrams show a function? Tap all of them.'],
  p1b:['Das ist keine Funktion. Tippen Sie auf die Zahl x, die das Problem verursacht.','Questa non è una funzione. Tocchi il numero x che crea il problema.','This is not a function. Tap the number x that causes the problem.'],
- p1c:['Entfernen Sie einen einzigen Pfeil, sodass eine Funktion entsteht. Tippen Sie auf den Pfeil.','Tolga una sola freccia in modo da ottenere una funzione. Tocchi la freccia.','Remove a single arrow so that you get a function. Tap the arrow.'],
+ p1c:['Das ist keine Funktion. Entfernen Sie einen einzigen Pfeil, sodass eine Funktion entsteht. Tippen Sie auf den Pfeil.','Questa non è una funzione. Tolga una sola freccia in modo da ottenere una funzione. Tocchi la freccia.','This is not a function. Remove a single arrow so that you get a function. Tap the arrow.'],
  p2a:['Berechnen Sie {q}.','Calcoli {q}.','Work out {q}.'],
  p2b:['Für welches x gilt {q}?','Per quale x vale {q}?','For which x is {q}?'],
  p2c:['Zeichnen Sie den Pfeil, der zu {q} gehört: Tippen Sie zuerst links, dann rechts.','Disegni la freccia che corrisponde a {q}: tocchi prima a sinistra, poi a destra.','Draw the arrow that belongs to {q}: tap on the left first, then on the right.'],
@@ -671,7 +673,7 @@ function ui(el,T,api){const c=T.c,y=T.type;const q={p2a:()=>k(fx(c.x0)),p2b:()=>
  case'p5c':tex('f(x)='+c.R.tex);add(log());numIn();break;
  case'f1':add('<div class="one">'+diaSVG(c.D,{w:300})+'</div>');numIn();break}}
 
-registerTheme({pos:3,id:'funktionen',paint:true,k:15,finale:['f1','f2','f3'],
+registerTheme({pos:3,id:'funktionen',paint:true,k:TYPES.length,finale:['f1','f2','f3'],
  name:{de:'Funktionen (Gruppen malen ein Gemälde)',it:'Funzioni (i gruppi colorano un dipinto)',en:'Functions (groups colour a painting)'},
  icon:'f(x)',types:TYPES,order:TYPES,groups:{},labels:{},
  posts:[['Pfeildiagramm','Diagramma a frecce','Arrow diagram'],['Funktionsnotation','Notazione f(x)','Function notation'],['Vom Term zum Graphen','Dal termine al grafico','From rule to graph'],['Graph lesen','Leggere il grafico','Reading the graph'],['Geheime Maschine','Macchina segreta','Secret machine']],

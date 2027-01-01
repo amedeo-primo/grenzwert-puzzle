@@ -1,14 +1,14 @@
 /* ============ Thema: Funktionen (Gemälde-Modus, Gruppenarbeit) ============
-   5 Posten mit je 3 Aufgaben. Jede richtige Antwort färbt einen Pinselstrich des Gemäldes.
+   5 Posten mit 2 oder 3 Aufgaben. Jede richtige Antwort färbt einen Pinselstrich des Gemäldes.
    Voraussetzung: nur Pfeildiagramm, Funktionsnotation f(x) und Graph (kein Linientest, keine 𝔻/𝕎, keine Nullstellen). */
 (()=>{
-const TYPES=[1,2,3,4,5].flatMap(p=>['a','b','c'].map(s=>'p'+p+s));
+const TYPES=[1,2,3,4,5].flatMap(p=>['a','b','c'].map(s=>'p'+p+s)).filter(t=>t!=='p1b');/* p1b (Zahl x antippen) bewusst nicht angeboten */
 const li=()=>({de:0,it:1,en:2}[LANG]||0);
 const m=n=>String(n).replace('-','−');
 const TX={
  p1a:['Welche Pfeildiagramme stellen eine Funktion dar? Tippen Sie alle an.','Quali diagrammi a frecce rappresentano una funzione? Li tocchi tutti.','Which arrow diagrams show a function? Tap all of them.'],
  p1b:['Das ist keine Funktion. Tippen Sie auf die Zahl x, die das Problem verursacht.','Questa non è una funzione. Tocchi il numero x che crea il problema.','This is not a function. Tap the number x that causes the problem.'],
- p1c:['Entfernen Sie einen einzigen Pfeil, sodass eine Funktion entsteht. Tippen Sie auf den Pfeil.','Tolga una sola freccia in modo da ottenere una funzione. Tocchi la freccia.','Remove a single arrow so that you get a function. Tap the arrow.'],
+ p1c:['Das ist keine Funktion. Entfernen Sie einen einzigen Pfeil, sodass eine Funktion entsteht. Tippen Sie auf den Pfeil.','Questa non è una funzione. Tolga una sola freccia in modo da ottenere una funzione. Tocchi la freccia.','This is not a function. Remove a single arrow so that you get a function. Tap the arrow.'],
  p2a:['Berechnen Sie {q}.','Calcoli {q}.','Work out {q}.'],
  p2b:['Für welches x gilt {q}?','Per quale x vale {q}?','For which x is {q}?'],
  p2c:['Zeichnen Sie den Pfeil, der zu {q} gehört: Tippen Sie zuerst links, dann rechts.','Disegni la freccia che corrisponde a {q}: tocchi prima a sinistra, poi a destra.','Draw the arrow that belongs to {q}: tap on the left first, then on the right.'],
@@ -144,7 +144,7 @@ function ui(el,T,api){const c=T.c,y=T.type;const q={p2a:()=>k(fx(c.x0)),p2b:()=>
  case'p5c':tex('f(x)='+c.R.tex);add(log());numIn();break;
  case'f1':add('<div class="one">'+diaSVG(c.D,{w:300})+'</div>');numIn();break}}
 
-registerTheme({pos:3,id:'funktionen',paint:true,k:15,finale:['f1','f2','f3'],
+registerTheme({pos:3,id:'funktionen',paint:true,k:TYPES.length,finale:['f1','f2','f3'],
  name:{de:'Funktionen (Gruppen malen ein Gemälde)',it:'Funzioni (i gruppi colorano un dipinto)',en:'Functions (groups colour a painting)'},
  icon:'f(x)',types:TYPES,order:TYPES,groups:{},labels:{},
  posts:[['Pfeildiagramm','Diagramma a frecce','Arrow diagram'],['Funktionsnotation','Notazione f(x)','Function notation'],['Vom Term zum Graphen','Dal termine al grafico','From rule to graph'],['Graph lesen','Leggere il grafico','Reading the graph'],['Geheime Maschine','Macchina segreta','Secret machine']],

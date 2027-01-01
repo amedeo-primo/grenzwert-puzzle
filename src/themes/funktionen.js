@@ -1,5 +1,5 @@
 /* ============ Thema: Funktionen (Gemälde-Modus, Gruppenarbeit) ============
-   6 Posten mit 2 oder 3 Aufgaben (Reihenfolge: PLAN). Jede richtige Antwort färbt einen Pinselstrich des Gemäldes.
+   6 Posten mit 2 oder 3 Aufgaben (Reihenfolge: PLAN). Ist ein Posten gelöst, färbt die Gruppe mit dem Pinsel einen Teil des Gemäldes.
    Voraussetzung: nur Pfeildiagramm, Funktionsnotation f(x) und Graph (kein Linientest, keine 𝔻/𝕎, keine Nullstellen). */
 (()=>{
 /* Posten und ihre Aufgaben in der gestellten Reihenfolge; p1b (Zahl x antippen) und b2 (Aussagen markieren) bewusst nicht angeboten */
@@ -8,32 +8,32 @@ const TYPES=PLAN.flat();
 const li=()=>({de:0,it:1,en:2}[LANG]||0);
 const m=n=>String(n).replace('-','−');
 const TX={
- p3ok:['Richtig! So sieht der ganze Graph von f aus. Ihre drei Punkte liegen darauf.','Giusto! Ecco tutto il grafico di f. I vostri tre punti ci stanno sopra.','Correct! This is the whole graph of f. Your three points lie on it.'],
- b3:['Lesen Sie aus dem Pfeildiagramm ab und füllen Sie die Lücken: Tippen Sie auf die passenden Zahlen.','Legga dal diagramma a frecce e completi gli spazi: tocchi i numeri giusti.','Read from the arrow diagram and fill the gaps: tap the right numbers.'],
- b1:['Ergänzen Sie den Text zu {q}: Tippen Sie die passenden Wörter der Reihe nach an. Tippen auf ein eingesetztes Wort löscht es.','Completi il testo su {q}: tocchi le parole giuste in ordine. Toccando una parola inserita la si cancella.','Complete the text about {q}: tap the right words in order. Tap a word in the text to delete it.'],
- b2:['Welche Aussagen folgen sicher aus {q}? Markieren Sie alle richtigen.','Quali affermazioni seguono con certezza da {q}? Segni tutte quelle corrette.','Which statements definitely follow from {q}? Mark all the correct ones.'],
- p1a:['Welche Pfeildiagramme stellen eine Funktion dar? Tippen Sie alle an.','Quali diagrammi a frecce rappresentano una funzione? Li tocchi tutti.','Which arrow diagrams show a function? Tap all of them.'],
- p1b:['Das ist keine Funktion. Tippen Sie auf die Zahl x, die das Problem verursacht.','Questa non è una funzione. Tocchi il numero x che crea il problema.','This is not a function. Tap the number x that causes the problem.'],
- p1c:['Das ist keine Funktion. Entfernen Sie einen einzigen Pfeil, sodass eine Funktion entsteht. Tippen Sie auf den Pfeil.','Questa non è una funzione. Tolga una sola freccia in modo da ottenere una funzione. Tocchi la freccia.','This is not a function. Remove a single arrow so that you get a function. Tap the arrow.'],
- p2a:['Berechnen Sie {q}.','Calcoli {q}.','Work out {q}.'],
+ p3ok:['Richtig! So sieht der ganze Graph von f aus. Eure drei Punkte liegen darauf.','Giusto! Ecco tutto il grafico di f. I vostri tre punti ci stanno sopra.','Correct! This is the whole graph of f. Your three points lie on it.'],
+ b3:['Lest aus dem Pfeildiagramm ab und füllt die Lücken: Tippt auf die passenden Zahlen.','Leggete dal diagramma a frecce e completate gli spazi: toccate i numeri giusti.','Read from the arrow diagram and fill the gaps: tap the right numbers.'],
+ b1:['Ergänzt den Text zu {q}: Tippt die passenden Wörter der Reihe nach an. Tippen auf ein eingesetztes Wort löscht es.','Completate il testo su {q}: toccate le parole giuste in ordine. Toccando una parola inserita la si cancella.','Complete the text about {q}: tap the right words in order. Tap a word in the text to delete it.'],
+ b2:['Welche Aussagen folgen sicher aus {q}? Markiert alle richtigen.','Quali affermazioni seguono con certezza da {q}? Segnate tutte quelle corrette.','Which statements definitely follow from {q}? Mark all the correct ones.'],
+ p1a:['Welche Pfeildiagramme stellen eine Funktion dar? Tippt alle an.','Quali diagrammi a frecce rappresentano una funzione? Toccateli tutti.','Which arrow diagrams show a function? Tap all of them.'],
+ p1b:['Das ist keine Funktion. Tippt auf die Zahl x, die das Problem verursacht.','Questa non è una funzione. Toccate il numero x che crea il problema.','This is not a function. Tap the number x that causes the problem.'],
+ p1c:['Das ist keine Funktion. Entfernt einen einzigen Pfeil, sodass eine Funktion entsteht. Tippt auf den Pfeil.','Questa non è una funzione. Togliete una sola freccia in modo da ottenere una funzione. Toccate la freccia.','This is not a function. Remove a single arrow so that you get a function. Tap the arrow.'],
+ p2a:['Berechnet {q}.','Calcolate {q}.','Work out {q}.'],
  p2b:['Für welches x gilt {q}?','Per quale x vale {q}?','For which x is {q}?'],
- p2c:['Zeichnen Sie den Pfeil, der zu {q} gehört: Tippen Sie zuerst links, dann rechts.','Disegni la freccia che corrisponde a {q}: tocchi prima a sinistra, poi a destra.','Draw the arrow that belongs to {q}: tap on the left first, then on the right.'],
- p3a:['Zeichnen Sie die Punkte des Graphen für {q}. Nochmals tippen löscht einen Punkt.','Disegni i punti del grafico per {q}. Toccando di nuovo il punto si cancella.','Plot the points of the graph for {q}. Tap again to delete a point.'],
- p3b:['Welche Punkte liegen auf dem Graphen von f? Tippen Sie alle an.','Quali punti appartengono al grafico di f? Li tocchi tutti.','Which points lie on the graph of f? Tap all of them.'],
+ p2c:['Zeichnet den Pfeil, der zu {q} gehört: Tippt zuerst links, dann rechts.','Disegnate la freccia che corrisponde a {q}: toccate prima a sinistra, poi a destra.','Draw the arrow that belongs to {q}: tap on the left first, then on the right.'],
+ p3a:['Zeichnet die Punkte des Graphen für {q}. Nochmals tippen löscht einen Punkt.','Disegnate i punti del grafico per {q}. Toccando di nuovo il punto si cancella.','Plot the points of the graph for {q}. Tap again to delete a point.'],
+ p3b:['Welche Punkte liegen auf dem Graphen von f? Tippt alle an.','Quali punti appartengono al grafico di f? Toccateli tutti.','Which points lie on the graph of f? Tap all of them.'],
  p3c:['Welches Pfeildiagramm passt zum Graphen?','Quale diagramma a frecce corrisponde al grafico?','Which arrow diagram matches the graph?'],
- p4a:['Lesen Sie {q} aus dem Graphen ab.','Legga {q} dal grafico.','Read {q} from the graph.'],
- p4b:['Für welche x gilt {q}? Tippen Sie alle an.','Per quali x vale {q}? Li tocchi tutti.','For which x is {q}? Tap all of them.'],
- p4c:['Ordnen Sie die Werte mithilfe des Graphen: Tippen Sie zuerst auf den kleinsten.','Ordini i valori con l’aiuto del grafico: tocchi prima il più piccolo.','Use the graph to order the values: tap the smallest one first.'],
- m1:['Maschine f versteckt eine Regel. Geben Sie mindestens drei Zahlen ein und finden Sie die Regel.','La macchina f nasconde una regola. Inserite almeno tre numeri e trovate la regola.','Machine f hides a rule. Enter at least three numbers and find the rule.'],
- m2:['Maschine g rechnet anders als Maschine f. Geben Sie mindestens drei Zahlen ein und finden Sie die Regel.','La macchina g calcola in modo diverso dalla macchina f. Inserite almeno tre numeri e trovate la regola.','Machine g works differently from machine f. Enter at least three numbers and find the rule.'],
- m3:['Welcher Graph gehört zu welcher Funktion? Ordnen Sie f und g zu. Zwei Graphen bleiben übrig.','Quale grafico appartiene a quale funzione? Abbinate f e g. Due grafici restano liberi.','Which graph belongs to which function? Match f and g. Two graphs are left over.'],
+ p4a:['Lest {q} aus dem Graphen ab.','Leggete {q} dal grafico.','Read {q} from the graph.'],
+ p4b:['Für welche x gilt {q}? Tippt alle an.','Per quali x vale {q}? Toccateli tutti.','For which x is {q}? Tap all of them.'],
+ p4c:['Ordnet die Werte mithilfe des Graphen: Tippt zuerst auf den kleinsten.','Ordinate i valori con l’aiuto del grafico: toccate prima il più piccolo.','Use the graph to order the values: tap the smallest one first.'],
+ m1:['Maschine f versteckt eine Regel. Gebt mindestens drei Zahlen ein und findet die Regel.','La macchina f nasconde una regola. Inserite almeno tre numeri e trovate la regola.','Machine f hides a rule. Enter at least three numbers and find the rule.'],
+ m2:['Maschine g rechnet anders als Maschine f. Gebt mindestens drei Zahlen ein und findet die Regel.','La macchina g calcola in modo diverso dalla macchina f. Inserite almeno tre numeri e trovate la regola.','Machine g works differently from machine f. Enter at least three numbers and find the rule.'],
+ m3:['Welcher Graph gehört zu welcher Funktion? Ordnet f und g zu. Zwei Graphen bleiben übrig.','Quale grafico appartiene a quale funzione? Abbinate f e g. Due grafici restano liberi.','Which graph belongs to which function? Match f and g. Two graphs are left over.'],
  f1:['Auf welche Zahl zeigen die meisten Pfeile?','A quale numero arrivano più frecce?','Which number do most arrows point to?'],
- f2:['Berechnen Sie {q}.','Calcolate {q}.','Work out {q}.'],
+ f2:['Berechnet {q}.','Calcolate {q}.','Work out {q}.'],
  f3:['Welches ist das grösste x mit {q}?','Qual è il più grande x con {q}?','What is the largest x with {q}?'],
  and:['und','e','and'],norule:['Diese Regel kann ich nicht lesen. Beispiel: 3x + 2','Non riesco a leggere questa regola. Esempio: 3x + 2','I cannot read this rule. Example: 3x + 2'],
  nofit:['Die Regel passt nicht zu {q}.','La regola non va bene per {q}.','The rule does not fit {q}.'],
- fitall:['Die Regel passt zu Ihren Zahlen, aber nicht zu allen. Testen Sie weitere Zahlen.','La regola va bene per i vostri numeri, ma non per tutti. Provate altri numeri.','The rule fits your numbers, but not all numbers. Try more.'],
- more:['Geben Sie zuerst mindestens drei verschiedene Zahlen ein.','Inserite prima almeno tre numeri diversi.','First enter at least three different numbers.']};
+ fitall:['Die Regel passt zu euren Zahlen, aber nicht zu allen. Testet weitere Zahlen.','La regola va bene per i vostri numeri, ma non per tutti. Provate altri numeri.','The rule fits your numbers, but not all numbers. Try more.'],
+ more:['Gebt zuerst mindestens drei verschiedene Zahlen ein.','Inserite prima almeno tre numeri diversi.','First enter at least three different numbers.']};
 const t=(k,q)=>TX[k][li()].replace(/(^|\s)([xfg])(?=[\s,.?])/g,'$1<i>$2</i>').split('{q}').join(q==null?'':q);
 /* Lückentext: _ = Lücke; Wörter 0/1 gehören zum Input, 2/3 zum Output, 4 zu f(x), 5 ist falsch */
 const GAP={words:[['Input','Stelle','Output','Funktionswert','von','mal'],['input','punto x','output','valore della funzione','di','per'],['input','x-value','output','function value','of','times']],
@@ -51,22 +51,22 @@ const SAY={yes:[['An der Stelle {p} hat <i>f</i> den Funktionswert {q}.','Nel pu
   ['Der Punkt {Q} liegt auf dem Graphen von <i>f</i>.','Il punto {Q} appartiene al grafico di <i>f</i>.','The point {Q} lies on the graph of <i>f</i>.'],
   ['Keine andere Stelle hat den Funktionswert {q}.','Nessun altro punto ha il valore {q}.','No other x-value has the function value {q}.']]};
 const HINT={
- b3:['In der Klammer steht die Zahl links, das Resultat steht rechts. Bei f(f(x)) zuerst innen: Suchen Sie das erste Resultat wieder links und folgen Sie dem nächsten Pfeil.','Tra parentesi c’è il numero a sinistra, il risultato è a destra. Per f(f(x)) si comincia dall’interno: cerchi il primo risultato di nuovo a sinistra e segua la freccia successiva.','The number in the brackets is on the left, the result is on the right. For f(f(x)) start inside: find the first result on the left again and follow the next arrow.'],
+ b3:['In der Klammer steht die Zahl links, das Resultat steht rechts. Bei f(f(x)) zuerst innen: Sucht das erste Resultat wieder links und folgt dem nächsten Pfeil.','Tra parentesi c’è il numero a sinistra, il risultato è a destra. Per f(f(x)) si comincia dall’interno: cercate il primo risultato di nuovo a sinistra e seguite la freccia successiva.','The number in the brackets is on the left, the result is on the right. For f(f(x)) start inside: find the first result on the left again and follow the next arrow.'],
  b1:['In der Klammer steht, was man in die Maschine eingibt. Nach dem Gleichheitszeichen steht, was herauskommt.','Tra parentesi c’è ciò che si inserisce nella macchina. Dopo l’uguale c’è ciò che esce.','The brackets show what goes into the machine. After the equals sign is what comes out.'],
  b2:['Die Zahl in der Klammer ist der Input. Mehrere Stellen können denselben Funktionswert haben.','Il numero tra parentesi è l’input. Più punti possono avere lo stesso valore.','The number in the brackets is the input. Several x-values can have the same function value.'],
  p1a:['Bei einer Funktion geht von jeder Zahl links genau ein Pfeil aus. Rechts dürfen mehrere Pfeile ankommen.','In una funzione da ogni numero a sinistra parte esattamente una freccia. A destra possono arrivarne più di una.','In a function exactly one arrow leaves each number on the left. Several arrows may arrive at a number on the right.'],
- p2a:['Setzen Sie die Zahl mit Klammern ein. Das Quadrat einer negativen Zahl ist positiv.','Sostituisca il numero tra parentesi. Il quadrato di un numero negativo è positivo.','Substitute the number in brackets. The square of a negative number is positive.'],
- p2b:['Hier ist das Resultat gegeben und x gesucht: Lösen Sie die Gleichung.','Qui il risultato è dato e si cerca x: risolva l’equazione.','Here the result is given and x is wanted: solve the equation.'],
+ p2a:['Setzt die Zahl mit Klammern ein. Das Quadrat einer negativen Zahl ist positiv.','Sostituite il numero tra parentesi. Il quadrato di un numero negativo è positivo.','Substitute the number in brackets. The square of a negative number is positive.'],
+ p2b:['Hier ist das Resultat gegeben und x gesucht: Löst die Gleichung.','Qui il risultato è dato e si cerca x: risolvete l’equazione.','Here the result is given and x is wanted: solve the equation.'],
  p2c:['In der Klammer steht x. Dort beginnt der Pfeil.','Tra parentesi c’è x. La freccia parte da lì.','The number in the brackets is x. The arrow starts there.'],
- p3a:['Berechnen Sie zu jedem x den Wert f(x). Der Punkt hat die Koordinaten (x; f(x)).','Calcoli f(x) per ogni x. Il punto ha coordinate (x; f(x)).','Work out f(x) for each x. The point has coordinates (x; f(x)).'],
- p3b:['Setzen Sie die erste Koordinate für x ein. Kommt die zweite Koordinate heraus?','Sostituisca la prima coordinata a x. Si ottiene la seconda?','Substitute the first coordinate for x. Do you get the second one?'],
- p3c:['Lesen Sie zu jedem x links die Höhe des Graphen ab.','Per ogni x a sinistra legga l’altezza del grafico.','For each x on the left, read off the height of the graph.'],
- p4a:['Gehen Sie auf der x-Achse zu dieser Zahl, dann senkrecht zum Graphen und lesen Sie y ab.','Vada a questo numero sull’asse x, poi in verticale fino al grafico e legga y.','Go to this number on the x-axis, then vertically to the graph, and read off y.'],
- p4b:['Gesucht sind alle Punkte des Graphen auf dieser Höhe. Lesen Sie ihre x-Werte ab.','Si cercano tutti i punti del grafico a questa altezza. Legga i loro valori x.','You want all points of the graph at this height. Read off their x-values.'],
- p4c:['Vergleichen Sie die Höhe des Graphen an den drei Stellen.','Confronti l’altezza del grafico nei tre punti.','Compare the height of the graph at the three places.'],
- m1:['Testen Sie 0, 1 und 2. Um wie viel ändert sich das Resultat bei jedem Schritt? Was kommt bei 0 heraus?','Provate 0, 1 e 2. Di quanto cambia il risultato a ogni passo? Che cosa esce con 0?','Try 0, 1 and 2. How much does the result change at each step? What comes out for 0?'],
- m2:['Testen Sie 2 und −2: Was fällt auf? Das Resultat ändert sich nicht gleichmässig. Denken Sie an x².','Provate 2 e −2: che cosa notate? Il risultato non cambia in modo regolare. Pensate a x².','Try 2 and −2: what do you notice? The result does not change evenly. Think of x².'],
- m3:['Berechnen Sie für jede Funktion zwei Werte, zum Beispiel an den Stellen 0 und 1. Suchen Sie diese Punkte in den Graphen.','Calcolate due valori per ogni funzione, per esempio per x = 0 e x = 1. Cercate questi punti nei grafici.','Work out two values for each function, for example at 0 and 1. Look for these points in the graphs.']};
+ p3a:['Berechnet zu jedem x den Wert f(x). Der Punkt hat die Koordinaten (x; f(x)).','Calcolate f(x) per ogni x. Il punto ha coordinate (x; f(x)).','Work out f(x) for each x. The point has coordinates (x; f(x)).'],
+ p3b:['Setzt die erste Koordinate für x ein. Kommt die zweite Koordinate heraus?','Sostituite la prima coordinata a x. Si ottiene la seconda?','Substitute the first coordinate for x. Do you get the second one?'],
+ p3c:['Lest zu jedem x links die Höhe des Graphen ab.','Per ogni x a sinistra leggete l’altezza del grafico.','For each x on the left, read off the height of the graph.'],
+ p4a:['Geht auf der x-Achse zu dieser Zahl, dann senkrecht zum Graphen und lest y ab.','Andate a questo numero sull’asse x, poi in verticale fino al grafico e leggete y.','Go to this number on the x-axis, then vertically to the graph, and read off y.'],
+ p4b:['Gesucht sind alle Punkte des Graphen auf dieser Höhe. Lest ihre x-Werte ab.','Si cercano tutti i punti del grafico a questa altezza. Leggete i loro valori x.','You want all points of the graph at this height. Read off their x-values.'],
+ p4c:['Vergleicht die Höhe des Graphen an den drei Stellen.','Confrontate l’altezza del grafico nei tre punti.','Compare the height of the graph at the three places.'],
+ m1:['Testet 0, 1 und 2. Um wie viel ändert sich das Resultat bei jedem Schritt? Was kommt bei 0 heraus?','Provate 0, 1 e 2. Di quanto cambia il risultato a ogni passo? Che cosa esce con 0?','Try 0, 1 and 2. How much does the result change at each step? What comes out for 0?'],
+ m2:['Testet 2 und −2: Was fällt auf? Das Resultat ändert sich nicht gleichmässig. Denkt an x².','Provate 2 e −2: che cosa notate? Il risultato non cambia in modo regolare. Pensate a x².','Try 2 and −2: what do you notice? The result does not change evenly. Think of x².'],
+ m3:['Berechnet für jede Funktion zwei Werte, zum Beispiel an den Stellen 0 und 1. Sucht diese Punkte in den Graphen.','Calcolate due valori per ogni funzione, per esempio per x = 0 e x = 1. Cercate questi punti nei grafici.','Work out two values for each function, for example at 0 and 1. Look for these points in the graphs.']};
 HINT.p1b=HINT.p1c=HINT.p1a;
 
 /* ---------- Regeln lesen: + − · / ^, Klammern, 2x, x² ---------- */
@@ -187,5 +187,5 @@ registerTheme({pos:3,id:'funktionen',paint:true,k:TYPES.length,finale:['f1','f2'
  icon:'f(x)',types:TYPES,plan:PLAN,order:TYPES,groups:{},labels:{},
  posts:[['Pfeildiagramm','Diagramma a frecce','Arrow diagram'],['Begriffe und f(x)','Termini e f(x)','Terms and f(x)'],['Funktionsgleichung','Equazione della funzione','Function equation'],['Vom Term zum Graphen','Dal termine al grafico','From rule to graph'],['Graph lesen','Leggere il grafico','Reading the graph'],['Zwei geheime Maschinen','Due macchine segrete','Two secret machines']],
  task,ui,hints:{},
- invalid:{de:'Bitte eine Zahl eingeben.',it:'Inserisca un numero.',en:'Please enter a number.'}});
+ invalid:{de:'Bitte eine Zahl eingeben.',it:'Inserite un numero.',en:'Please enter a number.'}});
 })();

@@ -104,7 +104,9 @@ body.thm .gm{min-height:36px;padding:2px 10px;text-align:left;font-size:16px;ove
 .dia,.cs,.mach{display:block;width:100%;height:auto;margin:0 auto;font-family:"STIX Two Text","Cambria","Georgia",serif}.cs{max-width:440px}.one .dia{max-width:360px}.mach{max-width:380px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{flex:1 1 0;min-width:84px;background:#fff}.op3{padding:4px 2px}.opt{font-size:20px;padding:10px 4px}.opts .opt{flex-basis:128px}.opt .rk:empty{display:none}
 .opts .on,.mk .on{background:#dbe7fb;border:2px solid #1f3a93}.rk{font-style:normal;font-weight:bold;color:#1f3a93}
-.cloze{font-size:20px;line-height:2.1}.cloze p{margin:4px 0}.gap{min-width:92px;min-height:36px;padding:0 10px;margin:0 3px;border:0;border-bottom:2.5px solid #1f3a93;border-radius:6px 6px 0 0;background:#eef3fc;font-weight:bold;color:#1f3a93;vertical-align:baseline}.gap.nx{background:#ffe9a8}.gap.num{min-width:54px}.eqs{display:flex;flex-wrap:wrap;gap:0 26px}.nb0 button{min-width:52px;padding:8px 6px}.nxt{display:block;width:100%;margin-top:10px;font-size:20px;font-weight:normal}.grow>path[stroke="#1f3a93"]{stroke-dasharray:1200;animation:grow 1.4s ease-out}@keyframes grow{from{stroke-dashoffset:1200}}@media(prefers-reduced-motion:reduce){.grow>path{animation:none!important}}
+.cloze{font-size:20px;line-height:2.1}.cloze p{margin:4px 0}.gap{min-width:92px;min-height:36px;padding:0 10px;margin:0 3px;border:0;border-bottom:2.5px solid #1f3a93;border-radius:6px 6px 0 0;background:#eef3fc;font-weight:bold;color:#1f3a93;vertical-align:baseline}.gap.nx{background:#ffe9a8}.gap.num{min-width:54px}.eqs{display:flex;flex-wrap:wrap;gap:0 26px}.nb0 button{min-width:52px;padding:8px 6px}.brush{text-align:center;padding:22px 16px}.brush h2{font-size:38px;margin:0 0 6px;color:#1f3a93}.brush p{font-size:20px;margin:0 auto 14px;max-width:30em}#bru{border:0;background:#fff6dd;border-radius:50%;width:min(260px,70vw);height:min(260px,70vw);padding:22px;box-shadow:0 6px 20px #0003;animation:brp 1.5s ease-in-out infinite}#bru svg{width:100%;height:100%;display:block}#bru .bs{stroke-dasharray:190;stroke-dashoffset:190}#bru.go{animation:none}#bru.go .bs{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s ease-out}#bru.go .bb{animation:brm 1.2s ease-out}@keyframes brp{50%{transform:scale(1.06)}}@keyframes brm{0%{transform:translate(-34px,0)}100%{transform:translate(60px,4px)}}@media(prefers-reduced-motion:reduce){#bru,#bru.go .bb{animation:none}}
+.rev{text-align:center}.rev h2{font-size:34px;margin:4px 0;color:#1f3a93}.rev p{font-size:20px;margin:0 0 6px}.rpc svg{width:130px;height:130px}.rev .ri{width:100%;font-size:26px;text-align:center;margin-bottom:8px}.rev .rvb{width:100%;font-size:20px;margin-top:8px}
+.nxt{display:block;width:100%;margin-top:10px;font-size:20px;font-weight:normal}.grow>path[stroke="#1f3a93"]{stroke-dasharray:1200;animation:grow 1.4s ease-out}@keyframes grow{from{stroke-dashoffset:1200}}@media(prefers-reduced-motion:reduce){.grow>path{animation:none!important}}
 .mrules{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:19px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;text-align:center}.mch{display:flex;gap:6px;margin-top:6px}.mch button{flex:1;padding:4px}.mch .on{background:#dbe7fb;border:2px solid #1f3a93}
 .bank{display:flex;flex-wrap:wrap;gap:8px}.bank button{font-size:19px}.bank button:disabled{opacity:.3}.says{display:flex;flex-direction:column;gap:8px}.say{text-align:left;font-size:19px;padding:10px 14px}.say.on{background:#dbe7fb;border:2px solid #1f3a93;padding:9px 13px}
 .tap{cursor:pointer}.tap.sel1 text{fill:#c0392b;font-weight:bold}.tap.sel1 circle{fill:#fbe3e0}.tap.sel1 line:first-child{stroke:#c0392b;stroke-width:4.5}
@@ -171,17 +173,17 @@ const same=(a,b)=>a===b||(isFinite(a)&&isFinite(b)&&Math.abs(a-b)<1e-6);
 /* ---------- Sprachen ---------- */
 const I18N={
 de:{reduce:'Bitte vollständig kürzen (z. B. 2/3 statt 4/6, 2 statt 4/2).',author:'Autor: Amedeo Primo · erstellt mit Claude · 2027',held:'Aufbewahrt in:',step:'Aufgabe {i} von {n}',bonus:'Bonus',prog:'Fortschritt',code:'Code',shown:'{n} von {N} Kacheln aufgedeckt',last:'Zuletzt gelöst',tile:'Kachel',teach:'Lehrer-Modus (Kachel antippen = aufdecken)',full:'⛶ Vollbild',newr:'Neue Runde',reveal:'Kachel {n} aufdecken?',teacher:'Lehrperson',
- connect:'Verbinde mit dem Beamer …',needb:'Die Lehrperson muss die Runde am Beamer geöffnet haben.',pick:'Wählen Sie Ihren Namen:',switchn:'Name wechseln',
- mine:'Ihre Kacheln: <b>{d} von {m}</b> gelöst. {instr}',done:'Fertig!',openl:'Es gibt noch freie Bonusteile. Übernehmen Sie eines:',none:'Schauen Sie am Beamer, wer noch nicht fertig ist, und helfen Sie dieser Person direkt an ihrem Platz.',
- solved:'✓ aufgedeckt',by:'von',pend:'✓ richtig, wird übermittelt …',res:'Resultat',check:'Prüfen',invalid:'Bitte eine Zahl, einen Bruch oder ±∞ eingeben.',right:'Richtig! Ihre Kachel wird aufgedeckt …',wrong:'Falsch. Versuchen Sie es nochmals.',tip:'Tipp:',app:'Kontrollieren Sie Ihre Rechnung mit der Analysis-App (Rechenschritte).',},
-it:{reduce:'Semplifichi completamente la frazione (p. es. 2/3 invece di 4/6, 2 invece di 4/2).',author:'Autore: Amedeo Primo · creato con Claude · 2027',held:'Conservato presso:',step:'Esercizio {i} di {n}',bonus:'Bonus',prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
- connect:'Collegamento al proiettore …',needb:'Il docente deve aver aperto la partita sul proiettore.',pick:'Scelga il Suo nome:',switchn:'Cambia nome',
- mine:'Le Sue tessere: <b>{d} di {m}</b> risolte. {instr}',done:'Finito!',openl:'Ci sono ancora tessere bonus libere. Ne prenda una:',none:'Guardi al Beamer chi non ha ancora finito e vada ad aiutarlo al suo posto.',
- solved:'✓ scoperta',by:'da',pend:'✓ giusto, invio in corso …',res:'Risultato',check:'Controlla',invalid:'Inserisca un numero, una frazione oppure ±∞.',right:'Giusto! La Sua tessera viene scoperta …',wrong:'Sbagliato. Riprovi.',tip:'Suggerimento:',app:'Controlli il Suo calcolo con la Analysis-App (Rechenschritte).',},
+ connect:'Verbinde mit dem Beamer …',needb:'Die Lehrperson muss die Runde am Beamer geöffnet haben.',pick:'Wähle deinen Namen:',switchn:'Name wechseln',
+ mine:'Deine Kacheln: <b>{d} von {m}</b> gelöst. {instr}',done:'Fertig!',openl:'Es gibt noch freie Bonusteile. Übernimm eines:',none:'Schau am Beamer, wer noch nicht fertig ist, und hilf dieser Person direkt an ihrem Platz.',
+ solved:'✓ aufgedeckt',by:'von',pend:'✓ richtig, wird übermittelt …',res:'Resultat',check:'Prüfen',invalid:'Bitte eine Zahl, einen Bruch oder ±∞ eingeben.',right:'Richtig!',wrong:'Falsch. Versuche es nochmals.',tip:'Tipp:',app:'Kontrolliere deine Rechnung mit der Analysis-App (Rechenschritte).',},
+it:{reduce:'Semplifica completamente la frazione (p. es. 2/3 invece di 4/6, 2 invece di 4/2).',author:'Autore: Amedeo Primo · creato con Claude · 2027',held:'Conservato presso:',step:'Esercizio {i} di {n}',bonus:'Bonus',prog:'Avanzamento',code:'Codice',shown:'{n} di {N} tessere scoperte',last:'Risolte di recente',tile:'Tessera',teach:'Modalità docente (toccare una tessera = scoprirla)',full:'⛶ Schermo intero',newr:'Nuova partita',reveal:'Scoprire la tessera {n}?',teacher:'Docente',
+ connect:'Collegamento al proiettore …',needb:'Il docente deve aver aperto la partita sul proiettore.',pick:'Scegli il tuo nome:',switchn:'Cambia nome',
+ mine:'Le tue tessere: <b>{d} di {m}</b> risolte. {instr}',done:'Finito!',openl:'Ci sono ancora tessere bonus libere. Prendine una:',none:'Guarda al Beamer chi non ha ancora finito e vai ad aiutarlo al suo posto.',
+ solved:'✓ scoperta',by:'da',pend:'✓ giusto, invio in corso …',res:'Risultato',check:'Controlla',invalid:'Inserisci un numero, una frazione oppure ±∞.',right:'Giusto!',wrong:'Sbagliato. Riprova.',tip:'Suggerimento:',app:'Controlla il tuo calcolo con la Analysis-App (Rechenschritte).',},
 en:{reduce:'Please reduce the fraction fully (e.g. 2/3 instead of 4/6, 2 instead of 4/2).',author:'Author: Amedeo Primo · made with Claude · 2027',held:'Held at:',step:'Task {i} of {n}',bonus:'Bonus',prog:'Progress',code:'Code',shown:'{n} of {N} tiles revealed',last:'Recently solved',tile:'Tile',teach:'Teacher mode (tap a tile = reveal it)',full:'⛶ Full screen',newr:'New round',reveal:'Reveal tile {n}?',teacher:'Teacher',
  connect:'Connecting to the projector …',needb:'Your teacher must have opened the round on the projector.',pick:'Choose your name:',switchn:'Change name',
  mine:'Your tiles: <b>{d} of {m}</b> solved. {instr}',done:'Done!',openl:'There are still free bonus tiles. Take one:',none:'Look at the projector to see who has not finished yet, and go and help them at their place.',
- solved:'✓ revealed',by:'by',pend:'✓ correct, sending …',res:'Result',check:'Check',invalid:'Please enter a number, a fraction or ±∞.',right:'Correct! Your tile is being revealed …',wrong:'Wrong. Try again.',tip:'Hint:',app:'Check your work with the Analysis-App (Rechenschritte).',}};
+ solved:'✓ revealed',by:'by',pend:'✓ correct, sending …',res:'Result',check:'Check',invalid:'Please enter a number, a fraction or ±∞.',right:'Correct!',wrong:'Wrong. Try again.',tip:'Hint:',app:'Check your work with the Analysis-App (Rechenschritte).',}};
 let LANG='de';const L=(k,v)=>{let t=(I18N[LANG]||I18N.de)[k];if(t==null)t=I18N.de[k];if(v)for(const x in v)t=t.split('{'+x+'}').join(v[x]);return t};
 const LANGS=[['de','Deutsch'],['it','Italiano'],['en','English']];
 /* ---------- Kachel-Zuteilung ---------- */
@@ -336,7 +338,7 @@ function viewCreate(){let thId=THEMES[localStorage.getItem('gwp-theme')]?localSt
  const paintInfo=()=>{if(!THEME.paint)return;const i={de:0,it:1,en:2}[ULANG],A=GR.flat(),G=GR.length,cnt={};GR.forEach(g=>cnt[g.length]=(cnt[g.length]||0)+1);
   $('gprev').innerHTML=G?'<p class="small" id="gsum">'+PT('gsum',ULANG,{N:A.length,G,S:Object.keys(cnt).sort((a,b)=>b-a).map(k=>cnt[k]+' × '+k).join(', ')})+(G>MAXG?' <span class="err">'+PT('max',ULANG)+'</span>':'')+'</p><div class="gcards">'+GR.map((g,a)=>'<div class="gc"><b>'+PT('grp',ULANG)+' '+(a+1)+'</b>'+g.map((n,b)=>'<button class="gm'+(sel&&sel[0]===a&&sel[1]===b?' on':'')+'" data-a="'+a+'" data-b="'+b+'">'+esc(n)+'</button>').join('')+'</div>').join('')+'</div><p class="small">'+PT('swap',ULANG)+'</p>':'';
   $('gprev').querySelectorAll('.gm').forEach(b=>b.onclick=()=>{const a=+b.dataset.a,c=+b.dataset.b;if(!sel)sel=[a,c];else{const[x,y]=sel;[GR[x][y],GR[a][c]]=[GR[a][c],GR[x][y]];sel=null}paintInfo()});
-  $('pbox').innerHTML='<ol>'+THEME.posts.map(p=>'<li>'+esc(p[i])+'</li>').join('')+'</ol><p class="small">'+PT('pinfo',ULANG,{N:G||'n',K:THEME.k,T:G?G*THEME.k:'n × '+THEME.k})+'</p>'};
+  $('pbox').innerHTML='<ol>'+THEME.posts.map(p=>'<li>'+esc(p[i])+'</li>').join('')+'</ol><p class="small">'+PT('pinfo',ULANG,{N:G||'n',K:THEME.plan.length,T:G?G*THEME.plan.length:'n × '+THEME.plan.length})+'</p>'};
  const mode=()=>{const P=!!THEME.paint;for(const x of['gbox','gprev','pbox','ptip','pinb','ptv'])$(x).hidden=!P;$('setbox').hidden=$('calc').hidden=P;$('rt').placeholder=P?PT('rph',ULANG):U('rph');$('nmp').textContent=P?PT('gnames',ULANG):U('names');if(P&&!GR.length)drawGroups();else paintInfo()};
  $('gs').onchange=drawGroups;$('gre').onclick=()=>{gseed=Math.floor(Math.random()*1e9);drawGroups()};$('nm').addEventListener('input',drawGroups);
  showSel();search(CATS[0][1]);
@@ -398,9 +400,10 @@ function celebrate(){const cr=$('credit');if(cr)cr.classList.add('show');const c
   document.querySelectorAll('.pz .who').forEach(w=>w.style.opacity=0)}
 /* ---------- Schüler ---------- */
 function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);const mine=new Set(LS.get('gwp-mine-'+ROOM)||[]);
+ /* richtig gelöst, Nummer des Puzzleteils noch nicht eingegeben */const ready=new Set(LS.get('gwp-ready-'+ROOM)||[]);let rv='',shown=null;
  const tries={},vals={};let extra=LS.get('gwp-extra-'+ROOM)||[];let me=localStorage.getItem('gwp-me-'+ROOM);
- const save=()=>{LS.set('gwp-mine-'+ROOM,[...mine]);LS.set('gwp-extra-'+ROOM,extra)};
- const resend=()=>{if(!st||!me)return;for(const t of mine)if(st.solved[t]===undefined)T.send('solve',{tile:t,student:me})};
+ const save=()=>{LS.set('gwp-mine-'+ROOM,[...mine]);LS.set('gwp-ready-'+ROOM,[...ready]);LS.set('gwp-extra-'+ROOM,extra)};
+ const resend=()=>{if(!st||!me)return;for(const t of mine)if(st.solved[t]===undefined)T.send('solve',{tile:t,student:me});if(THEME&&THEME.paint)for(const p of LS.get(brushKey(st,me))||[])if(!(st.painted||{})[st.names.indexOf(me)+'|'+p])T.send('paint',{student:me,post:p})};
  const render=()=>{if(st&&st.lang)LANG=st.lang;document.documentElement.lang=LANG;document.querySelectorAll('.task[data-t] .ai').forEach(i=>vals[i.closest('.task').dataset.t]=i.value);
   if(!st){$('app').innerHTML='<div class="center card"><h1>Mathe-Puzzle '+dot(T.status)+'</h1><p>'+L('connect')+' ('+esc(ROOM)+')</p><p class="small">'+L('needb')+'</p></div>';return}
   setGeom(st);const map=assign(st.names,st.seed);
@@ -416,7 +419,14 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
    ${done===my.length?`<div class="help"><h3>${L('done')}</h3>${open.length?'<p>'+L('openl')+'</p><div class="names">'+open.slice(0,12).map(t=>'<button class="xb" data-t="'+t+'">★ '+L('tile')+' '+(t+1)+'</button>').join('')+'</div>':''}<p class="helpme">${L('none')}</p></div>`:''}</div>`;
   $('sw').onclick=e=>{e.preventDefault();me=null;localStorage.removeItem('gwp-me-'+ROOM);render()};
   document.querySelectorAll('.xb').forEach(b=>b.onclick=()=>{extra.push(+b.dataset.t);save();render()});
-  const box=$('tasks');const ALL=[...my,...extra];const cur=ALL.find(t=>!isS(t)&&!mine.has(t));
+  const box=$('tasks');const ALL=[...my,...extra];const cur=shown!==null?shown:ALL.find(t=>!isS(t)&&!mine.has(t));
+  if(cur!==undefined&&(shown!==null||ready.has(cur))){const t=cur,n=t+1,d=document.createElement('div');d.className='task rev';
+   d.innerHTML='<h2>'+PT('rvt')+'</h2><p>'+PT(shown===null?'rvp':'rvd',LANG,{n})+'</p><div class="rpc"><svg viewBox="-24 -24 148 148" aria-hidden="true"><path d="'+pzPath(0,0,1,-1,-1,1)+'" fill="#4a78c2" stroke="#2f5a9e" stroke-width="2"/><text x="50" y="66" text-anchor="middle" font-size="44" font-weight="bold" fill="#fff">'+(shown===null?'?':n)+'</text></svg></div>'+(shown===null?'<input class="ri" inputmode="none" autocomplete="off" aria-label="'+PT('rvn')+'" placeholder="'+PT('rvn')+'"><div class="pad p3">'+['7','8','9','4','5','6','1','2','3','⌫','0'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')+'</div><button class="pri rvb">'+PT('rvb')+'</button><div class="fb" aria-live="polite"></div>':'');
+   box.appendChild(d);if(shown!==null)return;const inp=d.querySelector('.ri');inp.value=rv;inp.oninput=()=>rv=inp.value;
+   d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;inp.value=k==='⌫'?inp.value.slice(0,-1):(inp.value+k).slice(0,3);rv=inp.value});
+   const go=()=>{if(inp.value.trim()!==String(n)){const f=d.querySelector('.fb');f.className='fb bad';f.textContent=PT('rvw',LANG,{n});return}
+    rv='';ready.delete(t);mine.add(t);save();shown=t;T.send('solve',{tile:t,student:me});render();setTimeout(()=>{shown=null;render()},3000)};
+   d.querySelector('.rvb').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};return}
   for(const t of ALL){if(t!==cur)continue;const Tk=genTask(st.seed,t,st.names.length),ok=isS(t),pend=!ok&&mine.has(t);const d=document.createElement('div');d.className='task'+(ok?' ok':'');d.dataset.t=t;
    const bp=pieceStyle(st,t,200);
    d.innerHTML=`<div class="th"><span class="tn">${L('step',{i:ALL.indexOf(t)+1,n:ALL.length})} · ${L('tile')} ${t+1}</span>${ok?'<span class="okb">'+L('solved')+(st.solved[t]!==me?' '+L('by')+' '+esc(st.solved[t]):'')+'</span>':pend?'<span class="okb">'+L('pend')+'</span>':''}</div>
@@ -426,37 +436,41 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
    const inp=d.querySelector('.ai'),fb=d.querySelector('.fb');if(vals[t])inp.value=vals[t];
    d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')inp.value=inp.value.slice(0,-1);else if(/∞|[a-z]/i.test(k))inp.value=k;else{if(/∞|[a-z]/i.test(inp.value))inp.value='';inp.value+=k}});
    const check=()=>{const v=(THEME.parse||parseAns)(inp.value);if(!THEME.allowUnreduced&&unreduced(inp.value)){fb.className='fb bad';fb.textContent=L('reduce');return}if(typeof v==='number'&&isNaN(v)){fb.className='fb bad';fb.textContent=(THEME.invalid&&(THEME.invalid[LANG]||THEME.invalid.de))||L('invalid');return}
-    if((THEME.same||same)(v,Tk.ans)){mine.add(t);save();T.send('solve',{tile:t,student:me});fb.className='fb good';fb.textContent=L('right');setTimeout(render,700)}
+    if((THEME.same||same)(v,Tk.ans)){ready.add(t);save();fb.className='fb good';fb.textContent=L('right');setTimeout(render,700)}
     else{tries[t]=(tries[t]||0)+1;fb.className='fb bad';fb.innerHTML=L('wrong')+(tries[t]>=2?'<br><b>'+L('tip')+'</b> '+esc(Tk.hint):'')+(tries[t]>=4?'<br>'+L('app'):'')}};
    d.querySelector('.chk').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}}};
- T.on('state',p=>{if(!p||!Array.isArray(p.names))return;const first=!st;const before=st?JSON.stringify(st.solved)+st.lang+st.k+st.types+st.theme:'';st={k:Number.isInteger(p.k)&&p.k>0&&p.k<=20?p.k:null,theme:THEMES[p.theme]?p.theme:DEFAULT_THEME,types:Array.isArray(p.types)?p.types:null,names:p.names,seed:p.seed,klasse:p.klasse,lang:['de','it','en'].includes(p.lang)?p.lang:'de',title:typeof p.title==='string'?p.title.slice(0,80):'',img:validImg(p.img)?p.img:null,members:Array.isArray(p.members)?p.members:null,solved:p.solved||{}};LS.set('gwp-cache-'+ROOM,st);
-   resend();if(first||before!==JSON.stringify(st.solved)+st.lang+st.k+st.types+st.theme)render()});
+ T.on('state',p=>{if(!p||!Array.isArray(p.names))return;const first=!st;const before=st?JSON.stringify(st.solved)+JSON.stringify(st.painted)+st.lang+st.k+st.types+st.theme:'';st={k:Number.isInteger(p.k)&&p.k>0&&p.k<=20?p.k:null,theme:THEMES[p.theme]?p.theme:DEFAULT_THEME,types:Array.isArray(p.types)?p.types:null,names:p.names,seed:p.seed,klasse:p.klasse,lang:['de','it','en'].includes(p.lang)?p.lang:'de',title:typeof p.title==='string'?p.title.slice(0,80):'',img:validImg(p.img)?p.img:null,members:Array.isArray(p.members)?p.members:null,painted:p.painted||{},solved:p.solved||{}};LS.set('gwp-cache-'+ROOM,st);
+   resend();if(first||before!==JSON.stringify(st.solved)+JSON.stringify(st.painted)+st.lang+st.k+st.types+st.theme)render()});
  T.on('_status',()=>{T.send('hello',{});render()});
  setInterval(()=>{if(!st)T.send('hello',{});else resend()},3000);
  render()}
 /* ---------- Gemälde-Modus (THEME.paint): Gruppen färben ein graues Gemälde ---------- */
 const PTX={
+ rvt:['Richtig!','Giusto!','Correct!'],rvp:['Schau zur Tafel und gib die Nummer <b>{n}</b> ein: So deckst du dein Puzzleteil auf.','Guarda alla lavagna e digita il numero <b>{n}</b>: così scopri la tua tessera.','Look at the board and type the number <b>{n}</b>: this reveals your piece.'],rvn:['Nummer','Numero','Number'],rvb:['Aufdecken','Scopri','Reveal'],rvw:['Dein Puzzleteil hat die Nummer {n}.','La tua tessera ha il numero {n}.','Your piece has the number {n}.'],rvd:['Schau zur Tafel: Dein Puzzleteil {n} wird aufgedeckt!','Guarda alla lavagna: la tua tessera {n} si scopre!','Look at the board: your piece {n} is being revealed!'],
+ bravo:['Bravo!','Bravi!','Well done!'],brush:['Posten {p} ist gelöst. Schaut zur Tafel und tippt auf den Pinsel: So färbt ihr einen Teil des Gemäldes.','Il posto {p} è risolto. Guardate alla lavagna e toccate il pennello: così colorate una parte del dipinto.','Station {p} is solved. Look at the board and tap the brush: this colours a part of the painting.'],brushb:['Pinsel: Teil des Gemäldes färben','Pennello: colorare una parte del dipinto','Brush: colour a part of the painting'],painted:['Schaut zur Tafel: Euer Teil wird farbig!','Guardate alla lavagna: la vostra parte si colora!','Look at the board: your part is being coloured!'],tobrush:['Pinsel noch nicht angetippt','pennello non ancora toccato','brush not tapped yet'],paintn:['Ausmalen','Colora','Colour it'],
  s1:['Spielart','Tipo di gioco','Type of game'],s6:['Angaben zur Runde','Dati della partita','Details of the round'],
  m_puzzle:['Puzzle aufdecken','Scoprire il puzzle','Reveal the puzzle'],d_puzzle:['Alle lösen eigene Aufgaben. Jede richtige Antwort deckt ein Puzzleteil auf.','Ognuno risolve i propri esercizi. Ogni risposta giusta scopre una tessera.','Everyone solves their own tasks. Each correct answer reveals a piece.'],
- m_paint:['Bild ausmalen','Colorare il dipinto','Colour the painting'],d_paint:['Gruppen lösen Aufgaben an Posten. Jede richtige Antwort färbt einen Teil des grauen Gemäldes.','I gruppi risolvono esercizi a posti. Ogni risposta giusta colora una parte del dipinto grigio.','Groups solve tasks at stations. Each correct answer colours a part of the grey painting.'],
+ m_paint:['Bild ausmalen','Colorare il dipinto','Colour the painting'],d_paint:['Gruppen lösen Aufgaben an Posten. Nach jedem Posten färben sie mit dem Pinsel einen Teil des grauen Gemäldes.','I gruppi risolvono esercizi a posti. Dopo ogni posto colorano con il pennello una parte del dipinto grigio.','Groups solve tasks at stations. After each station they colour a part of the grey painting with the brush.'],
  ptv:['Lehreransicht: QR-Code mit dem Handy scannen, unten «Lehreransicht» wählen und PIN eingeben.','Vista docente: scansioni il QR-Code con il telefono, scelga in basso «Vista docente» e inserisca il PIN.','Teacher view: scan the QR code with your phone, choose «Teacher view» at the bottom and enter the PIN.'],rph:['z. B. Repetition Funktionen','p. es. Ripasso funzioni','e.g. Review: functions'],
  pin:['PIN Lehreransicht','PIN docente','Teacher PIN'],gsize:['Personen pro Gruppe','Persone per gruppo','People per group'],redraw:['Neu auslosen','Estrai di nuovo','Draw again'],gsum:['{N} Personen in {G} Gruppen ({S}).','{N} persone in {G} gruppi ({S}).','{N} people in {G} groups ({S}).'],swap:['Zwei Personen tauschen: nacheinander auf beide Namen tippen.','Per scambiare due persone: tocchi un nome e poi l’altro.','To swap two people: tap one name, then the other.'],go:['Los geht’s','Si comincia','Let’s go'],showg:['Gruppen zeigen','Mostra i gruppi','Show the groups'],pinl:['PIN für die Lehreransicht','PIN per la vista docente','PIN for the teacher view'],
  grp:['Gruppe','Gruppo','Group'],gnames:['Klassenliste (ein Name pro Zeile, Vornamen genügen). Wer fehlt, wird einfach gelöscht:','Lista della classe (un nome per riga, bastano i nomi). Chi è assente si cancella semplicemente:','Class list (one name per line, first names are enough). Simply delete anyone who is absent:'],
- pinfo:['{N} Gruppen × {K} Aufgaben = {T} Pinselstriche, danach 3 gemeinsame Schlussfragen für die Mitte des Gemäldes.','{N} gruppi × {K} esercizi = {T} pennellate, poi 3 domande finali insieme per il centro del dipinto.','{N} groups × {K} tasks = {T} brush strokes, then 3 final questions together for the centre of the painting.'],
+ pinfo:['{N} Gruppen × {K} Posten = {T} Bildteile, danach 3 gemeinsame Schlussfragen für die Mitte des Gemäldes.','{N} gruppi × {K} posti = {T} parti del dipinto, poi 3 domande finali insieme per il centro del dipinto.','{N} groups × {K} stations = {T} parts of the painting, then 3 final questions together for the centre of the painting.'],
  pick:['Tipp: Wählen Sie ein Gemälde mit kräftigen Farben.','Consiglio: scelga un dipinto dai colori forti.','Tip: choose a painting with strong colours.'],max:['Höchstens 16 Gruppen: bitte grössere Gruppen wählen.','Al massimo 16 gruppi: scelga gruppi più grandi.','At most 16 groups: please choose larger groups.'],
- strokes:['{n} von {N} Pinselstrichen','{n} di {N} pennellate','{n} of {N} brush strokes'],groups:['Gruppen','Gruppi','Groups'],
+ strokes:['{n} von {N} Bildteilen ausgemalt','{n} di {N} parti colorate','{n} of {N} parts coloured'],groups:['Gruppen','Gruppi','Groups'],
  tmode:['Lehrer-Modus (Gruppe antippen = nächste Aufgabe freischalten)','Modalità docente (toccare un gruppo = sbloccare l’esercizio successivo)','Teacher mode (tap a group = unlock its next task)'],unq:['Nächste Aufgabe von «{n}» freischalten?','Sbloccare il prossimo esercizio di «{n}»?','Unlock the next task of «{n}»?'],
- alld:['Alle Gruppen haben es geschafft!','Tutti i gruppi ce l’hanno fatta!','All groups have made it!'],mid:['Nur die Mitte des Gemäldes ist noch grau. Lösen Sie gemeinsam die drei Schlussfragen.','Solo il centro del dipinto è ancora grigio. Risolvete insieme le tre domande finali.','Only the centre of the painting is still grey. Solve the three final questions together.'],startf:['Schlussfragen starten','Inizia le domande finali','Start the final questions'],fq:['Schlussfrage {i} von 3','Domanda finale {i} di 3','Final question {i} of 3'],solve:['Auflösen','Mostra la soluzione','Show the answer'],sol:['Lösung','Soluzione','Answer'],next:['Weiter','Avanti','Next'],fin:['Das Gemälde ist fertig!','Il dipinto è completo!','The painting is complete!'],
- pickg:['Wählen Sie Ihre Gruppe:','Scegliete il vostro gruppo:','Choose your group:'],tview:['Lehreransicht','Vista docente','Teacher view'],swg:['Gruppe wechseln','Cambia gruppo','Change group'],
+ alld:['Alle Gruppen haben es geschafft!','Tutti i gruppi ce l’hanno fatta!','All groups have made it!'],mid:['Nur die Mitte des Gemäldes ist noch grau. Löst gemeinsam die drei Schlussfragen.','Solo il centro del dipinto è ancora grigio. Risolvete insieme le tre domande finali.','Only the centre of the painting is still grey. Solve the three final questions together.'],startf:['Schlussfragen starten','Inizia le domande finali','Start the final questions'],fq:['Schlussfrage {i} von 3','Domanda finale {i} di 3','Final question {i} of 3'],solve:['Auflösen','Mostra la soluzione','Show the answer'],sol:['Lösung','Soluzione','Answer'],next:['Weiter','Avanti','Next'],fin:['Das Gemälde ist fertig!','Il dipinto è completo!','The painting is complete!'],
+ pickg:['Wählt eure Gruppe:','Scegliete il vostro gruppo:','Choose your group:'],tview:['Lehreransicht','Vista docente','Teacher view'],swg:['Gruppe wechseln','Cambia gruppo','Change group'],
  post:['Posten {p}','Posto {p}','Station {p}'],
- good:['Richtig! Ihr Pinselstrich erscheint …','Giusto! La vostra pennellata appare …','Correct! Your brush stroke appears …'],bad:['Noch nicht richtig.','Non ancora giusto.','Not correct yet.'],newn:['Neue Aufgabe dieser Art: Versuchen Sie es nochmals.','Nuovo esercizio dello stesso tipo: riprovate.','A new task of this kind: try again.'],
- ready:['Ihre Gruppe ist fertig!','Il vostro gruppo ha finito!','Your group has finished!'],helpg:['Schauen Sie am Beamer, welche Gruppe noch arbeitet, und helfen Sie ihr: erklären, aber nicht selber tippen. Das Gemälde wird nur fertig, wenn alle fertig sind.','Guardate al Beamer quale gruppo sta ancora lavorando e aiutatelo: spiegate, ma senza digitare. Il dipinto è completo solo quando hanno finito tutti.','Look at the projector to see which group is still working and help them: explain, but do not type. The painting is only complete when everyone has finished.'],look:['Schauen Sie jetzt alle zum Beamer.','Ora guardate tutti il Beamer.','Now everyone look at the projector.'],
+ good:['Richtig!','Giusto!','Correct!'],bad:['Noch nicht richtig.','Non ancora giusto.','Not correct yet.'],newn:['Neue Aufgabe dieser Art: Versucht es nochmals.','Nuovo esercizio dello stesso tipo: riprovate.','A new task of this kind: try again.'],
+ ready:['Eure Gruppe ist fertig!','Il vostro gruppo ha finito!','Your group has finished!'],helpg:['Schaut am Beamer, welche Gruppe noch arbeitet, und helft ihr: erklären, aber nicht selber tippen. Das Gemälde wird nur fertig, wenn alle fertig sind.','Guardate al Beamer quale gruppo sta ancora lavorando e aiutatelo: spiegate, ma senza digitare. Il dipinto è completo solo quando hanno finito tutti.','Look at the projector to see which group is still working and help them: explain, but do not type. The painting is only complete when everyone has finished.'],look:['Schaut jetzt alle zum Beamer.','Ora guardate tutti il Beamer.','Now everyone look at the projector.'],
  enter:['PIN eingeben','Inserisca il PIN','Enter the PIN'],ok:['Öffnen','Apri','Open'],wpin:['Falsche PIN.','PIN errato.','Wrong PIN.'],wait:['Warte auf den Beamer …','In attesa del Beamer …','Waiting for the projector …'],notyet:['noch nicht verbunden','non ancora collegato','not connected yet'],since:['seit {m} min','da {m} min','for {m} min'],unl:['Freischalten','Sblocca','Unlock'],done:['fertig','finito','finished'],slow:['Gelb: seit mindestens 4 Minuten bei derselben Aufgabe. Nur Sie sehen das.','Giallo: fermo da almeno 4 minuti sullo stesso esercizio. Lo vede solo Lei.','Yellow: on the same task for at least 4 minutes. Only you can see this.']};
 const PT=(k,lg,v)=>{const a=PTX[k];let s=a[{de:0,it:1,en:2}[lg||LANG]||0];for(const x in v||{})s=s.split('{'+x+'}').join(v[x]);return s};
 /* Posten und Buchstabe aus der Aufgabenfolge */
 const postOf=k=>THEME.plan.findIndex(P=>P.includes(THEME.types[k])),letterOf=k=>'abcdef'[THEME.plan[postOf(k)].indexOf(THEME.types[k])],lastOf=k=>k+1<THEME.types.length&&postOf(k+1)!==postOf(k);
 const posOf=st=>{const order=shuffle([...Array(NT).keys()],rng(st.seed+99)),P=[];order.forEach((t,i)=>P[t]=i);return{order,info:t=>{const p=P[t],N=st.names.length;return p>=NA?{fin:p-NA,type:THEME.finale[p-NA]}:{g:p%N,k:Math.floor(p/N),type:THEME.types[Math.floor(p/N)]}}}};
 const MAXG=16;
+const brushKey=(st,me)=>'gwp-brush-'+ROOM+'-'+st.seed+'-'+me;
+const BRUSH='<svg viewBox="0 0 220 220" aria-hidden="true"><path class="bs" d="M22 176C52 150 70 196 104 172S150 168 178 182" fill="none" stroke="#e3a21a" stroke-width="20" stroke-linecap="round"/><g class="bb"><path d="M196 22Q206 30 200 40L122 130L104 114L184 26Q190 18 196 22Z" fill="#b5602c"/><path d="M196 22Q206 30 200 40L122 130L113 122Z" fill="#8f4719"/><path d="M104 114L122 130L108 146L88 128Z" fill="#c9d2dc"/><path d="M113 122L122 130L108 146L98 137Z" fill="#9aa7b5"/><path d="M88 128L108 146C102 168 78 174 54 178C66 166 66 142 88 128Z" fill="#1f5fa8"/><path d="M98 137L108 146C102 168 78 174 54 178C80 170 92 156 98 137Z" fill="#17467e"/></g></svg>';
 /* Symbol für «Bild ausmalen»: graue Landschaft, links schon farbig */
 function paintSVG(){const sc=(a,b,c,d)=>'<rect width="160" height="110" fill="'+a+'"/><circle cx="118" cy="28" r="13" fill="'+b+'"/><path d="M0 74Q40 34 84 66T160 52V110H0Z" fill="'+c+'"/><path d="M0 92Q50 70 100 88T160 82V110H0Z" fill="'+d+'"/>';
  return'<svg viewBox="-4 -4 168 118" aria-hidden="true"><defs><clipPath id="pcl"><path d="M0 0H98Q86 14 100 26T84 50T98 74T80 96L86 110H0Z"/></clipPath><clipPath id="pfr"><rect width="160" height="110" rx="5"/></clipPath></defs><g clip-path="url(#pfr)">'+sc('#d4d4d4','#ececec','#a2a2a2','#858585')+'<g clip-path="url(#pcl)">'+sc('#8fc1ea','#ffd34d','#4f8f5b','#e3b23c')+'</g></g><rect x="-1" y="-1" width="162" height="112" rx="6" fill="none" stroke="#8a6a3b" stroke-width="5"/></svg>'}
@@ -488,31 +502,34 @@ function paintBeamer(st){const map=assign(st.names,st.seed),{order,info}=posOf(s
  <p class="small"><label><input type="checkbox" id="tm"> ${PT('tmode')}</label></p></div><div id="fbox" hidden></div>
  <p class="small">${st.members?'<button id="sg">'+PT('showg')+'</button> ':''}<button id="fs">${L('full')}</button> <button id="nr">${L('newr')}</button></p><p class="auth">${esc(L('author'))}</p></aside></div>`;
  try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}
- const col=new Image(),PA=makePainter($('pc'),col,st.seed,order.slice(0,NA),finals);
+ const col=new Image(),NP=THEME.plan.length,units=st.names.flatMap((_,g)=>THEME.plan.map((_,p)=>g+'|'+p)),PA=makePainter($('pc'),col,st.seed,units,finals);st.painted=st.painted||{};
  col.onload=()=>PA.draw();col.onerror=()=>{if(col.dataset.f)return;col.dataset.f=1;col.src=alt;$('bimg').src=alt};
- const isS=t=>st.solved[t]!==undefined,cnt=()=>Object.keys(st.solved).length,left=()=>order.slice(0,NA).filter(t=>!isS(t)).length,nextOf=n=>(map[n]||[]).find(t=>!isS(t));
- const pub=()=>{const now=Date.now(),age={};for(const n in st.last)age[n]=now-st.last[n];T.send('state',{theme:st.theme,k:K3,types:st.types,names:st.names,seed:st.seed,klasse:st.klasse,title:st.title||'',lang:LANG,img:st.img||null,solved:st.solved,members:st.members||null,age})};
+ const isS=t=>st.solved[t]!==undefined,cnt=()=>Object.keys(st.solved).length,cntP=()=>units.filter(u=>st.painted[u]).length+finals.filter(isS).length,unitDone=(g,p)=>map[st.names[g]].every((t,k)=>postOf(k)!==p||isS(t)),left=()=>units.filter(u=>!st.painted[u]).length,nextOf=n=>(map[n]||[]).find(t=>!isS(t));
+ const pub=()=>{const now=Date.now(),age={};for(const n in st.last)age[n]=now-st.last[n];T.send('state',{theme:st.theme,k:K3,types:st.types,names:st.names,seed:st.seed,klasse:st.klasse,title:st.title||'',lang:LANG,img:st.img||null,solved:st.solved,painted:st.painted,members:st.members||null,age})};
  const groupsOn=on=>{const g=$('gshow');g.hidden=!on;if(on){g.innerHTML='<div class="gcards">'+st.names.map(n=>'<div class="gc"><b>'+esc(n)+'</b>'+memOf(st,n).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>').join('')+'</div><button class="pri" id="gok">'+PT('go')+'</button>';g.classList.toggle('many',st.names.length>9);$('gok').onclick=()=>groupsOn(false)}};
  let lastG=null;
- const upd=()=>{$('pbar').style.width=100*cnt()/NT+'%';$('ptxt').textContent=PT('strokes',LANG,{n:cnt(),N:NT});
+ const upd=()=>{const nu=units.length+finals.length;$('pbar').style.width=100*cntP()/nu+'%';$('ptxt').textContent=PT('strokes',LANG,{n:cntP(),N:nu});
   $('pers').innerHTML=st.names.map((n,i)=>{const ts=map[n],k=ts.filter(isS).length;return'<div class="pr'+(k===ts.length?' fin':'')+(n===lastG?' now':'')+'" data-i="'+i+'"><span class="pn">'+esc(n)+'</span><span class="pb">'+ts.map((t,j)=>'<i class="'+(isS(t)?'f':'')+(lastOf(j)?' e':'')+'"></i>').join('')+'</span></div>'}).join('')};
  const tag=(t,who)=>{const[x,y]=PA.at(t),d=document.createElement('div');d.className='tag';d.textContent=who;d.style.left=Math.max(8,Math.min(92,x))+'%';d.style.top=y+'%';$('tags').appendChild(d);setTimeout(()=>d.remove(),4200)};
- const solve=(t,who,show)=>{t=+t;if(!(t>=0&&t<NT)||isS(t))return;st.solved[t]=String(who).slice(0,40);PA.open(t,true);if(show)tag(t,who);keep();upd();pub();if(!left())setTimeout(finale,2200)};
- const solveG=(t,n)=>{if(!st.names.includes(n)||!map[n].includes(+t)||isS(+t))return;if(!$('gshow').hidden)groupsOn(false);st.last[n]=Date.now();lastG=n;solve(t,n,true)};
- const unlock=n=>{const t=nextOf(n);if(t!==undefined)solveG(t,n)};
+ const solve=(t,who)=>{t=+t;if(!(t>=0&&t<NT)||isS(t))return;st.solved[t]=String(who).slice(0,40);if(finals.includes(t)){PA.open(t,true);setTimeout(finale,2200)}keep();upd();pub()};
+ const colour=(n,p)=>{const g=st.names.indexOf(n),u=g+'|'+p;if(g<0||!units.includes(u)||st.painted[u]||!unitDone(g,p))return;st.painted[u]=1;if(!$('gshow').hidden)groupsOn(false);lastG=n;PA.open(u,true);tag(u,n);keep();upd();pub();if(!left())setTimeout(finale,2600)};
+ const solveG=(t,n)=>{if(!st.names.includes(n)||!map[n].includes(+t)||isS(+t))return;if(!$('gshow').hidden)groupsOn(false);st.last[n]=Date.now();lastG=n;solve(t,n)};
+ /* Freischalten durch die Lehrperson: nächste Aufgabe; ist der Posten damit fertig, wird er gleich gefärbt */
+ const openOf=n=>THEME.plan.findIndex((_,p)=>{const g=st.names.indexOf(n);return unitDone(g,p)&&!st.painted[g+'|'+p]});
+ const unlock=n=>{let p=openOf(n);if(p<0){const t=nextOf(n);if(t===undefined)return;solveG(t,n);p=openOf(n)}if(p>=0)colour(n,p)};
  /* Schlussfragen: erst, wenn alle Gruppen fertig sind */
  let started=false;
  function finale(){if(left())return;const bx=$('fbox'),i=finals.findIndex(t=>!isS(t));$('side').hidden=true;bx.hidden=false;document.querySelector('.beamer').classList.add('fin');
   if(i<0){bx.innerHTML='<h2>'+PT('fin')+'</h2>';document.querySelector('.beamer').classList.remove('fin');if(!finale.done){finale.done=true;celebrate()}return}
   if(!started&&i===0){bx.innerHTML='<h2>'+PT('alld')+'</h2><p class="big">'+PT('mid')+'</p><button class="pri" id="sf">'+PT('startf')+'</button>';$('sf').onclick=()=>{started=true;finale()};return}
   const tk=THEME.task(st.seed,99,THEME.finale[i],0);bx.innerHTML='<h2>'+PT('fq',LANG,{i:i+1})+'</h2><div class="task ft"><div id="fu"></div><div class="fb"></div></div><button id="so">'+PT('solve')+'</button>';const fb=bx.querySelector('.fb');let over=false;
-  const end=()=>{if(over)return;over=true;fb.className='fb good';fb.innerHTML=PT('sol')+': '+K(String(tk.ans));$('so').textContent=PT('next');$('so').className='pri';$('so').onclick=()=>{solve(finals[i],L('teacher'),false)};const c=bx.querySelector('.chk');if(c)c.disabled=true};
+  const end=()=>{if(over)return;over=true;fb.className='fb good';fb.innerHTML=PT('sol')+': '+K(String(tk.ans));$('so').textContent=PT('next');$('so').className='pri';$('so').onclick=()=>{solve(finals[i],L('teacher'))};const c=bx.querySelector('.chk');if(c)c.disabled=true};
   THEME.ui($('fu'),tk,{store:{},save(){},ok:end,bad:x=>{fb.className='fb bad';fb.innerHTML=x||PT('bad')},note:x=>{fb.className='fb bad';fb.innerHTML=x}});$('so').onclick=end}
- for(const t in st.solved)PA.open(+t,false);upd();col.src=src;
- $('pers').onclick=e=>{const d=e.target.closest('.pr');if(!d||!$('tm').checked)return;const n=st.names[d.dataset.i];if(nextOf(n)!==undefined&&confirm(PT('unq',LANG,{n})))unlock(n)};
+ for(const u of units)if(st.painted[u])PA.open(u,false);for(const t of finals)if(isS(t))PA.open(t,false);upd();col.src=src;
+ $('pers').onclick=e=>{const d=e.target.closest('.pr');if(!d||!$('tm').checked)return;const n=st.names[d.dataset.i];if((nextOf(n)!==undefined||openOf(n)>=0)&&confirm(PT('unq',LANG,{n})))unlock(n)};
  let fails=0;const okPin=p=>{if(!st.pin||fails>20)return false;const ok=!!p&&String(p.pin)===String(st.pin);if(!ok)fails++;return ok};
- T.on('solve',p=>{if(p)solveG(p.tile,p.student)});T.on('hello',pub);T.on('join',p=>{if(p&&st.names.includes(p.student)&&!st.last[p.student]){st.last[p.student]=Date.now();keep();pub()}});
- T.on('tcheck',p=>{T.send('tres',{id:p&&p.id,ok:okPin(p)})});T.on('unlock',p=>{if(okPin(p)&&st.names.includes(p.student)&&nextOf(p.student)===p.tile)unlock(p.student)});
+ T.on('solve',p=>{if(p)solveG(p.tile,p.student)});T.on('paint',p=>{if(p)colour(p.student,+p.post)});T.on('hello',pub);T.on('join',p=>{if(p&&st.names.includes(p.student)&&!st.last[p.student]){st.last[p.student]=Date.now();keep();pub()}});
+ T.on('tcheck',p=>{T.send('tres',{id:p&&p.id,ok:okPin(p)})});T.on('unlock',p=>{if(okPin(p)&&st.names.includes(p.student)&&(nextOf(p.student)??-1)===p.tile)unlock(p.student)});
  T.on('_status',v=>{$('cs').innerHTML=dot(v);if(v==='online'||v==='demo')pub()});setInterval(pub,8000);
  $('fs').onclick=()=>{const e=document.documentElement;document.fullscreenElement?document.exitFullscreen():e.requestFullscreen&&e.requestFullscreen()};$('nr').onclick=()=>{location.href=baseURL()};if($('sg')){$('sg').onclick=()=>groupsOn($('gshow').hidden);if(!cnt())groupsOn(true)}
  $('pers').classList.toggle('pdense',st.names.length>8);if(!left())finale()}
@@ -523,6 +540,10 @@ function paintStudent({st,me,map,mine,T,save,render,leave}){const my=map[me],isS
  $('sw').onclick=e=>{e.preventDefault();leave()};$('sd').innerHTML=dot(T.status);
  box.querySelector('.psteps').innerHTML=my.map((t,i)=>'<i class="'+(isS(t)?'f':mine.has(t)?'p':'')+(lastOf(i)?' e':'')+'"></i>').join('');
  if(box.dataset.hold)return;/* Lösung wird noch angeschaut */
+ /* Posten fertig: zuerst mit dem Pinsel färben, dann weiter */
+ const bk=brushKey(st,me),BR=LS.get(bk)||[],gi=st.names.indexOf(me),bp=THEME.plan.findIndex((_,p)=>!BR.includes(p)&&!(st.painted||{})[gi+'|'+p]&&my.every((t,k)=>postOf(k)!==p||ok(t)));
+ if(bp>=0){const bkey='brush'+bp;if(box.dataset.key===bkey)return;box.dataset.key=bkey;$('tasks').innerHTML='<div class="task brush"><h2>'+PT('bravo')+'</h2><p>'+PT('brush',LANG,{p:bp+1})+'</p><button id="bru" aria-label="'+PT('brushb')+'">'+BRUSH+'</button></div>';window.scrollTo(0,0);
+  $('bru').onclick=()=>{const b=$('bru');if(b.disabled)return;b.disabled=true;b.classList.add('go');BR.push(bp);LS.set(bk,BR);box.dataset.hold='1';T.send('paint',{student:me,post:bp});document.querySelector('.brush p').textContent=PT('painted');setTimeout(()=>{delete box.dataset.hold;render()},3200)};return}
  const key=cur===undefined?'done'+(rest?1:0):cur+'|'+((V[cur]||{}).v||0);if(box.dataset.key===key)return;box.dataset.key=key;
  if(cur===undefined){$('tasks').innerHTML='<div class="help"><h3>'+PT('ready')+'</h3><p class="helpme">'+PT(rest?'helpg':'look')+'</p></div>';return}
  const I=info(cur),p=postOf(I.k),vv=V[cur]||{v:0,n:0},Tk=THEME.task(st.seed,I.g,I.type,vv.v),li={de:0,it:1,en:2}[LANG]||0;
@@ -537,8 +558,8 @@ function viewTeacher(){document.body.classList.add('thm');const T=transport(ROOM
  const login=()=>{$('app').innerHTML='<div class="center card"><h1>'+PT('tview')+'</h1><p>'+PT('enter')+' ('+esc(ROOM)+')</p><div class="row"><input id="pi" inputmode="numeric" autocomplete="off" aria-label="PIN"><button class="pri" id="po">'+PT('ok')+'</button></div><p class="err" role="alert">'+msg+'</p></div>';$('po').onclick=()=>{pin=$('pi').value.trim();msg='';ask()};$('pi').onkeydown=e=>{if(e.key==='Enter')$('po').click()}};
  const draw=()=>{if(!auth)return;if(!st){$('app').innerHTML='<div class="center card"><h1>'+PT('tview')+'</h1><p>'+PT('wait')+'</p></div>';return}
   setGeom(st);const map=assign(st.names,st.seed),{info}=posOf(st),li={de:0,it:1,en:2}[LANG]||0,el=Date.now()-got;
-  $('app').innerHTML='<div class="center card"><h1>'+PT('tview')+' '+dot(T.status)+'</h1>'+st.names.map((n,i)=>{const t=map[n].find(x=>st.solved[x]===undefined),a=st.age[n],mi=a===undefined?null:Math.floor((a+el)/6e4),I=t===undefined?null:info(t);
-   return'<div class="rnd tg'+(I&&mi!==null&&mi>=4?' slow':'')+'"><div><b>'+esc(n)+'</b>'+(memOf(st,n).length?' <span class="small">'+esc(memOf(st,n).join(', '))+'</span>':'')+'<br><span class="small">'+(I?PT('post',LANG,{p:postOf(I.k)+1})+' '+letterOf(I.k)+') '+esc(THEME.posts[postOf(I.k)][li])+' · '+(mi===null?PT('notyet'):PT('since',LANG,{m:mi})):'✓ '+PT('done'))+'</span></div>'+(I?'<button class="ul" data-i="'+i+'" data-t="'+t+'">'+PT('unl')+'</button>':'')+'</div>'}).join('')+'<p class="small">'+PT('slow')+'</p></div>';
+  $('app').innerHTML='<div class="center card"><h1>'+PT('tview')+' '+dot(T.status)+'</h1>'+st.names.map((n,i)=>{const t=map[n].find(x=>st.solved[x]===undefined),a=st.age[n],mi=a===undefined?null:Math.floor((a+el)/6e4),I=t===undefined?null:info(t),ub=THEME.plan.findIndex((_,p)=>!(st.painted||{})[i+'|'+p]&&map[n].every((x,k)=>postOf(k)!==p||st.solved[x]!==undefined));
+   return'<div class="rnd tg'+(I&&mi!==null&&mi>=4?' slow':'')+'"><div><b>'+esc(n)+'</b>'+(memOf(st,n).length?' <span class="small">'+esc(memOf(st,n).join(', '))+'</span>':'')+'<br><span class="small">'+(I?PT('post',LANG,{p:postOf(I.k)+1})+' '+letterOf(I.k)+') '+esc(THEME.posts[postOf(I.k)][li])+' · '+(mi===null?PT('notyet'):PT('since',LANG,{m:mi}))+(ub>=0?' · '+PT('tobrush'):''):ub>=0?PT('tobrush'):'✓ '+PT('done'))+'</span></div>'+(I||ub>=0?'<button class="ul" data-i="'+i+'" data-t="'+(I?t:-1)+'">'+PT(ub>=0?'paintn':'unl')+'</button>':'')+'</div>'}).join('')+'<p class="small">'+PT('slow')+'</p></div>';
   document.querySelectorAll('.ul').forEach(b=>b.onclick=()=>{const n=st.names[b.dataset.i];if(confirm(PT('unq',LANG,{n})))T.send('unlock',{pin,student:n,tile:+b.dataset.t})})};
  T.on('tres',p=>{if(!p||p.id!==id||auth)return;auth=!!p.ok;if(auth){sessionStorage.setItem('gwp-pin-'+ROOM,pin);draw()}else{pin='';msg=PT('wpin');login()}});
  T.on('state',p=>{if(!p||!Array.isArray(p.names)||!(THEMES[p.theme]||{}).paint)return;st={...p,solved:p.solved||{},age:p.age||{}};got=Date.now();const l=LANG;LANG=['de','it','en'].includes(p.lang)?p.lang:'de';if(!auth&&l!==LANG&&!pin)login();draw()});
@@ -550,7 +571,7 @@ function main(){
 
 /* ======== Themen (themes/*.js) ======== */
 /* ============ Thema: Funktionen (Gemälde-Modus, Gruppenarbeit) ============
-   6 Posten mit 2 oder 3 Aufgaben (Reihenfolge: PLAN). Jede richtige Antwort färbt einen Pinselstrich des Gemäldes.
+   6 Posten mit 2 oder 3 Aufgaben (Reihenfolge: PLAN). Ist ein Posten gelöst, färbt die Gruppe mit dem Pinsel einen Teil des Gemäldes.
    Voraussetzung: nur Pfeildiagramm, Funktionsnotation f(x) und Graph (kein Linientest, keine 𝔻/𝕎, keine Nullstellen). */
 (()=>{
 /* Posten und ihre Aufgaben in der gestellten Reihenfolge; p1b (Zahl x antippen) und b2 (Aussagen markieren) bewusst nicht angeboten */
@@ -559,32 +580,32 @@ const TYPES=PLAN.flat();
 const li=()=>({de:0,it:1,en:2}[LANG]||0);
 const m=n=>String(n).replace('-','−');
 const TX={
- p3ok:['Richtig! So sieht der ganze Graph von f aus. Ihre drei Punkte liegen darauf.','Giusto! Ecco tutto il grafico di f. I vostri tre punti ci stanno sopra.','Correct! This is the whole graph of f. Your three points lie on it.'],
- b3:['Lesen Sie aus dem Pfeildiagramm ab und füllen Sie die Lücken: Tippen Sie auf die passenden Zahlen.','Legga dal diagramma a frecce e completi gli spazi: tocchi i numeri giusti.','Read from the arrow diagram and fill the gaps: tap the right numbers.'],
- b1:['Ergänzen Sie den Text zu {q}: Tippen Sie die passenden Wörter der Reihe nach an. Tippen auf ein eingesetztes Wort löscht es.','Completi il testo su {q}: tocchi le parole giuste in ordine. Toccando una parola inserita la si cancella.','Complete the text about {q}: tap the right words in order. Tap a word in the text to delete it.'],
- b2:['Welche Aussagen folgen sicher aus {q}? Markieren Sie alle richtigen.','Quali affermazioni seguono con certezza da {q}? Segni tutte quelle corrette.','Which statements definitely follow from {q}? Mark all the correct ones.'],
- p1a:['Welche Pfeildiagramme stellen eine Funktion dar? Tippen Sie alle an.','Quali diagrammi a frecce rappresentano una funzione? Li tocchi tutti.','Which arrow diagrams show a function? Tap all of them.'],
- p1b:['Das ist keine Funktion. Tippen Sie auf die Zahl x, die das Problem verursacht.','Questa non è una funzione. Tocchi il numero x che crea il problema.','This is not a function. Tap the number x that causes the problem.'],
- p1c:['Das ist keine Funktion. Entfernen Sie einen einzigen Pfeil, sodass eine Funktion entsteht. Tippen Sie auf den Pfeil.','Questa non è una funzione. Tolga una sola freccia in modo da ottenere una funzione. Tocchi la freccia.','This is not a function. Remove a single arrow so that you get a function. Tap the arrow.'],
- p2a:['Berechnen Sie {q}.','Calcoli {q}.','Work out {q}.'],
+ p3ok:['Richtig! So sieht der ganze Graph von f aus. Eure drei Punkte liegen darauf.','Giusto! Ecco tutto il grafico di f. I vostri tre punti ci stanno sopra.','Correct! This is the whole graph of f. Your three points lie on it.'],
+ b3:['Lest aus dem Pfeildiagramm ab und füllt die Lücken: Tippt auf die passenden Zahlen.','Leggete dal diagramma a frecce e completate gli spazi: toccate i numeri giusti.','Read from the arrow diagram and fill the gaps: tap the right numbers.'],
+ b1:['Ergänzt den Text zu {q}: Tippt die passenden Wörter der Reihe nach an. Tippen auf ein eingesetztes Wort löscht es.','Completate il testo su {q}: toccate le parole giuste in ordine. Toccando una parola inserita la si cancella.','Complete the text about {q}: tap the right words in order. Tap a word in the text to delete it.'],
+ b2:['Welche Aussagen folgen sicher aus {q}? Markiert alle richtigen.','Quali affermazioni seguono con certezza da {q}? Segnate tutte quelle corrette.','Which statements definitely follow from {q}? Mark all the correct ones.'],
+ p1a:['Welche Pfeildiagramme stellen eine Funktion dar? Tippt alle an.','Quali diagrammi a frecce rappresentano una funzione? Toccateli tutti.','Which arrow diagrams show a function? Tap all of them.'],
+ p1b:['Das ist keine Funktion. Tippt auf die Zahl x, die das Problem verursacht.','Questa non è una funzione. Toccate il numero x che crea il problema.','This is not a function. Tap the number x that causes the problem.'],
+ p1c:['Das ist keine Funktion. Entfernt einen einzigen Pfeil, sodass eine Funktion entsteht. Tippt auf den Pfeil.','Questa non è una funzione. Togliete una sola freccia in modo da ottenere una funzione. Toccate la freccia.','This is not a function. Remove a single arrow so that you get a function. Tap the arrow.'],
+ p2a:['Berechnet {q}.','Calcolate {q}.','Work out {q}.'],
  p2b:['Für welches x gilt {q}?','Per quale x vale {q}?','For which x is {q}?'],
- p2c:['Zeichnen Sie den Pfeil, der zu {q} gehört: Tippen Sie zuerst links, dann rechts.','Disegni la freccia che corrisponde a {q}: tocchi prima a sinistra, poi a destra.','Draw the arrow that belongs to {q}: tap on the left first, then on the right.'],
- p3a:['Zeichnen Sie die Punkte des Graphen für {q}. Nochmals tippen löscht einen Punkt.','Disegni i punti del grafico per {q}. Toccando di nuovo il punto si cancella.','Plot the points of the graph for {q}. Tap again to delete a point.'],
- p3b:['Welche Punkte liegen auf dem Graphen von f? Tippen Sie alle an.','Quali punti appartengono al grafico di f? Li tocchi tutti.','Which points lie on the graph of f? Tap all of them.'],
+ p2c:['Zeichnet den Pfeil, der zu {q} gehört: Tippt zuerst links, dann rechts.','Disegnate la freccia che corrisponde a {q}: toccate prima a sinistra, poi a destra.','Draw the arrow that belongs to {q}: tap on the left first, then on the right.'],
+ p3a:['Zeichnet die Punkte des Graphen für {q}. Nochmals tippen löscht einen Punkt.','Disegnate i punti del grafico per {q}. Toccando di nuovo il punto si cancella.','Plot the points of the graph for {q}. Tap again to delete a point.'],
+ p3b:['Welche Punkte liegen auf dem Graphen von f? Tippt alle an.','Quali punti appartengono al grafico di f? Toccateli tutti.','Which points lie on the graph of f? Tap all of them.'],
  p3c:['Welches Pfeildiagramm passt zum Graphen?','Quale diagramma a frecce corrisponde al grafico?','Which arrow diagram matches the graph?'],
- p4a:['Lesen Sie {q} aus dem Graphen ab.','Legga {q} dal grafico.','Read {q} from the graph.'],
- p4b:['Für welche x gilt {q}? Tippen Sie alle an.','Per quali x vale {q}? Li tocchi tutti.','For which x is {q}? Tap all of them.'],
- p4c:['Ordnen Sie die Werte mithilfe des Graphen: Tippen Sie zuerst auf den kleinsten.','Ordini i valori con l’aiuto del grafico: tocchi prima il più piccolo.','Use the graph to order the values: tap the smallest one first.'],
- m1:['Maschine f versteckt eine Regel. Geben Sie mindestens drei Zahlen ein und finden Sie die Regel.','La macchina f nasconde una regola. Inserite almeno tre numeri e trovate la regola.','Machine f hides a rule. Enter at least three numbers and find the rule.'],
- m2:['Maschine g rechnet anders als Maschine f. Geben Sie mindestens drei Zahlen ein und finden Sie die Regel.','La macchina g calcola in modo diverso dalla macchina f. Inserite almeno tre numeri e trovate la regola.','Machine g works differently from machine f. Enter at least three numbers and find the rule.'],
- m3:['Welcher Graph gehört zu welcher Funktion? Ordnen Sie f und g zu. Zwei Graphen bleiben übrig.','Quale grafico appartiene a quale funzione? Abbinate f e g. Due grafici restano liberi.','Which graph belongs to which function? Match f and g. Two graphs are left over.'],
+ p4a:['Lest {q} aus dem Graphen ab.','Leggete {q} dal grafico.','Read {q} from the graph.'],
+ p4b:['Für welche x gilt {q}? Tippt alle an.','Per quali x vale {q}? Toccateli tutti.','For which x is {q}? Tap all of them.'],
+ p4c:['Ordnet die Werte mithilfe des Graphen: Tippt zuerst auf den kleinsten.','Ordinate i valori con l’aiuto del grafico: toccate prima il più piccolo.','Use the graph to order the values: tap the smallest one first.'],
+ m1:['Maschine f versteckt eine Regel. Gebt mindestens drei Zahlen ein und findet die Regel.','La macchina f nasconde una regola. Inserite almeno tre numeri e trovate la regola.','Machine f hides a rule. Enter at least three numbers and find the rule.'],
+ m2:['Maschine g rechnet anders als Maschine f. Gebt mindestens drei Zahlen ein und findet die Regel.','La macchina g calcola in modo diverso dalla macchina f. Inserite almeno tre numeri e trovate la regola.','Machine g works differently from machine f. Enter at least three numbers and find the rule.'],
+ m3:['Welcher Graph gehört zu welcher Funktion? Ordnet f und g zu. Zwei Graphen bleiben übrig.','Quale grafico appartiene a quale funzione? Abbinate f e g. Due grafici restano liberi.','Which graph belongs to which function? Match f and g. Two graphs are left over.'],
  f1:['Auf welche Zahl zeigen die meisten Pfeile?','A quale numero arrivano più frecce?','Which number do most arrows point to?'],
- f2:['Berechnen Sie {q}.','Calcolate {q}.','Work out {q}.'],
+ f2:['Berechnet {q}.','Calcolate {q}.','Work out {q}.'],
  f3:['Welches ist das grösste x mit {q}?','Qual è il più grande x con {q}?','What is the largest x with {q}?'],
  and:['und','e','and'],norule:['Diese Regel kann ich nicht lesen. Beispiel: 3x + 2','Non riesco a leggere questa regola. Esempio: 3x + 2','I cannot read this rule. Example: 3x + 2'],
  nofit:['Die Regel passt nicht zu {q}.','La regola non va bene per {q}.','The rule does not fit {q}.'],
- fitall:['Die Regel passt zu Ihren Zahlen, aber nicht zu allen. Testen Sie weitere Zahlen.','La regola va bene per i vostri numeri, ma non per tutti. Provate altri numeri.','The rule fits your numbers, but not all numbers. Try more.'],
- more:['Geben Sie zuerst mindestens drei verschiedene Zahlen ein.','Inserite prima almeno tre numeri diversi.','First enter at least three different numbers.']};
+ fitall:['Die Regel passt zu euren Zahlen, aber nicht zu allen. Testet weitere Zahlen.','La regola va bene per i vostri numeri, ma non per tutti. Provate altri numeri.','The rule fits your numbers, but not all numbers. Try more.'],
+ more:['Gebt zuerst mindestens drei verschiedene Zahlen ein.','Inserite prima almeno tre numeri diversi.','First enter at least three different numbers.']};
 const t=(k,q)=>TX[k][li()].replace(/(^|\s)([xfg])(?=[\s,.?])/g,'$1<i>$2</i>').split('{q}').join(q==null?'':q);
 /* Lückentext: _ = Lücke; Wörter 0/1 gehören zum Input, 2/3 zum Output, 4 zu f(x), 5 ist falsch */
 const GAP={words:[['Input','Stelle','Output','Funktionswert','von','mal'],['input','punto x','output','valore della funzione','di','per'],['input','x-value','output','function value','of','times']],
@@ -602,22 +623,22 @@ const SAY={yes:[['An der Stelle {p} hat <i>f</i> den Funktionswert {q}.','Nel pu
   ['Der Punkt {Q} liegt auf dem Graphen von <i>f</i>.','Il punto {Q} appartiene al grafico di <i>f</i>.','The point {Q} lies on the graph of <i>f</i>.'],
   ['Keine andere Stelle hat den Funktionswert {q}.','Nessun altro punto ha il valore {q}.','No other x-value has the function value {q}.']]};
 const HINT={
- b3:['In der Klammer steht die Zahl links, das Resultat steht rechts. Bei f(f(x)) zuerst innen: Suchen Sie das erste Resultat wieder links und folgen Sie dem nächsten Pfeil.','Tra parentesi c’è il numero a sinistra, il risultato è a destra. Per f(f(x)) si comincia dall’interno: cerchi il primo risultato di nuovo a sinistra e segua la freccia successiva.','The number in the brackets is on the left, the result is on the right. For f(f(x)) start inside: find the first result on the left again and follow the next arrow.'],
+ b3:['In der Klammer steht die Zahl links, das Resultat steht rechts. Bei f(f(x)) zuerst innen: Sucht das erste Resultat wieder links und folgt dem nächsten Pfeil.','Tra parentesi c’è il numero a sinistra, il risultato è a destra. Per f(f(x)) si comincia dall’interno: cercate il primo risultato di nuovo a sinistra e seguite la freccia successiva.','The number in the brackets is on the left, the result is on the right. For f(f(x)) start inside: find the first result on the left again and follow the next arrow.'],
  b1:['In der Klammer steht, was man in die Maschine eingibt. Nach dem Gleichheitszeichen steht, was herauskommt.','Tra parentesi c’è ciò che si inserisce nella macchina. Dopo l’uguale c’è ciò che esce.','The brackets show what goes into the machine. After the equals sign is what comes out.'],
  b2:['Die Zahl in der Klammer ist der Input. Mehrere Stellen können denselben Funktionswert haben.','Il numero tra parentesi è l’input. Più punti possono avere lo stesso valore.','The number in the brackets is the input. Several x-values can have the same function value.'],
  p1a:['Bei einer Funktion geht von jeder Zahl links genau ein Pfeil aus. Rechts dürfen mehrere Pfeile ankommen.','In una funzione da ogni numero a sinistra parte esattamente una freccia. A destra possono arrivarne più di una.','In a function exactly one arrow leaves each number on the left. Several arrows may arrive at a number on the right.'],
- p2a:['Setzen Sie die Zahl mit Klammern ein. Das Quadrat einer negativen Zahl ist positiv.','Sostituisca il numero tra parentesi. Il quadrato di un numero negativo è positivo.','Substitute the number in brackets. The square of a negative number is positive.'],
- p2b:['Hier ist das Resultat gegeben und x gesucht: Lösen Sie die Gleichung.','Qui il risultato è dato e si cerca x: risolva l’equazione.','Here the result is given and x is wanted: solve the equation.'],
+ p2a:['Setzt die Zahl mit Klammern ein. Das Quadrat einer negativen Zahl ist positiv.','Sostituite il numero tra parentesi. Il quadrato di un numero negativo è positivo.','Substitute the number in brackets. The square of a negative number is positive.'],
+ p2b:['Hier ist das Resultat gegeben und x gesucht: Löst die Gleichung.','Qui il risultato è dato e si cerca x: risolvete l’equazione.','Here the result is given and x is wanted: solve the equation.'],
  p2c:['In der Klammer steht x. Dort beginnt der Pfeil.','Tra parentesi c’è x. La freccia parte da lì.','The number in the brackets is x. The arrow starts there.'],
- p3a:['Berechnen Sie zu jedem x den Wert f(x). Der Punkt hat die Koordinaten (x; f(x)).','Calcoli f(x) per ogni x. Il punto ha coordinate (x; f(x)).','Work out f(x) for each x. The point has coordinates (x; f(x)).'],
- p3b:['Setzen Sie die erste Koordinate für x ein. Kommt die zweite Koordinate heraus?','Sostituisca la prima coordinata a x. Si ottiene la seconda?','Substitute the first coordinate for x. Do you get the second one?'],
- p3c:['Lesen Sie zu jedem x links die Höhe des Graphen ab.','Per ogni x a sinistra legga l’altezza del grafico.','For each x on the left, read off the height of the graph.'],
- p4a:['Gehen Sie auf der x-Achse zu dieser Zahl, dann senkrecht zum Graphen und lesen Sie y ab.','Vada a questo numero sull’asse x, poi in verticale fino al grafico e legga y.','Go to this number on the x-axis, then vertically to the graph, and read off y.'],
- p4b:['Gesucht sind alle Punkte des Graphen auf dieser Höhe. Lesen Sie ihre x-Werte ab.','Si cercano tutti i punti del grafico a questa altezza. Legga i loro valori x.','You want all points of the graph at this height. Read off their x-values.'],
- p4c:['Vergleichen Sie die Höhe des Graphen an den drei Stellen.','Confronti l’altezza del grafico nei tre punti.','Compare the height of the graph at the three places.'],
- m1:['Testen Sie 0, 1 und 2. Um wie viel ändert sich das Resultat bei jedem Schritt? Was kommt bei 0 heraus?','Provate 0, 1 e 2. Di quanto cambia il risultato a ogni passo? Che cosa esce con 0?','Try 0, 1 and 2. How much does the result change at each step? What comes out for 0?'],
- m2:['Testen Sie 2 und −2: Was fällt auf? Das Resultat ändert sich nicht gleichmässig. Denken Sie an x².','Provate 2 e −2: che cosa notate? Il risultato non cambia in modo regolare. Pensate a x².','Try 2 and −2: what do you notice? The result does not change evenly. Think of x².'],
- m3:['Berechnen Sie für jede Funktion zwei Werte, zum Beispiel an den Stellen 0 und 1. Suchen Sie diese Punkte in den Graphen.','Calcolate due valori per ogni funzione, per esempio per x = 0 e x = 1. Cercate questi punti nei grafici.','Work out two values for each function, for example at 0 and 1. Look for these points in the graphs.']};
+ p3a:['Berechnet zu jedem x den Wert f(x). Der Punkt hat die Koordinaten (x; f(x)).','Calcolate f(x) per ogni x. Il punto ha coordinate (x; f(x)).','Work out f(x) for each x. The point has coordinates (x; f(x)).'],
+ p3b:['Setzt die erste Koordinate für x ein. Kommt die zweite Koordinate heraus?','Sostituite la prima coordinata a x. Si ottiene la seconda?','Substitute the first coordinate for x. Do you get the second one?'],
+ p3c:['Lest zu jedem x links die Höhe des Graphen ab.','Per ogni x a sinistra leggete l’altezza del grafico.','For each x on the left, read off the height of the graph.'],
+ p4a:['Geht auf der x-Achse zu dieser Zahl, dann senkrecht zum Graphen und lest y ab.','Andate a questo numero sull’asse x, poi in verticale fino al grafico e leggete y.','Go to this number on the x-axis, then vertically to the graph, and read off y.'],
+ p4b:['Gesucht sind alle Punkte des Graphen auf dieser Höhe. Lest ihre x-Werte ab.','Si cercano tutti i punti del grafico a questa altezza. Leggete i loro valori x.','You want all points of the graph at this height. Read off their x-values.'],
+ p4c:['Vergleicht die Höhe des Graphen an den drei Stellen.','Confrontate l’altezza del grafico nei tre punti.','Compare the height of the graph at the three places.'],
+ m1:['Testet 0, 1 und 2. Um wie viel ändert sich das Resultat bei jedem Schritt? Was kommt bei 0 heraus?','Provate 0, 1 e 2. Di quanto cambia il risultato a ogni passo? Che cosa esce con 0?','Try 0, 1 and 2. How much does the result change at each step? What comes out for 0?'],
+ m2:['Testet 2 und −2: Was fällt auf? Das Resultat ändert sich nicht gleichmässig. Denkt an x².','Provate 2 e −2: che cosa notate? Il risultato non cambia in modo regolare. Pensate a x².','Try 2 and −2: what do you notice? The result does not change evenly. Think of x².'],
+ m3:['Berechnet für jede Funktion zwei Werte, zum Beispiel an den Stellen 0 und 1. Sucht diese Punkte in den Graphen.','Calcolate due valori per ogni funzione, per esempio per x = 0 e x = 1. Cercate questi punti nei grafici.','Work out two values for each function, for example at 0 and 1. Look for these points in the graphs.']};
 HINT.p1b=HINT.p1c=HINT.p1a;
 
 /* ---------- Regeln lesen: + − · / ^, Klammern, 2x, x² ---------- */
@@ -738,7 +759,7 @@ registerTheme({pos:3,id:'funktionen',paint:true,k:TYPES.length,finale:['f1','f2'
  icon:'f(x)',types:TYPES,plan:PLAN,order:TYPES,groups:{},labels:{},
  posts:[['Pfeildiagramm','Diagramma a frecce','Arrow diagram'],['Begriffe und f(x)','Termini e f(x)','Terms and f(x)'],['Funktionsgleichung','Equazione della funzione','Function equation'],['Vom Term zum Graphen','Dal termine al grafico','From rule to graph'],['Graph lesen','Leggere il grafico','Reading the graph'],['Zwei geheime Maschinen','Due macchine segrete','Two secret machines']],
  task,ui,hints:{},
- invalid:{de:'Bitte eine Zahl eingeben.',it:'Inserisca un numero.',en:'Please enter a number.'}});
+ invalid:{de:'Bitte eine Zahl eingeben.',it:'Inserite un numero.',en:'Please enter a number.'}});
 })();
 
 /* ============ Thema: Grenzwerte an einer Stelle ============
@@ -806,17 +827,17 @@ registerTheme({pos:2,id:'limstelle',
  icon:'\\lim\\limits_{x\\to a}',
  types:TYPES,groups:{},order:TYPES,labels:TLAB,make,parse,same:sameNE,ansTex:ansTexNE,
  hints:{
-  de:{einsetzen:'Die Funktion ist an dieser Stelle definiert: Setzen Sie den Wert direkt ein.',
-   kuerzen:'Einsetzen ergibt 0/0. Faktorisieren Sie Zähler und Nenner, kürzen Sie alle gemeinsamen Faktoren und setzen Sie erst dann ein.',
-   pol:'Einsetzen ergibt c/0: Polstelle. Bestimmen Sie das Vorzeichen (c/0⁺ oder c/0⁻). Beidseitig existiert der Grenzwert nur, wenn links und rechts dasselbe herauskommt.',
-   luepol:'Einsetzen ergibt 0/0. Kürzen Sie zuerst alle gemeinsamen Faktoren. Danach ergibt Einsetzen c/0: Bestimmen Sie das Vorzeichen.',
-   wurzel:'Einsetzen ergibt 0/0. Erweitern Sie mit dem Term mit «+» vor der Zahl (z. B. √(x+5) + 3) und verwenden Sie die 3. binomische Formel. Dann kürzen und einsetzen.',
+  de:{einsetzen:'Die Funktion ist an dieser Stelle definiert: Setze den Wert direkt ein.',
+   kuerzen:'Einsetzen ergibt 0/0. Faktorisiere Zähler und Nenner, kürze alle gemeinsamen Faktoren und setze erst dann ein.',
+   pol:'Einsetzen ergibt c/0: Polstelle. Bestimme das Vorzeichen (c/0⁺ oder c/0⁻). Beidseitig existiert der Grenzwert nur, wenn links und rechts dasselbe herauskommt.',
+   luepol:'Einsetzen ergibt 0/0. Kürze zuerst alle gemeinsamen Faktoren. Danach ergibt Einsetzen c/0: Bestimme das Vorzeichen.',
+   wurzel:'Einsetzen ergibt 0/0. Erweitere mit dem Term mit «+» vor der Zahl (z. B. √(x+5) + 3) und verwende die 3. binomische Formel. Dann kürzen und einsetzen.',
    stueck:'Für x → a⁻ gilt der obere Term (x < a), für x → a⁺ der untere. Beidseitig existiert der Grenzwert nur, wenn beide einseitigen Grenzwerte gleich sind.'},
-  it:{einsetzen:'La funzione è definita in quel punto: sostituisca direttamente il valore.',
-   kuerzen:'Sostituendo si ottiene 0/0. Scomponga numeratore e denominatore, semplifichi tutti i fattori comuni e solo dopo sostituisca.',
-   pol:'Sostituendo si ottiene c/0: polo. Determini il segno (c/0⁺ o c/0⁻). Il limite bilaterale esiste solo se a sinistra e a destra si ottiene lo stesso.',
-   luepol:'Sostituendo si ottiene 0/0. Semplifichi prima tutti i fattori comuni. Poi sostituendo si ottiene c/0: determini il segno.',
-   wurzel:'Sostituendo si ottiene 0/0. Moltiplichi per il termine con «+» (p. es. √(x+5) + 3) e usi la differenza di quadrati. Poi semplifichi e sostituisca.',
+  it:{einsetzen:'La funzione è definita in quel punto: sostituisci direttamente il valore.',
+   kuerzen:'Sostituendo si ottiene 0/0. Scomponi numeratore e denominatore, semplifica tutti i fattori comuni e solo dopo sostituisci.',
+   pol:'Sostituendo si ottiene c/0: polo. Determina il segno (c/0⁺ o c/0⁻). Il limite bilaterale esiste solo se a sinistra e a destra si ottiene lo stesso.',
+   luepol:'Sostituendo si ottiene 0/0. Semplifica prima tutti i fattori comuni. Poi sostituendo si ottiene c/0: determina il segno.',
+   wurzel:'Sostituendo si ottiene 0/0. Moltiplica per il termine con «+» (p. es. √(x+5) + 3) e usa la differenza di quadrati. Poi semplifica e sostituisci.',
    stueck:'Per x → a⁻ vale il termine in alto (x < a), per x → a⁺ quello in basso. Il limite bilaterale esiste solo se i due limiti unilaterali sono uguali.'},
   en:{einsetzen:'The function is defined at this point: substitute the value directly.',
    kuerzen:'Substituting gives 0/0. Factor numerator and denominator, cancel all common factors, and only then substitute.',
@@ -824,11 +845,11 @@ registerTheme({pos:2,id:'limstelle',
    luepol:'Substituting gives 0/0. First cancel all common factors. Then substituting gives c/0: determine the sign.',
    wurzel:'Substituting gives 0/0. Multiply by the conjugate (e.g. √(x+5) + 3) and use the difference of squares. Then cancel and substitute.',
    stueck:'For x → a⁻ the upper expression applies (x < a), for x → a⁺ the lower one. The two-sided limit exists only if both one-sided limits are equal.'}},
- instr:{de:'Bestimmen Sie den Grenzwert und tippen Sie das Resultat ein (z. B. {ex}). Existiert er nicht, tippen Sie «n. e.».',
-  it:'Determini il limite e inserisca il risultato (p. es. {ex}). Se non esiste, tocchi «n. e.».',
+ instr:{de:'Bestimme den Grenzwert und tippe das Resultat ein (z. B. {ex}). Existiert er nicht, tippe «n. e.».',
+  it:'Determina il limite e inserisci il risultato (p. es. {ex}). Se non esiste, tocca «n. e.».',
   en:'Find the limit and type the result (e.g. {ex}). If it does not exist, tap «n. e.».'},
  ex:'<code>-3/4</code>, <code>2</code>, <code>+∞</code>',
- invalid:{de:'Bitte eine Zahl, einen Bruch, +∞, −∞ oder «n. e.» eingeben.',it:'Inserisca un numero, una frazione, +∞, −∞ oppure «n. e.».',en:'Please enter a number, a fraction, +∞, −∞ or «n. e.».'},
+ invalid:{de:'Bitte eine Zahl, einen Bruch, +∞, −∞ oder «n. e.» eingeben.',it:'Inserisci un numero, una frazione, +∞, −∞ oppure «n. e.».',en:'Please enter a number, a fraction, +∞, −∞ or «n. e.».'},
  keys:['7','8','9','/','4','5','6','−','1','2','3','.','0','+∞','−∞','⌫','n. e.']});
 })();
 
@@ -921,26 +942,26 @@ registerTheme({pos:1,id:'liminf',
  name:{de:'Grenzwerte im Unendlichen',it:'Limiti all’infinito',en:'Limits at infinity'},
  icon:'\\lim\\limits_{x\\to\\pm\\infty}',
  types:TYPES,groups:GROUPS,order:TORD,labels:TLAB,make,
- hints:{de:{poly:'Bei einem Polynom bestimmt die höchste Potenz das Verhalten. Achten Sie für x → −∞ auf das Vorzeichen.',
- gleich:'Klammern Sie in Zähler und Nenner die höchste Potenz von x aus und kürzen Sie.',
- kleiner:'Klammern Sie in Zähler und Nenner die höchste Potenz aus. Welche Potenz bleibt im Nenner?',
- groesser:'Klammern Sie aus und kürzen Sie. Es bleibt eine Potenz von x im Zähler: Achten Sie auf das Vorzeichen.',
+ hints:{de:{poly:'Bei einem Polynom bestimmt die höchste Potenz das Verhalten. Achte für x → −∞ auf das Vorzeichen.',
+ gleich:'Klammere in Zähler und Nenner die höchste Potenz von x aus und kürze.',
+ kleiner:'Klammere in Zähler und Nenner die höchste Potenz aus. Welche Potenz bleibt im Nenner?',
+ groesser:'Klammere aus und kürze. Es bleibt eine Potenz von x im Zähler: Achte auf das Vorzeichen.',
  exp:'Für a > 1 gilt: aˣ → +∞ für x → +∞ und aˣ → 0 für x → −∞. Für 0 < a < 1 ist es umgekehrt.',
  expquot:'Für x → +∞: die Exponentialfunktion in Zähler und Nenner ausklammern. Für x → −∞: die Exponentialfunktion strebt gegen 0.',
- exppot:'Für x → +∞ wächst e^x schneller als jede Potenz: Klammern Sie im Zähler und im Nenner den stärksten Term aus. Für x → −∞ strebt e^x gegen 0, dann entscheiden die Potenzen.',
- summe:'Betrachten Sie jeden Summanden einzeln: Welcher Summand strebt gegen 0?',
- wurzel:'Klammern Sie unter der Wurzel in Zähler und Nenner die höchste Potenz aus und kürzen Sie. Ziehen Sie dann die Wurzel.',
- kubik:'Klammern Sie in der Klammer die höchste Potenz aus und kürzen Sie. Wenden Sie dann den Exponenten auf das Resultat an.',
- potexp:'Für x → +∞ wächst e^x schneller als jede Potenz. Für x → −∞ strebt e^x gegen 0, und e^(−x) strebt gegen +∞.',trig:'Es gilt −1 ≤ sin(x) ≤ 1 und −1 ≤ cos(x) ≤ 1. Ein beschränkter Term geteilt durch einen Term, der gegen ±∞ strebt, strebt gegen 0.'},it:{poly:'In un polinomio decide la potenza più alta. Per x → −∞ faccia attenzione al segno.',
- gleich:'Raccolga la potenza più alta di x al numeratore e al denominatore e semplifichi.',
- kleiner:'Raccolga la potenza più alta al numeratore e al denominatore. Quale potenza resta al denominatore?',
- groesser:'Raccolga e semplifichi. Resta una potenza di x al numeratore: attenzione al segno.',
+ exppot:'Für x → +∞ wächst e^x schneller als jede Potenz: Klammere im Zähler und im Nenner den stärksten Term aus. Für x → −∞ strebt e^x gegen 0, dann entscheiden die Potenzen.',
+ summe:'Betrachte jeden Summanden einzeln: Welcher Summand strebt gegen 0?',
+ wurzel:'Klammere unter der Wurzel in Zähler und Nenner die höchste Potenz aus und kürze. Ziehe dann die Wurzel.',
+ kubik:'Klammere in der Klammer die höchste Potenz aus und kürze. Wende dann den Exponenten auf das Resultat an.',
+ potexp:'Für x → +∞ wächst e^x schneller als jede Potenz. Für x → −∞ strebt e^x gegen 0, und e^(−x) strebt gegen +∞.',trig:'Es gilt −1 ≤ sin(x) ≤ 1 und −1 ≤ cos(x) ≤ 1. Ein beschränkter Term geteilt durch einen Term, der gegen ±∞ strebt, strebt gegen 0.'},it:{poly:'In un polinomio decide la potenza più alta. Per x → −∞ fai attenzione al segno.',
+ gleich:'Raccogli la potenza più alta di x al numeratore e al denominatore e semplifica.',
+ kleiner:'Raccogli la potenza più alta al numeratore e al denominatore. Quale potenza resta al denominatore?',
+ groesser:'Raccogli e semplifica. Resta una potenza di x al numeratore: attenzione al segno.',
  exp:'Per a > 1: aˣ → +∞ per x → +∞ e aˣ → 0 per x → −∞. Per 0 < a < 1 è il contrario.',
- expquot:'Per x → +∞: raccolga l\'esponenziale al numeratore e al denominatore. Per x → −∞: l\'esponenziale tende a 0.',
- exppot:'Per x → +∞ e^x cresce più in fretta di qualsiasi potenza: raccolga al numeratore e al denominatore il termine più forte. Per x → −∞ e^x tende a 0, allora decidono le potenze.',
- summe:'Consideri ogni addendo separatamente: quale addendo tende a 0?',
- wurzel:'Sotto la radice raccolga la potenza più alta al numeratore e al denominatore e semplifichi. Poi estragga la radice.',
- kubik:'Dentro la parentesi raccolga la potenza più alta e semplifichi. Poi applichi l\'esponente al risultato.',
+ expquot:'Per x → +∞: raccogli l\'esponenziale al numeratore e al denominatore. Per x → −∞: l\'esponenziale tende a 0.',
+ exppot:'Per x → +∞ e^x cresce più in fretta di qualsiasi potenza: raccogli al numeratore e al denominatore il termine più forte. Per x → −∞ e^x tende a 0, allora decidono le potenze.',
+ summe:'Considera ogni addendo separatamente: quale addendo tende a 0?',
+ wurzel:'Sotto la radice raccogli la potenza più alta al numeratore e al denominatore e semplifica. Poi estrai la radice.',
+ kubik:'Dentro la parentesi raccogli la potenza più alta e semplifica. Poi applica l\'esponente al risultato.',
  potexp:'Per x → +∞ e^x cresce più in fretta di qualsiasi potenza. Per x → −∞ e^x tende a 0 ed e^(−x) tende a +∞.',trig:'Vale −1 ≤ sin(x) ≤ 1 e −1 ≤ cos(x) ≤ 1. Un termine limitato diviso per un termine che tende a ±∞ tende a 0.'},en:{poly:'For a polynomial, the highest power decides. For x → −∞, watch the sign.',
  gleich:'Factor out the highest power of x in numerator and denominator, then cancel.',
  kleiner:'Factor out the highest power in numerator and denominator. Which power remains in the denominator?',
@@ -952,9 +973,9 @@ registerTheme({pos:1,id:'liminf',
  wurzel:'Under the root, factor out the highest power in numerator and denominator and cancel. Then take the root.',
  kubik:'Inside the brackets, factor out the highest power and cancel. Then apply the exponent to the result.',
  potexp:'As x → +∞, e^x grows faster than any power. As x → −∞, e^x tends to 0 and e^(−x) tends to +∞.',trig:'We have −1 ≤ sin(x) ≤ 1 and −1 ≤ cos(x) ≤ 1. A bounded term divided by a term tending to ±∞ tends to 0.'}},
- instr:{"de": "Bestimmen Sie den Grenzwert und tippen Sie das Resultat ein (z. B. {ex}).", "it": "Determini il limite e inserisca il risultato (p. es. {ex}).", "en": "Find the limit and type in the result (e.g. {ex})."},
+ instr:{"de": "Bestimme den Grenzwert und tippe das Resultat ein (z. B. {ex}).", "it": "Determina il limite e inserisci il risultato (p. es. {ex}).", "en": "Find the limit and type in the result (e.g. {ex})."},
  ex:'<code>-3/4</code>, <code>2.5</code>, <code>+∞</code>',
- invalid:{"de": "Bitte eine Zahl, einen Bruch oder ±∞ eingeben.", "it": "Inserisca un numero, una frazione oppure ±∞.", "en": "Please enter a number, a fraction or ±∞."},
+ invalid:{"de": "Bitte eine Zahl, einen Bruch oder ±∞ eingeben.", "it": "Inserisci un numero, una frazione oppure ±∞.", "en": "Please enter a number, a fraction or ±∞."},
  keys:['7','8','9','/','4','5','6','−','1','2','3','.','0','+∞','−∞','⌫']});
 })();
 

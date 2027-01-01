@@ -181,7 +181,7 @@ function ui(el,T,api){const c=T.c,y=T.type;const q={b1:()=>k(fx(c.p)+'='+c.q),b2
  case'f1':add('<div class="one">'+diaSVG(c.D,{w:300})+'</div>');numIn();break}}
 
 registerTheme({pos:3,id:'funktionen',paint:true,k:TYPES.length,finale:['f1','f2','f3'],
- name:{de:'Funktionen (Gruppen malen ein Gemälde)',it:'Funzioni (i gruppi colorano un dipinto)',en:'Functions (groups colour a painting)'},
+ name:{de:'Funktionen',it:'Funzioni',en:'Functions'},
  icon:'f(x)',types:TYPES,plan:PLAN,order:TYPES,groups:{},labels:{},
  posts:[['Pfeildiagramm','Diagramma a frecce','Arrow diagram'],['Begriffe und f(x)','Termini e f(x)','Terms and f(x)'],['Funktionsgleichung','Equazione della funzione','Function equation'],['Vom Term zum Graphen','Dal termine al grafico','From rule to graph'],['Graph lesen','Leggere il grafico','Reading the graph'],['Zwei geheime Maschinen','Due macchine segrete','Two secret machines']],
  task,ui,hints:{},

@@ -153,27 +153,32 @@ function viewStart(){document.body.classList.add('thm');document.documentElement
  document.querySelectorAll('.del').forEach(b=>b.onclick=()=>{const st=LS.get('gwp-state-'+b.dataset.id);if(confirm(U('delq',{n:(st&&st.title)||b.dataset.id}))){localStorage.removeItem('gwp-state-'+b.dataset.id);viewStart()}})}
 function viewCreate(){let thId=THEMES[localStorage.getItem('gwp-theme')]?localStorage.getItem('gwp-theme'):DEFAULT_THEME;setTheme(thId);
  const loadSel=()=>{const sv=LS.get('gwp-types-'+thId)||(thId==='liminf'?LS.get('gwp-types'):null);return(sv||THEME.order).filter(t=>THEME.order.includes(t))};let selOrder=loadSel();document.body.classList.add('thm');document.documentElement.lang=ULANG;let pick=null;$('app').innerHTML=`<div class="center card wide"><div class="logo sm">${logoSVG()}</div><h1>${U('newr')}</h1>
- <div class="row"><label>${U('rlang')} <select id="lg">${LANGS.map(l=>'<option value="'+l[0]+'"'+(l[0]===ULANG?' selected':'')+'>'+l[1]+'</option>').join('')}</select></label></div>
- <div class="row"><label style="flex:1">${U('rname')} <input id="rt" placeholder="${U('rph')}" style="width:100%"></label><label>${U('klasse')} <input id="kl" value="5b" style="width:6em"></label></div>
- <div id="gbox" class="row" hidden><label>${PT('gsize',ULANG)} <select id="gs"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><button id="gre">${PT('redraw',ULANG)}</button><label>${PT('pinl',ULANG)} <input id="pin" inputmode="numeric" maxlength="6" value="${1000+Math.floor(Math.random()*9000)}" style="width:6em"></label></div>
- <p id="nmp">${U('names')}</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
- <p class="small">${U('info')}</p>
- <div id="gprev" hidden></div>
- <h2>${U('theme')}</h2>
- <div class="themes">${Object.values(THEMES).sort((x,y)=>(x.pos||99)-(y.pos||99)).map(t=>'<button class="thb'+(t.id===thId?' on':'')+'" data-t="'+t.id+'" aria-pressed="'+(t.id===thId)+'"><span class="thi">'+K(t.icon||'')+'</span><span>'+esc(t.name[ULANG]||t.name.de)+'</span></button>').join('')}</div>
- <div id="pbox" hidden></div><div id="setbox"><h2>${U('set')}</h2>
+ <h2 class="st">${PT('s1',ULANG)}</h2><div class="modes">${[['puzzle',logoSVG().replace(/bevl/g,'bevm')],['paint',paintSVG()]].map(([m,g])=>'<button class="mdb" data-m="'+m+'" aria-pressed="false"><span class="mdi">'+g+'</span><b>'+PT('m_'+m,ULANG)+'</b><span class="small">'+PT('d_'+m,ULANG)+'</span></button>').join('')}</div>
+ <div id="s2" hidden><h2 class="st">${U('theme')}</h2><div class="themes" id="thbox"></div></div>
+ <div id="s3" hidden>
+ <h2 class="st">${U('set')}</h2><div id="pbox" hidden></div><div id="setbox">
  <div class="row" style="align-items:center"><label>${U('per')} <input id="kk" type="number" min="1" max="12" step="1" value="${localStorage.getItem('gwp-k')||3}" style="width:5em"></label></div>
- <p class="small" id="calc" aria-live="polite"></p>
  <p style="margin-bottom:4px"><b>${U('types')}</b> <button class="tq" data-v="1">${U('all')}</button> <button class="tq" data-v="0">${U('none')}</button></p>
  <div class="types" id="tybox"></div>
  <p class="small">${U('fair')}</p></div>
- <h2>${U('img')}</h2>
+ <h2 class="st">${U('klasse')}</h2>
+ <p id="nmp">${U('names')}</p><textarea id="nm" rows="10" placeholder="Anna&#10;Ben&#10;…"></textarea>
+ <p class="small">${U('info')}</p>
+ <p class="small" id="calc" aria-live="polite"></p>
+ <div id="gbox" class="row" hidden><label>${PT('gsize',ULANG)} <select id="gs"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><button id="gre">${PT('redraw',ULANG)}</button></div>
+ <div id="gprev" hidden></div>
+ <h2 class="st">${U('img')}</h2><p class="small" id="ptip" hidden>${PT('pick',ULANG)}</p>
  <div class="cats">${CATS.map((c,i)=>'<button class="cat'+(i?'':' on')+'" data-q="'+esc(c[1])+'">'+esc(UI[ULANG].cats[i]||c[0])+'</button>').join('')}</div>
  <div class="row"><input id="sq" placeholder="${U('sph')}"><button id="sb">${U('search')}</button><button id="rnd">${U('rand')}</button></div>
  <div id="gal" class="gal"></div>
  <div id="sel" class="sel"></div>
  <p class="small">${U('cc')}</p>
- <button id="go" class="pri">${U('start')}</button> <button id="bk">${U('back')}</button> <span id="err" class="err"></span></div>`;
+ <h2 class="st">${PT('s6',ULANG)}</h2>
+ <div class="row"><label style="flex:1">${U('rname')} <input id="rt" style="width:100%"></label><label>${U('klasse')} <input id="kl" value="5b" style="width:6em"></label></div>
+ <div class="row" style="flex-wrap:wrap"><label>${U('rlang')} <select id="lg">${LANGS.map(l=>'<option value="'+l[0]+'"'+(l[0]===ULANG?' selected':'')+'>'+l[1]+'</option>').join('')}</select></label><label id="pinb" hidden>${PT('pinl',ULANG)} <input id="pin" inputmode="numeric" maxlength="6" value="${1000+Math.floor(Math.random()*9000)}" style="width:6em"></label></div>
+ <p class="small" id="ptv" hidden>${PT('ptv',ULANG)}</p>
+ </div>
+ <p class="acts"><button id="go" class="pri" hidden>${U('start')}</button> <button id="bk">${U('back')}</button> <span id="err" class="err"></span></p></div>`;
  let results=[];
  const showSel=()=>{$('sel').innerHTML=pick?'<div class="selimg" style="background-image:url(\''+imgMid(pick)+'\')"></div><div><b>'+U('chosen')+'</b> '+esc(imgCredit(pick))+'<br><span class="small">'+U('crop')+'</span></div>':'<p class="small">'+U('nopick')+'</p>'};
  const gallery=list=>{results=list;$('gal').innerHTML=list.length?list.map((im,i)=>'<button class="gth'+(pick&&imgKey(pick)===imgKey(im)?' on':'')+'" data-i="'+i+'" title="'+esc(imgCredit(im))+'"><img loading="lazy" src="'+esc(imgThumb(im))+'" alt=""></button>').join(''):'<p class="small">'+U('noimg')+'</p>';
@@ -192,7 +197,12 @@ function viewCreate(){let thId=THEMES[localStorage.getItem('gwp-theme')]?localSt
  document.querySelectorAll('.tq').forEach(b=>b.onclick=()=>{selOrder=b.dataset.v==='1'?THEME.order.slice():[];document.querySelectorAll('.ty input').forEach(i=>i.checked=b.dataset.v==='1');numb();calc()});
  const renderTypes=()=>{if(THEME.paint)return;const li={de:0,it:1,en:2}[ULANG];$('tybox').innerHTML=THEME.order.map(t=>{const lb=THEME.labels[t];return'<label class="ty"><input type="checkbox" value="'+t+'"'+(selOrder.includes(t)?' checked':'')+'><b class="tyn"></b><span class="tyl">'+esc(lb[li]||lb[0])+'</span><span class="tyx">'+K(lb[3]||'')+'</span></label>'}).join('');
   document.querySelectorAll('.ty input').forEach(i=>i.onchange=()=>{selOrder=selOrder.filter(x=>x!==i.value);if(i.checked)selOrder.push(i.value);numb();calc()});numb();calc()};
- document.querySelectorAll('.thb').forEach(b=>b.onclick=()=>{thId=b.dataset.t;setTheme(thId);selOrder=loadSel();document.querySelectorAll('.thb').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});renderTypes()});
+ /* Schritt 1: Spielart; Schritt 2: nur die Themen, die es für diese Spielart gibt; danach alles Weitere */
+ const chooseTheme=id=>{thId=id;setTheme(id);selOrder=loadSel();document.querySelectorAll('.thb').forEach(x=>{const o=x.dataset.t===id;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});$('s3').hidden=$('go').hidden=false;$('err').textContent='';renderTypes();mode()};
+ const chooseMode=m=>{const P=m==='paint',A=Object.values(THEMES).filter(t=>!!t.paint===P).sort((x,y)=>(x.pos||99)-(y.pos||99));document.querySelectorAll('.mdb').forEach(x=>{const o=x.dataset.m===m;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});
+  $('thbox').innerHTML=A.map(t=>'<button class="thb" data-t="'+t.id+'" aria-pressed="false"><span class="thi">'+K(t.icon||'')+'</span><span>'+esc(t.name[ULANG]||t.name.de)+'</span></button>').join('');$('thbox').querySelectorAll('.thb').forEach(b=>b.onclick=()=>chooseTheme(b.dataset.t));
+  $('s2').hidden=false;$('s3').hidden=$('go').hidden=true;if(A.length===1)chooseTheme(A[0].id)};
+ document.querySelectorAll('.mdb').forEach(b=>b.onclick=()=>{if(!b.classList.contains('on'))chooseMode(b.dataset.m)});
  /* Gemälde-Modus: Klassenliste zufällig in Gruppen einteilen */
  let gseed=Math.floor(Math.random()*1e9),GR=[],sel=null;
  const pupils=()=>{let A=$('nm').value.split(/[\n;\t]/).map(x=>x.trim()).filter(Boolean);if(A.length===1&&A[0].includes(','))A=A[0].split(',').map(x=>x.trim()).filter(Boolean);const c={};return A.slice(0,60).map(n=>{c[n]=(c[n]||0)+1;return c[n]>1?n+' ('+c[n]+')':n})};
@@ -200,11 +210,9 @@ function viewCreate(){let thId=THEMES[localStorage.getItem('gwp-theme')]?localSt
  const paintInfo=()=>{if(!THEME.paint)return;const i={de:0,it:1,en:2}[ULANG],A=GR.flat(),G=GR.length,cnt={};GR.forEach(g=>cnt[g.length]=(cnt[g.length]||0)+1);
   $('gprev').innerHTML=G?'<p class="small" id="gsum">'+PT('gsum',ULANG,{N:A.length,G,S:Object.keys(cnt).sort((a,b)=>b-a).map(k=>cnt[k]+' × '+k).join(', ')})+(G>MAXG?' <span class="err">'+PT('max',ULANG)+'</span>':'')+'</p><div class="gcards">'+GR.map((g,a)=>'<div class="gc"><b>'+PT('grp',ULANG)+' '+(a+1)+'</b>'+g.map((n,b)=>'<button class="gm'+(sel&&sel[0]===a&&sel[1]===b?' on':'')+'" data-a="'+a+'" data-b="'+b+'">'+esc(n)+'</button>').join('')+'</div>').join('')+'</div><p class="small">'+PT('swap',ULANG)+'</p>':'';
   $('gprev').querySelectorAll('.gm').forEach(b=>b.onclick=()=>{const a=+b.dataset.a,c=+b.dataset.b;if(!sel)sel=[a,c];else{const[x,y]=sel;[GR[x][y],GR[a][c]]=[GR[a][c],GR[x][y]];sel=null}paintInfo()});
-  $('pbox').innerHTML='<h2>'+U('set')+'</h2><ol>'+THEME.posts.map(p=>'<li>'+esc(p[i])+'</li>').join('')+'</ol><p class="small">'+PT('pinfo',ULANG,{N:G||'n',K:THEME.k,T:G?G*THEME.k:'n × '+THEME.k})+'</p><p class="small">'+PT('pick',ULANG)+'</p>'};
- const mode=()=>{const P=!!THEME.paint;for(const x of['gbox','gprev','pbox'])$(x).hidden=!P;$('setbox').hidden=P;$('nmp').textContent=P?PT('gnames',ULANG):U('names');if(P&&!GR.length)drawGroups();else paintInfo()};
+  $('pbox').innerHTML='<ol>'+THEME.posts.map(p=>'<li>'+esc(p[i])+'</li>').join('')+'</ol><p class="small">'+PT('pinfo',ULANG,{N:G||'n',K:THEME.k,T:G?G*THEME.k:'n × '+THEME.k})+'</p>'};
+ const mode=()=>{const P=!!THEME.paint;for(const x of['gbox','gprev','pbox','ptip','pinb','ptv'])$(x).hidden=!P;$('setbox').hidden=$('calc').hidden=P;$('rt').placeholder=P?PT('rph',ULANG):U('rph');$('nmp').textContent=P?PT('gnames',ULANG):U('names');if(P&&!GR.length)drawGroups();else paintInfo()};
  $('gs').onchange=drawGroups;$('gre').onclick=()=>{gseed=Math.floor(Math.random()*1e9);drawGroups()};$('nm').addEventListener('input',drawGroups);
- document.querySelectorAll('.thb').forEach(b=>b.addEventListener('click',mode));
- renderTypes();mode();
  showSel();search(CATS[0][1]);
  $('go').onclick=()=>{const P=!!THEME.paint,nm=P?GR.map((_,i)=>PT('grp',$('lg').value)+' '+(i+1)):names(),k=P?THEME.k:kv(),types=P?THEME.types.slice():tsel();if(!nm.length){$('err').textContent=U('errn');return}if(!types.length){$('err').textContent=U('errt');return}if(P&&nm.length>MAXG){$('err').textContent=PT('max',ULANG);return}if(!P&&nm.length*k>MAXT){$('err').textContent=U('errmax',{M:MAXT});return}if(!pick){$('err').textContent=U('erri');return}
   const kl=$('kl').value.trim();const id=newId();if(!P){localStorage.setItem('gwp-k',k);LS.set('gwp-types-'+thId,types)}localStorage.setItem('gwp-theme',thId);LS.set('gwp-state-'+id,{theme:thId,k,types,names:nm,seed:Math.floor(Math.random()*1e6),klasse:kl||U('klasse'),title:$('rt').value.trim()||('Mathe-Puzzle '+kl).trim(),lang:$('lg').value,created:Date.now(),img:pick,...(P?{pin:$('pin').value.trim(),members:GR}:{}),solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
@@ -302,9 +310,13 @@ function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);
  render()}
 /* ---------- Gemälde-Modus (THEME.paint): Gruppen färben ein graues Gemälde ---------- */
 const PTX={
+ s1:['Spielart','Tipo di gioco','Type of game'],s6:['Angaben zur Runde','Dati della partita','Details of the round'],
+ m_puzzle:['Puzzle aufdecken','Scoprire il puzzle','Reveal the puzzle'],d_puzzle:['Alle lösen eigene Aufgaben. Jede richtige Antwort deckt ein Puzzleteil auf.','Ognuno risolve i propri esercizi. Ogni risposta giusta scopre una tessera.','Everyone solves their own tasks. Each correct answer reveals a piece.'],
+ m_paint:['Bild ausmalen','Colorare il dipinto','Colour the painting'],d_paint:['Gruppen lösen Aufgaben an Posten. Jede richtige Antwort färbt einen Teil des grauen Gemäldes.','I gruppi risolvono esercizi a posti. Ogni risposta giusta colora una parte del dipinto grigio.','Groups solve tasks at stations. Each correct answer colours a part of the grey painting.'],
+ ptv:['Lehreransicht: QR-Code mit dem Handy scannen, unten «Lehreransicht» wählen und PIN eingeben.','Vista docente: scansioni il QR-Code con il telefono, scelga in basso «Vista docente» e inserisca il PIN.','Teacher view: scan the QR code with your phone, choose «Teacher view» at the bottom and enter the PIN.'],rph:['z. B. Repetition Funktionen','p. es. Ripasso funzioni','e.g. Review: functions'],
  pin:['PIN Lehreransicht','PIN docente','Teacher PIN'],gsize:['Personen pro Gruppe','Persone per gruppo','People per group'],redraw:['Neu auslosen','Estrai di nuovo','Draw again'],gsum:['{N} Personen in {G} Gruppen ({S}).','{N} persone in {G} gruppi ({S}).','{N} people in {G} groups ({S}).'],swap:['Zwei Personen tauschen: nacheinander auf beide Namen tippen.','Per scambiare due persone: tocchi un nome e poi l’altro.','To swap two people: tap one name, then the other.'],go:['Los geht’s','Si comincia','Let’s go'],showg:['Gruppen zeigen','Mostra i gruppi','Show the groups'],turnn:['{n} tippt, die anderen kontrollieren.','Digita {n}, gli altri controllano.','{n} types, the others check.'],pinl:['PIN für die Lehreransicht','PIN per la vista docente','PIN for the teacher view'],
  grp:['Gruppe','Gruppo','Group'],gnames:['Klassenliste (ein Name pro Zeile, Vornamen genügen). Wer fehlt, wird einfach gelöscht:','Lista della classe (un nome per riga, bastano i nomi). Chi è assente si cancella semplicemente:','Class list (one name per line, first names are enough). Simply delete anyone who is absent:'],
- pinfo:['{N} Gruppen × {K} Aufgaben = {T} Pinselstriche, danach 3 gemeinsame Schlussfragen für die Mitte des Gemäldes. Lehreransicht: QR-Code mit dem Handy scannen, unten «Lehreransicht» wählen und PIN eingeben.','{N} gruppi × {K} esercizi = {T} pennellate, poi 3 domande finali insieme per il centro del dipinto. Vista docente: scansioni il QR-Code con il telefono, scelga in basso «Vista docente» e inserisca il PIN.','{N} groups × {K} tasks = {T} brush strokes, then 3 final questions together for the centre of the painting. Teacher view: scan the QR code with your phone, choose «Teacher view» at the bottom and enter the PIN.'],
+ pinfo:['{N} Gruppen × {K} Aufgaben = {T} Pinselstriche, danach 3 gemeinsame Schlussfragen für die Mitte des Gemäldes.','{N} gruppi × {K} esercizi = {T} pennellate, poi 3 domande finali insieme per il centro del dipinto.','{N} groups × {K} tasks = {T} brush strokes, then 3 final questions together for the centre of the painting.'],
  pick:['Tipp: Wählen Sie ein Gemälde mit kräftigen Farben.','Consiglio: scelga un dipinto dai colori forti.','Tip: choose a painting with strong colours.'],max:['Höchstens 16 Gruppen: bitte grössere Gruppen wählen.','Al massimo 16 gruppi: scelga gruppi più grandi.','At most 16 groups: please choose larger groups.'],
  strokes:['{n} von {N} Pinselstrichen','{n} di {N} pennellate','{n} of {N} brush strokes'],groups:['Gruppen','Gruppi','Groups'],
  tmode:['Lehrer-Modus (Gruppe antippen = nächste Aufgabe freischalten)','Modalità docente (toccare un gruppo = sbloccare l’esercizio successivo)','Teacher mode (tap a group = unlock its next task)'],unq:['Nächste Aufgabe von «{n}» freischalten?','Sbloccare il prossimo esercizio di «{n}»?','Unlock the next task of «{n}»?'],
@@ -319,6 +331,9 @@ const PT=(k,lg,v)=>{const a=PTX[k];let s=a[{de:0,it:1,en:2}[lg||LANG]||0];for(co
 const postOf=k=>THEME.plan.findIndex(P=>P.includes(THEME.types[k])),letterOf=k=>'abcdef'[THEME.plan[postOf(k)].indexOf(THEME.types[k])],lastOf=k=>k+1<THEME.types.length&&postOf(k+1)!==postOf(k);
 const posOf=st=>{const order=shuffle([...Array(NT).keys()],rng(st.seed+99)),P=[];order.forEach((t,i)=>P[t]=i);return{order,info:t=>{const p=P[t],N=st.names.length;return p>=NA?{fin:p-NA,type:THEME.finale[p-NA]}:{g:p%N,k:Math.floor(p/N),type:THEME.types[Math.floor(p/N)]}}}};
 const MAXG=16;
+/* Symbol für «Bild ausmalen»: graue Landschaft, links schon farbig */
+function paintSVG(){const sc=(a,b,c,d)=>'<rect width="160" height="110" fill="'+a+'"/><circle cx="118" cy="28" r="13" fill="'+b+'"/><path d="M0 74Q40 34 84 66T160 52V110H0Z" fill="'+c+'"/><path d="M0 92Q50 70 100 88T160 82V110H0Z" fill="'+d+'"/>';
+ return'<svg viewBox="-4 -4 168 118" aria-hidden="true"><defs><clipPath id="pcl"><path d="M0 0H98Q86 14 100 26T84 50T98 74T80 96L86 110H0Z"/></clipPath><clipPath id="pfr"><rect width="160" height="110" rx="5"/></clipPath></defs><g clip-path="url(#pfr)">'+sc('#d4d4d4','#ececec','#a2a2a2','#858585')+'<g clip-path="url(#pcl)">'+sc('#8fc1ea','#ffd34d','#4f8f5b','#e3b23c')+'</g></g><rect x="-1" y="-1" width="162" height="112" rx="6" fill="none" stroke="#8a6a3b" stroke-width="5"/></svg>'}
 /* Gruppengrössen: möglichst die gewünschte Grösse, Unterschied höchstens 1, nie jemand allein */
 function splitGroups(A,size){const N=A.length;let g=Math.max(1,Math.round(N/size));while(g>1&&Math.floor(N/g)<2)g--;const q=Math.floor(N/g),r=N%g,out=[];let p=0;for(let i=0;i<g;i++){const k=q+(i<r?1:0);out.push(A.slice(p,p+k));p+=k}return out}
 const memOf=(st,n)=>{const m=Array.isArray(st.members)?st.members[st.names.indexOf(n)]:null;return Array.isArray(m)?m.map(x=>String(x).slice(0,40)):[]};

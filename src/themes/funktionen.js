@@ -70,7 +70,7 @@ function curve(r,nmin,nmax){for(let n=0;n<4000;n++){const Y=[ri(r,-4,4)];let ok=
  return{Y:[-3,-1,2,4,2,1,-1,-2,1,2,4],k:2,S:[-3,-1,4]}}
 const at=(C,x)=>C.Y[x+5];
 const sg=(n,first)=>(n<0?'−':first?'':'+')+Math.abs(n);
-const RULES=[[2,-1],[3,1],[-2,3],[2,5],[3,-4],[-1,6],[4,-3],[-3,2],[5,-2],[-2,-1]].map(([a,b])=>({f:x=>a*x+b,tex:polyT([[a,1],[b,0]])})).concat([-3,2,5,-6,1].map(c=>({f:x=>x*x+c,tex:polyT([[1,2],[c,0]])})));
+const RULES=[[2,-1],[3,1],[-2,3],[2,5],[3,-4],[-1,6],[4,-3],[-3,2],[5,-2],[-2,-1]].map(([a,b])=>({f:x=>a*x+b,tex:polyT([[a,1],[b,0]])})).concat([-3,2,5,-6,1,-1].map(c=>({f:x=>x*x+c,tex:polyT([[1,2],[c,0]])})));
 function ctx(seed,g,p,v){const r=rng(seed*7919+g*104729+p*15485863+v*32452843+17);r();r();
  if(p===1){const D=[dia(r,3,false,true),dia(r,3,true,false),r()<.5?dia(r,3,false,false):dia(r,3,true,false)];return{D:shuffle(D,r),B:dia(r,4,true,true)}}
  if(p===2){const b=nz(r,-5,5),x0=ri(r,-4,-1),a=ri(r,2,5),c=nz(r,-9,9);let x1=nz(r,-4,7);if(a*x1+c===0)x1=x1===7?6:x1===-1?1:x1+1;const q=some(r,ints(-4,9),3);return{b,x0,a,c,x1,q}}
